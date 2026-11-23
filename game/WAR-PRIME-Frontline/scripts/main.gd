@@ -17,18 +17,31 @@ var mission_started := false
 var mission_complete := false
 var fire_cooldown := 0.0
 var touch_look := false
+var look_touch_index := -1
 var last_touch_pos := Vector2.ZERO
+var intro_layer: Control
+var intro_title: Label
+var intro_line: Label
+var intro_enter: Button
+var title_label: Label
+var player_name_tag: Label3D
+var intro_left_door: ColorRect
+var intro_right_door: ColorRect
+var squadmates: Array[Node3D] = []
+var squad_names: Array[String] = []
 var mobile_buttons: Array[Button] = []
 var extraction: Area3D
 var player_health := 100.0
 var hit_flash: ColorRect
 
 func _ready() -> void:
+    if OS.has_feature("mobile"):
+        DisplayServer.screen_set_orientation(DisplayServer.SCREEN_SENSOR_LANDSCAPE)
     _configure_input()
     _build_world()
     _build_player()
     _build_hud()
-    _show_briefing()
+    _show_intro()
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _configure_input() -> void:
@@ -250,6 +263,14 @@ func _build_player() -> void:
         _model_capsule(player, "Arm", Vector3(side * 0.46, 1.18, -0.06), 0.13, 0.67, uniform, Vector3(0, 0, side * -0.15))
         _model_capsule(player, "Leg", Vector3(side * 0.17, 0.40, 0.02), 0.15, 0.72, dark)
     _model_box(player, "Rifle", Vector3(0.32, 1.34, -0.45), Vector3(0.12, 0.12, 0.86), dark, Vector3(-8, 0, -8))
+    player_name_tag = Label3D.new()
+    player_name_tag.name = "CallsignTag"
+    player_name_tag.text = "OPERATOR"
+    player_name_tag.position = Vector3(0, 2.55, 0)
+    player_name_tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+    player_name_tag.font_size = 24
+    player_name_tag.modulate = Color("d7c49e")
+    player.add_child(player_name_tag)
     var camera_pivot := Node3D.new()
     camera_pivot.name = "CameraPivot"
     camera_pivot.position = Vector3(0, 1.62, 0)
@@ -264,11 +285,56 @@ func _build_player() -> void:
     player.set_meta("camera_pivot", camera_pivot)
     add_child(player)
 
+    _spawn_squadmate("ECHO", Vector3(-2.4, 1.05, 21.0))
+    _spawn_squadmate("MICAH", Vector3(2.4, 1.05, 22.5))
     _spawn_enemy("RAVEN", Vector3(-21, 1.0, -23))
     _spawn_enemy("MERCER", Vector3(19, 1.0, -35))
     _spawn_enemy("VOSS", Vector3(6, 1.0, -49))
     enemy_count = 3
     enemies_left = enemy_count
+
+func _spawn_squadmate(unit_name: String, pos: Vector3) -> void:
+    var bot := Node3D.new()
+    bot.name = "Squad_" + unit_name
+    bot.position = pos
+    var uniform := _material(Color("46594c"))
+    var dark := _material(Color("252e2b"))
+    var skin := _material(Color("987454"))
+    _model_capsule(bot, "Torso", Vector3(0, 1.05, 0), 0.38, 0.9, uniform)
+    _model_capsule(bot, "Head", Vector3(0, 1.83, 0), 0.22, 0.4, skin)
+    _model_sphere(bot, "Helmet", Vector3(0, 2.02, 0), Vector3(0.26, 0.15, 0.28), dark)
+    for side in [-1.0, 1.0]:
+        _model_capsule(bot, "Arm", Vector3(side * 0.46, 1.18, -0.06), 0.13, 0.67, uniform)
+        _model_capsule(bot, "Leg", Vector3(side * 0.17, 0.40, 0.02), 0.15, 0.72, dark)
+    _model_box(bot, "Rifle", Vector3(0.32, 1.34, -0.45), Vector3(0.12, 0.12, 0.86), dark)
+    var tag := Label3D.new()
+    tag.name = "CallsignTag"
+    tag.text = unit_name
+    tag.position = Vector3(0, 2.55, 0)
+    tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+    tag.font_size = 24
+    tag.modulate = Color("b8d0bd")
+    bot.add_child(tag)
+    add_child(bot)
+    squadmates.append(bot)
+    squad_names.append(unit_name)
+
+func _update_squad_follow(delta: float) -> void:
+    if player == null or not mission_started:
+        return
+    for i in range(squadmates.size()):
+        var bot := squadmates[i]
+        if not is_instance_valid(bot):
+            continue
+        var side := -1.0 if i == 0 else 1.0
+        var target := player.global_position + player.global_transform.basis.x * side * 2.2 + player.global_transform.basis.z * (3.0 + i * 0.5)
+        target.y = player.global_position.y
+        var distance := bot.global_position.distance_to(target)
+        if distance > 1.2:
+            bot.global_position = bot.global_position.move_toward(target, minf(4.0 * delta, distance - 0.8))
+            var flat_target := Vector3(player.global_position.x, bot.global_position.y, player.global_position.z)
+            if bot.global_position.distance_to(flat_target) > 0.15:
+                bot.look_at(flat_target, Vector3.UP)
 
 func _model_capsule(parent: Node3D, label: String, pos: Vector3, radius: float, height: float, mat: Material, rot: Vector3 = Vector3.ZERO) -> void:
     var mesh_node := MeshInstance3D.new()
@@ -346,29 +412,37 @@ func _build_hud() -> void:
     add_child(hud)
     var root := Control.new()
     root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    root.mouse_filter = Control.MOUSE_FILTER_IGNORE
     hud.add_child(root)
     var topbar := ColorRect.new()
     topbar.color = Color(0.035, 0.047, 0.045, 0.82)
     topbar.position = Vector2(22, 18)
     topbar.size = Vector2(560, 86)
     root.add_child(topbar)
-    var title := _label("WAR PRIME  /  FRONTLINE", 18, Color("dbc8a4"), Vector2(42, 29), Vector2(490, 25), root)
-    title.add_theme_font_size_override("font_size", 15)
+    title_label = _label("WAR PRIME  /  FRONTLINE", 18, Color("dbc8a4"), Vector2(42, 29), Vector2(490, 25), root)
+    title_label.add_theme_font_size_override("font_size", 15)
     objective_label = _label("MISSION 01  •  SECURE THE EVAC POINT", 20, Color("f0ece4"), Vector2(42, 56), Vector2(510, 28), root)
     objective_label.add_theme_font_size_override("font_size", 18)
     health_label = _label("VITALS  100", 18, Color("c8c3b6"), Vector2(44, 116), Vector2(180, 28), root)
     status_label = _label("HOSTILES  3  /  EXTRACTION  63 m", 18, Color("dbb77a"), Vector2(44, 150), Vector2(400, 28), root)
-    var cross := _label("+", 34, Color(1, 0.9, 0.73, 0.85), Vector2(628, 331), Vector2(24, 38), root)
+    var cross := _label("+", 34, Color(1, 0.9, 0.73, 0.85), Vector2(-12, -19), Vector2(24, 38), root)
+    cross.anchor_left = 0.5
+    cross.anchor_right = 0.5
+    cross.anchor_top = 0.5
+    cross.anchor_bottom = 0.5
     cross.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     cross.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-    var help := _label("WASD MOVE  •  SHIFT SPRINT  •  CLICK FIRE  •  MOUSE LOOK", 15, Color(0.9, 0.88, 0.8, 0.78), Vector2(24, 677), Vector2(700, 24), root)
+    var help := _label("WASD MOVE  •  SHIFT SPRINT  •  CLICK FIRE  •  MOUSE LOOK", 15, Color(0.9, 0.88, 0.8, 0.78), Vector2(24, -43), Vector2(700, 24), root)
+    help.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
     help.add_theme_font_size_override("font_size", 13)
     hit_flash = ColorRect.new()
     hit_flash.color = Color(0.52, 0.08, 0.04, 0.0)
     hit_flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    hit_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
     root.add_child(hit_flash)
     _make_mobile_controls(root)
     menu = _make_menu(root)
+    intro_layer = _make_intro(root)
 
 func _label(text: String, size: int, color: Color, pos: Vector2, dims: Vector2, parent: Control) -> Label:
     var label := Label.new()
@@ -387,8 +461,8 @@ func _make_menu(root: Control) -> Control:
     shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     root.add_child(shade)
     var panel := PanelContainer.new()
-    panel.position = Vector2(75, 82)
-    panel.size = Vector2(560, 548)
+    panel.position = Vector2(44, 28)
+    panel.size = Vector2(690, 660)
     var style := StyleBoxFlat.new()
     style.bg_color = Color(0.07, 0.085, 0.08, 0.98)
     style.border_color = Color("ad8e60")
@@ -401,7 +475,7 @@ func _make_menu(root: Control) -> Control:
     panel.add_theme_stylebox_override("panel", style)
     shade.add_child(panel)
     var column := VBoxContainer.new()
-    column.add_theme_constant_override("separation", 14)
+    column.add_theme_constant_override("separation", 9)
     panel.add_child(column)
     var eyebrow := Label.new()
     eyebrow.text = "A WAR PRIME ORIGINAL  /  OFFLINE VERTICAL SLICE"
@@ -423,7 +497,7 @@ func _make_menu(root: Control) -> Control:
     var narrative := Label.new()
     narrative.text = "A remote outpost has gone dark. Move through the abandoned checkpoint, neutralize three hostile guards and reach the extraction marker. Keep your head down. Get your squad home."
     narrative.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    narrative.custom_minimum_size.y = 88
+    narrative.custom_minimum_size.y = 66
     narrative.add_theme_font_size_override("font_size", 17)
     narrative.add_theme_color_override("font_color", Color("ddd9cf"))
     column.add_child(narrative)
@@ -442,6 +516,23 @@ func _make_menu(root: Control) -> Control:
     callsign.text = "OPERATOR"
     callsign.custom_minimum_size = Vector2(270, 42)
     inputrow.add_child(callsign)
+    var squad_label := Label.new()
+    squad_label.text = "SQUAD NAMES  /  OFFLINE BOTS"
+    squad_label.add_theme_font_size_override("font_size", 14)
+    squad_label.add_theme_color_override("font_color", Color("c6a879"))
+    column.add_child(squad_label)
+    var bot1 := LineEdit.new()
+    bot1.name = "SquadmateOne"
+    bot1.placeholder_text = "TEAMMATE 01"
+    bot1.text = "ECHO"
+    bot1.custom_minimum_size = Vector2(0, 38)
+    column.add_child(bot1)
+    var bot2 := LineEdit.new()
+    bot2.name = "SquadmateTwo"
+    bot2.placeholder_text = "TEAMMATE 02"
+    bot2.text = "MICAH"
+    bot2.custom_minimum_size = Vector2(0, 38)
+    column.add_child(bot2)
     var kitlabel := Label.new()
     kitlabel.text = "SELECT KIT"
     kitlabel.add_theme_font_size_override("font_size", 14)
@@ -460,14 +551,111 @@ func _make_menu(root: Control) -> Control:
     start.text = "DEPLOY  →"
     start.custom_minimum_size = Vector2(0, 50)
     start.add_theme_font_size_override("font_size", 19)
-    start.pressed.connect(func(): _start_mission(callsign.text))
+    start.pressed.connect(func(): _start_mission(callsign.text, bot1.text, bot2.text))
     column.add_child(start)
     var foot := Label.new()
-    foot.text = "PROTOTYPE BUILD 01  •  NO ONLINE PLAY  •  LANDSCAPE IS RECOMMENDED"
+    foot.text = "OFFLINE MISSION  •  2 LOCAL SQUAD BOTS  •  LANDSCAPE PLAY"
     foot.add_theme_font_size_override("font_size", 11)
     foot.add_theme_color_override("font_color", Color("9f9a8b"))
     column.add_child(foot)
     return shade
+
+func _make_intro(root: Control) -> Control:
+    var shade := ColorRect.new()
+    shade.name = "CinematicIntro"
+    shade.color = Color("080d0e")
+    shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    root.add_child(shade)
+    intro_left_door = ColorRect.new()
+    intro_left_door.color = Color("101719")
+    intro_left_door.anchor_left = 0.0
+    intro_left_door.anchor_right = 0.49
+    intro_left_door.anchor_top = 0.12
+    intro_left_door.anchor_bottom = 0.84
+    shade.add_child(intro_left_door)
+    intro_right_door = ColorRect.new()
+    intro_right_door.color = Color("151c1d")
+    intro_right_door.anchor_left = 0.51
+    intro_right_door.anchor_right = 1.0
+    intro_right_door.anchor_top = 0.12
+    intro_right_door.anchor_bottom = 0.84
+    shade.add_child(intro_right_door)
+    var seam := ColorRect.new()
+    seam.color = Color("9f8055")
+    seam.anchor_left = 0.498
+    seam.anchor_right = 0.502
+    seam.anchor_top = 0.12
+    seam.anchor_bottom = 0.84
+    shade.add_child(seam)
+    var top_bar := ColorRect.new()
+    top_bar.color = Color("030506")
+    top_bar.anchor_right = 1.0
+    top_bar.anchor_bottom = 0.10
+    shade.add_child(top_bar)
+    var bottom_bar := ColorRect.new()
+    bottom_bar.color = Color("030506")
+    bottom_bar.anchor_left = 0.0
+    bottom_bar.anchor_right = 1.0
+    bottom_bar.anchor_top = 0.90
+    bottom_bar.anchor_bottom = 1.0
+    shade.add_child(bottom_bar)
+    var eyebrow := _label("A WAR PRIME ORIGINAL  /  CINEMATIC OPENING", 14, Color("c3a477"), Vector2.ZERO, Vector2.ZERO, shade)
+    eyebrow.anchor_right = 1.0
+    eyebrow.offset_top = 130
+    eyebrow.offset_bottom = 154
+    eyebrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    intro_title = _label("", 58, Color("f1ede4"), Vector2.ZERO, Vector2.ZERO, shade)
+    intro_title.anchor_right = 1.0
+    intro_title.offset_top = 268
+    intro_title.offset_bottom = 348
+    intro_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    intro_title.pivot_offset = Vector2(640, 40)
+    intro_title.modulate.a = 0.0
+    intro_line = _label("", 21, Color("c7c2b7"), Vector2.ZERO, Vector2.ZERO, shade)
+    intro_line.anchor_right = 1.0
+    intro_line.offset_top = 365
+    intro_line.offset_bottom = 407
+    intro_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    intro_line.modulate.a = 0.0
+    var skip := Button.new()
+    skip.text = "SKIP INTRO"
+    skip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+    skip.position = Vector2(-160, 30)
+    skip.size = Vector2(150, 44)
+    skip.pressed.connect(_show_briefing)
+    shade.add_child(skip)
+    intro_enter = Button.new()
+    intro_enter.text = "ENTER BRIEFING  →"
+    intro_enter.anchor_left = 0.5
+    intro_enter.anchor_right = 0.5
+    intro_enter.position = Vector2(-140, 555)
+    intro_enter.size = Vector2(280, 56)
+    intro_enter.modulate.a = 0.0
+    intro_enter.disabled = true
+    intro_enter.pressed.connect(_show_briefing)
+    shade.add_child(intro_enter)
+    return shade
+
+func _show_intro() -> void:
+    menu.visible = false
+    intro_layer.visible = true
+    player.locked = true
+    var tween := create_tween()
+    tween.tween_interval(0.5)
+    tween.tween_callback(func(): intro_title.text = "A DOOR OPENS")
+    tween.parallel().tween_property(intro_title, "modulate:a", 1.0, 0.7)
+    tween.tween_callback(func(): intro_line.text = "NO FACE. NO RANK. ONLY THE TEAM BESIDE YOU.")
+    tween.parallel().tween_property(intro_line, "modulate:a", 1.0, 0.6)
+    tween.tween_interval(0.35)
+    tween.tween_property(intro_left_door, "anchor_right", 0.12, 0.8)
+    tween.parallel().tween_property(intro_right_door, "anchor_left", 0.88, 0.8)
+    tween.tween_interval(0.3)
+    tween.tween_callback(func(): intro_title.text = "WAR PRIME")
+    tween.parallel().tween_property(intro_title, "scale", Vector2(1.12, 1.12), 0.7)
+    tween.tween_property(intro_title, "scale", Vector2.ONE, 0.25)
+    tween.tween_interval(0.4)
+    tween.tween_property(intro_enter, "modulate:a", 1.0, 0.35)
+    tween.tween_callback(func(): intro_enter.disabled = false)
 
 func _select_kit(kit: String) -> void:
     status_label.text = "KIT SELECTED  /  " + kit
@@ -476,14 +664,16 @@ func _make_mobile_controls(root: Control) -> void:
     var pad := Control.new()
     pad.name = "TouchControls"
     pad.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
     root.add_child(pad)
     var positions := {"◀": Vector2(36, 565), "▶": Vector2(148, 565), "▲": Vector2(92, 510), "▼": Vector2(92, 620)}
     var actions := {"◀": "move_left", "▶": "move_right", "▲": "move_forward", "▼": "move_back"}
     for caption in positions:
         var b := Button.new()
         b.text = caption
-        b.position = positions[caption]
-        b.size = Vector2(52, 48)
+        b.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+        b.position = positions[caption] - Vector2(0, 720)
+        b.size = Vector2(64, 58)
         b.modulate = Color(1, 1, 1, 0.72)
         pad.add_child(b)
         var action: String = actions[caption]
@@ -492,7 +682,8 @@ func _make_mobile_controls(root: Control) -> void:
         mobile_buttons.append(b)
     var fire := Button.new()
     fire.text = "FIRE"
-    fire.position = Vector2(1120, 570)
+    fire.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+    fire.position = Vector2(-144, -150)
     fire.size = Vector2(112, 76)
     fire.add_theme_font_size_override("font_size", 20)
     fire.modulate = Color(1, 0.92, 0.8, 0.85)
@@ -501,7 +692,8 @@ func _make_mobile_controls(root: Control) -> void:
     pad.add_child(fire)
     var sprint_button := Button.new()
     sprint_button.text = "SPRINT"
-    sprint_button.position = Vector2(1000, 635)
+    sprint_button.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+    sprint_button.position = Vector2(-270, -78)
     sprint_button.size = Vector2(102, 44)
     sprint_button.button_down.connect(func(): Input.action_press("sprint"))
     sprint_button.button_up.connect(func(): Input.action_release("sprint"))
@@ -510,19 +702,38 @@ func _make_mobile_controls(root: Control) -> void:
     mobile_buttons.append(sprint_button)
 
 func _show_briefing() -> void:
+    intro_layer.visible = false
     menu.visible = true
     player.locked = true
 
-func _start_mission(callsign: String) -> void:
+func _start_mission(callsign: String, bot_one: String = "ECHO", bot_two: String = "MICAH") -> void:
     if callsign.strip_edges() == "":
         callsign = "OPERATOR"
     mission_started = true
     mission_complete = false
     menu.visible = false
+    intro_layer.visible = false
     player.locked = false
-    player.set_meta("callsign", callsign.strip_edges().to_upper())
-    Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+    var clean_callsign := callsign.strip_edges().substr(0, 18).to_upper()
+    player.set_meta("callsign", clean_callsign)
+    title_label.text = "WAR PRIME  /  " + clean_callsign
+    player_name_tag.text = clean_callsign
+    _rename_squadmate(0, bot_one)
+    _rename_squadmate(1, bot_two)
+    if not OS.has_feature("mobile"):
+        Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
     _refresh_objective()
+
+func _rename_squadmate(index: int, new_name: String) -> void:
+    if index < 0 or index >= squadmates.size():
+        return
+    var clean_name := new_name.strip_edges().substr(0, 18).to_upper()
+    if clean_name.is_empty():
+        clean_name = "SQUAD " + str(index + 1)
+    squad_names[index] = clean_name
+    var tag := squadmates[index].get_node_or_null("CallsignTag") as Label3D
+    if tag != null:
+        tag.text = clean_name
 
 func _refresh_objective() -> void:
     if mission_complete:
@@ -536,6 +747,7 @@ func _refresh_objective() -> void:
 
 func _process(delta: float) -> void:
     fire_cooldown = maxf(0.0, fire_cooldown - delta)
+    _update_squad_follow(delta)
     if mission_started and not mission_complete:
         if Input.is_action_pressed("fire") and fire_cooldown <= 0.0:
             _fire_weapon()
@@ -580,13 +792,31 @@ func _on_extraction_entered(body: Node3D) -> void:
         Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _unhandled_input(event: InputEvent) -> void:
+    var viewport_size := get_viewport().get_visible_rect().size
+    if event is InputEventScreenTouch:
+        if event.pressed and event.position.x > viewport_size.x * 0.40 and event.position.y < viewport_size.y * 0.78 and mission_started and not player.locked:
+            touch_look = true
+            look_touch_index = event.index
+            last_touch_pos = event.position
+        elif not event.pressed and event.index == look_touch_index:
+            touch_look = false
+            look_touch_index = -1
+    elif event is InputEventScreenDrag and touch_look and event.index == look_touch_index and mission_started and not player.locked:
+        var delta_touch: Vector2 = event.position - last_touch_pos
+        last_touch_pos = event.position
+        _apply_look(delta_touch)
     if event is InputEventMouseMotion and mission_started and not player.locked:
-        player.rotate_y(-event.relative.x * 0.0025)
-        var pivot: Node3D = player.get_meta("camera_pivot")
-        pivot.rotation.x = clampf(pivot.rotation.x - event.relative.y * 0.0018, -0.38, 0.24)
+        _apply_look(event.relative)
     elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and mission_started:
-        Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+        if not OS.has_feature("mobile"):
+            Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
     elif event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
         if mission_started and not mission_complete:
             Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
+func _apply_look(delta_look: Vector2) -> void:
+    if player == null:
+        return
+    player.rotate_y(-delta_look.x * 0.0025)
+    var pivot: Node3D = player.get_meta("camera_pivot")
+    pivot.rotation.x = clampf(pivot.rotation.x - delta_look.y * 0.0018, -0.38, 0.24)

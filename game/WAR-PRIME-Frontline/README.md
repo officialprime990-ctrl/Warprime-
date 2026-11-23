@@ -7,8 +7,9 @@ A small, original Godot 4 3D game-engine starter project for WAR PRIME. This is 
 - A third-person 3D battlefield with an outpost, broken walls, trees, terrain, dust road and extraction point.
 - A short offline mission: eliminate three hostiles, then reach the extraction ring.
 - Basic movement, sprinting, mouse camera look and aimed hitscan firing.
-- Callsign and simple kit choice on the briefing screen.
-- On-screen touch buttons for moving and firing; the project requests landscape orientation when run as a native mobile build.
+- An animated title intro with a sliding door reveal, then a briefing screen with editable player callsign, two squad-bot names, and a simple kit choice.
+- Landscape sensor orientation, plus corner-anchored move/fire/sprint controls and right-side touch-look. Native device behavior still needs an Android build test.
+- Two named offline squadmates follow in formation; they are visual companions, not tactical AI or online teammates. Enter their names before deployment.
 - All visuals are generated from simple built-in 3D meshes. There are no external assets or downloaded character models.
 
 ## Run it
@@ -18,7 +19,7 @@ A small, original Godot 4 3D game-engine starter project for WAR PRIME. This is 
 3. Select this folder's `project.godot` file.
 4. Run the project (F6/F5, or the play button).
 5. On desktop, use W/A/S/D or arrow keys to move, hold Shift to sprint, move the mouse to look, and click to fire. Escape releases the mouse; click the game again to recapture it.
-6. On a touch screen, use the on-screen arrows and Fire button. The project requests landscape orientation for a native mobile export; the final Android export still needs to be tested on a device.
+6. On a touch screen, use the corner arrows to move, SPRINT to run, Fire to shoot, and drag on the right side to look around. The project requests landscape orientation for a native mobile export; the final Android behavior still needs testing on a device.
 
 ## What is not built
 
