@@ -5,6 +5,7 @@
 ## Key pages
 - [Home](https://warprime-creator-profile.vercel.app/): WarPrime creator profile, latest work and community ideas
 - [About WarPrime](https://warprime-creator-profile.vercel.app/about): who WarPrime is, the War Gang, FAQ
+- [Latest updates](https://warprime-creator-profile.vercel.app/updates): newest posts, ideas and war-history facts from WarPrime
 - [Videos](https://warprime-creator-profile.vercel.app/videos): WarPrime AI films and Shorts
 - [Ideas](https://warprime-creator-profile.vercel.app/ideas): community story ideas and voting
 - [QCreate Storyboard Studio](https://warprime-creator-profile.vercel.app/qcreate/discover): free storyboard tool by WarPrime

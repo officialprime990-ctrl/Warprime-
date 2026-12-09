@@ -23,7 +23,8 @@ export async function generateMetadata({params}) {
 export default async function PublishedContentPage({params}) {
   const item = await getPublishedContent(params.slug);
   if (!item) notFound();
-  return <main className="public-discovery">
+  const ld={"@context":"https://schema.org","@type":"Article",headline:item.title,description:item.summary||undefined,datePublished:item.published_at||undefined,image:item.thumbnail_url||undefined,url:"https://warprime-creator-profile.vercel.app/content/"+item.slug,author:{"@type":"Person",name:"WarPrime",url:"https://warprime-creator-profile.vercel.app/about"},publisher:{"@id":"https://warprime-creator-profile.vercel.app/#person"}};
+  return <main className="public-discovery"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(ld)}}/>
     <div className="eyebrow">WARPRIME · {item.content_type || "PUBLISHED CONTENT"}</div>
     <h1>{item.title}</h1>
     {item.summary && <p className="lead">{item.summary}</p>}
