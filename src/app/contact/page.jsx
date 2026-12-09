@@ -1,0 +1,7 @@
+export const metadata={title:"Contact WarPrime | WarPrime AI",description:"How to reach WarPrime (WarPrime AI) for collaborations, story ideas and the War Gang community.",alternates:{canonical:"/contact"}};
+const links=[["X (fastest reply)","https://x.com/warprimeai","@warprimeai"],["TikTok","https://www.tiktok.com/@warprimeai","@warprimeai"],["Bluesky","https://bsky.app/profile/warprime.bsky.social","@warprime.bsky.social"],["WhatsApp channel","https://whatsapp.com/channel/0029Vb98xnX4IBhKhzjuMq2t","WarPrime War Gang"],["Pinterest","https://www.pinterest.com/warprime/","WarPrime War Stories"],["Wattpad","https://www.wattpad.com/user/WarPrime","WarPrime"],["Quora","https://www.quora.com/profile/Onyeka-Warprime","Onyeka Warprime"]];
+export default function Contact(){return <main style={{background:"#10110f",minHeight:"100vh"}}><div style={{maxWidth:"760px",margin:"0 auto",padding:"40px 20px",color:"#e8e6df",fontFamily:"system-ui,sans-serif",lineHeight:1.65}}>
+<a href="/" style={{color:"#c4f25b"}}>← WarPrime home</a><h1 style={{fontSize:"34px"}}>Contact WarPrime</h1>
+<p>For collaborations, film festivals, press or story ideas, message WarPrime on any channel below. Story ideas can also go straight to the <a href="/ideas" style={{color:"#c4f25b"}}>Ideas page</a>.</p>
+<ul>{links.map(([n,u,h])=><li key={u} style={{margin:"8px 0"}}><strong>{n}:</strong> <a href={u} rel="me noopener" style={{color:"#c4f25b"}}>{h}</a></li>)}</ul>
+</div></main>}
