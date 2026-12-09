@@ -1,0 +1,12 @@
+import "./style.css";
+const SITE="https://warprime-creator-profile.vercel.app";
+const personSchema={"@context":"https://schema.org","@type":"Person","@id":SITE+"/#person",name:"WARPRIME",alternateName:["Onyekachi Emmanuel","WARPRIME MEDIA"],url:SITE+"/",jobTitle:"Storyteller, AI Creator and Visual Storyteller",description:"WARPRIME is a storyteller, AI creator and visual storyteller creating original stories, visual experiments and creative projects.",knowsAbout:["Storytelling","Visual storytelling","Film and scriptwriting","AI-assisted creative production","Video creation"],sameAs:["https://www.tiktok.com/@warprimeai","https://x.com/warprimeai","https://www.dailymotion.com/video/xc39vzi","https://primetrendsdaily.blogspot.com/"]};
+export const metadata={
+ metadataBase:new URL(SITE),verification:{google:"EQgfRqq-m-KJUwYpqzKjZV5GBJeEkoyDw2Hab-Cp40k"},keywords:["WARPRIME","AI war movies","AI storyteller","Nigerian AI creator","AI short films","storyboard","original stories"],
+ title:"WARPRIME — Storyteller, AI Creator & Visual Storyteller",
+ description:"WARPRIME — storyteller, AI creator and visual storyteller. Explore original stories, visual experiments, creative projects and collaborations.",
+ alternates:{canonical:"/"},
+ openGraph:{type:"website",locale:"en_NG",url:"/",siteName:"WARPRIME",title:"WARPRIME — Stories that stay with you.",description:"Original stories, visual storytelling, AI-assisted creative work and collaborations by WARPRIME.",images:[{url:"/opengraph-image",width:1200,height:630,alt:"WARPRIME — Stories that stay with you."}]},
+ twitter:{card:"summary_large_image",site:"@warprimeai",creator:"@warprimeai",title:"WARPRIME — Stories that stay with you.",description:"Original stories, visual storytelling, AI-assisted creative work and collaborations by WARPRIME.",images:["/opengraph-image"]}
+};
+export default function RootLayout({children}){return <html lang="en"><body><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(personSchema)}}/>{children}<div style={{padding:"18px",textAlign:"center",background:"#10110f",borderTop:"1px solid #34352e"}}><a href="/qcreate/discover" style={{color:"#c4f25b",fontSize:"10px",letterSpacing:"1.4px",textDecoration:"none"}}>DISCOVER QCREATE STORYBOARD STUDIO →</a></div></body></html>;}

@@ -1,0 +1,1 @@
+export default function robots(){return {rules:[{userAgent:"*",allow:"/"}],sitemap:"https://warprime-creator-profile.vercel.app/sitemap.xml"}}
