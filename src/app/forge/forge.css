@@ -1,0 +1,27 @@
+.forge-main{padding-bottom:40px}
+.forge-navlinks{display:flex;gap:16px;margin-left:auto}
+.forge-navlinks a{font-size:10px;letter-spacing:1.5px;text-decoration:none;color:#dedfd4}
+.forge-hero{padding:44px 0 18px}
+.forge-hero h1{font-size:clamp(36px,8vw,76px);line-height:.98;letter-spacing:-2px;margin:20px 0}
+.forge-hero h1 em{color:#c4f25b;font-style:normal}
+.forge-panel{border:1px solid #373830;background:#141511;padding:20px;margin-top:10px}
+.forge-label{display:block;color:#c4f25b;font-size:10px;letter-spacing:2px;font-weight:700;margin:6px 0 10px}
+.forge-input{width:100%;background:#10110f;color:#f2f1e9;border:1px solid #60614f;padding:14px;font-size:16px;line-height:1.6;resize:vertical;min-height:140px}
+.forge-input:focus{outline:none;border-color:#c4f25b}
+.forge-count{text-align:right;font-size:11px;color:#77796e;margin:6px 0 14px}
+.forge-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.forge-mode{background:transparent;border:1px solid #60614f;color:#dedfd4;padding:12px 10px;font-size:11px;letter-spacing:1px;text-align:center}
+.forge-mode.on{border-color:#c4f25b;color:#10110f;background:#c4f25b;font-weight:700}
+.forge-create{background:transparent;width:100%;font-weight:700}
+.forge-create:disabled{opacity:.6;cursor:wait}
+.forge-loading{margin-top:20px;color:#b9bbb1;font-size:13px;display:flex;align-items:center;gap:6px}
+.forge-loading i{width:7px;height:7px;border-radius:50%;background:#c4f25b;display:inline-block;animation:forgePulse 1s infinite ease-in-out}
+.forge-loading i:nth-child(2){animation-delay:.15s}.forge-loading i:nth-child(3){animation-delay:.3s;margin-right:6px}
+@keyframes forgePulse{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+.forge-error{margin-top:18px;color:#ffb4a2;border:1px solid #5a2f27;padding:12px;font-size:14px}
+.forge-result{margin-top:24px;border-top:1px solid #34352e;padding-top:18px}
+.forge-result-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.forge-text{white-space:pre-wrap;word-wrap:break-word;color:#e8e6df;line-height:1.8;font-size:15px;margin-top:12px}
+.forge-note{color:#77796e;font-size:12px;line-height:1.6;margin-top:22px}
+.forge-note a{color:#c4f25b}
+@media(min-width:700px){.forge-panel{padding:32px}.forge-modes{grid-template-columns:repeat(4,1fr)}.forge-create{width:auto}.forge-hero{padding:70px 0 26px}}
