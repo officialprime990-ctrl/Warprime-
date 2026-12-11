@@ -61,6 +61,28 @@ export const SWARM = {
       line: "\u201cWhen you lose, tell your mama it was close.\u201d"
     }
   ],
+  facts: [
+    ["Genre", "War drama / action, original fiction"],
+    ["Status", "Feature in progress, released in parts"],
+    ["Planned runtime", "About 60 minutes"],
+    ["Creator", "Official Prime (writer, director, editor)"],
+    ["Studio", "WarPrime Media and Films"],
+    ["Made with", "AI (images, video clips and voices generated with AI tools)"],
+    ["Release plan", "Parts on X and Odysee, then the full cut"],
+    ["Main characters", "Swarm / Commander Prime, \u201cSpider\u201d Vance"]
+  ],
+  // Trailer transcript: transcribed from the final trailer audio (SWARM-trailer-16x9) with Whisper and checked
+  // against each source clip and the trailer's title cards. Only verified lines; nothing added.
+  transcript: [
+    { t: "0:01", who: "Villagers (off screen)", text: "Get out of the village! The trucks are coming, hurry! My house is burning, we have to go!" },
+    { t: "0:07", who: "On screen", text: "A WarPrime Original" },
+    { t: "0:20", who: "On screen", text: "Every butterfly is someone he couldn't bring home." },
+    { t: "0:24", who: "Swarm", text: "Every one of them is someone I couldn't bring home." },
+    { t: "0:42", who: "On screen", text: "SWARM" },
+    { t: "0:49", who: "Swarm", text: "Would you?" },
+    { t: "0:53", who: "On screen", text: "Coming soon" },
+    { t: "0:56", who: "End card", text: "A WarPrime Original. SWARM. Every butterfly is someone he couldn't bring home. Written and directed by Official Prime \u00b7 WarPrime Media and Films \u00b7 Made with AI." }
+  ],
   world:
     "Original fiction in WarPrime's own universe. All countries, armies, people and places are invented: the Free Coast of Varenne, Lumen Valley and the Hollow Wood. No real flags or insignia, and no gore.",
   faqs: [

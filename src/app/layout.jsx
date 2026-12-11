@@ -1,14 +1,14 @@
 import "./style.css";
 import "../components/chat.css";
 import ChatLauncher from "../components/ChatLauncher";
-import { SITE, SOCIALS, personLd, orgLd, websiteLd } from "../lib/brand";
+import { SITE, SOCIALS, LEAD, personLd, orgLd, websiteLd } from "../lib/brand";
 const graph={"@context":"https://schema.org","@graph":[personLd,orgLd,websiteLd]};
 export const metadata={
- metadataBase:new URL(SITE),verification:{google:"EQgfRqq-m-KJUwYpqzKjZV5GBJeEkoyDw2Hab-Cp40k",other:{"msvalidate.01":"14F5C317AE720F166695F69C2CD88C29"}},keywords:["WARPRIME","WarPrime AI","War Prime","War Gang","WarPrime Media and Films","AI war movies","AI storyteller","Nigerian AI creator","Official Prime","Commander Prime","war history stories","AI short films","storyboard","original stories"],
+ metadataBase:new URL(SITE),verification:{google:"EQgfRqq-m-KJUwYpqzKjZV5GBJeEkoyDw2Hab-Cp40k",other:{"msvalidate.01":"14F5C317AE720F166695F69C2CD88C29"}},
  title:"WarPrime — AI War Films & True War-History Stories by Official Prime",
  description:"WarPrime Media and Films: AI war films, true war-history stories, storyboards and narration by Official Prime (Onyekachi Emmanuel), a Nigerian AI filmmaker. Try Story Forge and chat with Commander Prime.",
  alternates:{canonical:"/"},
- openGraph:{type:"website",locale:"en_NG",url:"/",siteName:"WARPRIME",title:"WARPRIME — Stories that stay with you.",description:"Original stories, visual storytelling, AI-assisted creative work and collaborations by WARPRIME.",images:[{url:"/opengraph-image",width:1200,height:630,alt:"WARPRIME — Stories that stay with you."}]},
- twitter:{card:"summary_large_image",site:"@warprimeai",creator:"@warprimeai",title:"WARPRIME — Stories that stay with you.",description:"Original stories, visual storytelling, AI-assisted creative work and collaborations by WARPRIME.",images:["/opengraph-image"]}
+ openGraph:{type:"website",locale:"en_NG",url:"/",siteName:"WarPrime",title:"WarPrime: AI War Films and True War-History Stories",description:LEAD,images:[{url:"/opengraph-image",width:1200,height:630,alt:"WarPrime — Stories that stay with you."}]},
+ twitter:{card:"summary_large_image",site:"@warprimeai",creator:"@warprimeai",title:"WarPrime: AI War Films and True War-History Stories",description:LEAD,images:["/opengraph-image"]}
 };
 export default function RootLayout({children}){return <html lang="en"><body><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(graph)}}/>{children}<div style={{padding:"18px",textAlign:"center",background:"#10110f",borderTop:"1px solid #34352e"}}><a href="/qcreate/discover" style={{color:"#c4f25b",fontSize:"10px",letterSpacing:"1.4px",textDecoration:"none"}}>DISCOVER QCREATE STORYBOARD STUDIO →</a><div style={{marginTop:"10px",fontSize:"11px"}}><a href="/films" style={{color:"#bbb",marginRight:"14px"}}>Films</a><a href="/films/swarm" style={{color:"#bbb",marginRight:"14px"}}>SWARM</a><a href="/updates" style={{color:"#bbb",marginRight:"14px"}}>Latest</a><a href="/about" style={{color:"#bbb",marginRight:"14px"}}>About WarPrime</a><a href="/contact" style={{color:"#bbb",marginRight:"14px"}}>Contact</a><a href="/forge" style={{color:"#bbb",marginRight:"14px"}}>Story Forge</a><a href="/chat" style={{color:"#bbb",marginRight:"14px"}}>Chat</a><a href="/privacy" style={{color:"#bbb"}}>Privacy Policy</a></div><div style={{marginTop:"10px",fontSize:"11px"}}>{SOCIALS.map(s=><a key={s.url} href={s.url} rel="me noopener" target="_blank" style={{color:"#888",margin:"0 7px"}}>{s.name}</a>)}</div></div><ChatLauncher/></body></html>;}

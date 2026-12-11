@@ -1,17 +1,17 @@
-import { SITE, EMAIL, SOCIALS, BIO } from "../../lib/brand";
+import { SITE, EMAIL, SOCIALS, BIO, UPDATED } from "../../lib/brand";
 import { SWARM, LAST_FREQUENCY } from "../../lib/films";
 import { faqPageLd, FaqList } from "../../lib/faq";
 import FilmNav from "../../components/FilmNav";
 import "../films/films.css";
 export const metadata={
  title:"About WarPrime and Official Prime | Nigerian AI War Filmmaker",
- description:"Who makes WarPrime: Official Prime (Onyekachi Emmanuel), a Nigerian AI filmmaker in Port Harcourt. What WarPrime Media and Films makes, how AI is used, how history facts are checked, and how to get in touch.",
+ description:"Who makes WarPrime: Official Prime (Onyekachi Emmanuel), a Nigerian AI filmmaker. What WarPrime Media and Films makes, how AI is used, how history facts are checked, and how to get in touch.",
  alternates:{canonical:"/about"},
  openGraph:{title:"About WarPrime and Official Prime",description:"AI war films and true war-history stories by Official Prime, a Nigerian AI filmmaker. How the work is made and how facts are checked.",url:"/about",type:"profile",images:[{url:"/opengraph-image",width:1200,height:630,alt:"WarPrime — AI war films and true war-history stories"}]},
  twitter:{card:"summary_large_image",site:"@warprimeai",creator:"@warprimeai",title:"About WarPrime and Official Prime",description:"AI war films and true war-history stories by Official Prime, a Nigerian AI filmmaker.",images:["/opengraph-image"]}
 };
 const faqs=[
-{q:"Who is Official Prime?",short:["Official Prime is the creator of WarPrime. His real name is Onyekachi Emmanuel, and he is a Nigerian AI filmmaker born in 2000 and based in Port Harcourt, Rivers State. He writes, researches, directs and edits every WarPrime film and story, and appears on screen as Commander Prime."],detail:["WarPrime Media and Films is his solo creative brand, started in 2026; it is not a registered company. See his work on the ",["Films page","/films"],"."]},
+{q:"Who is Official Prime?",short:["Official Prime is the creator of WarPrime. His real name is Onyekachi Emmanuel, and he is a Nigerian AI filmmaker born in 2000. He writes, researches, directs and edits every WarPrime film and story, and appears on screen as Commander Prime."],detail:["WarPrime Media and Films is his solo creative brand, started in 2026; it is not a registered company. See his work on the ",["Films page","/films"],"."]},
 {q:"Who is Commander Prime?",short:["Commander Prime is WarPrime's mascot and the on-screen persona of Official Prime. He has butterfly tattoos covering his body and face, wears a butterfly-pattern black jacket and speaks in a deep, calm voice. He is the hero Swarm in SWARM, the first WarPrime Original AI film."],detail:["Read his origin story on the ",["SWARM film page","/films/swarm"],", or ask him about war history in ",["Chat with Commander Prime","/chat"],", an AI chat character."]},
 {q:"What does WarPrime make?",short:["WarPrime makes cinematic AI war films, true war-history stories told in about a minute, narrated storyboards and written stories. Its first feature, SWARM, is in progress. The website also offers two free tools: Story Forge, an AI story and storyboard generator, and the Commander Prime history chat."],detail:["Browse ",["all WarPrime films","/films"],", the ",["latest war-history stories","/updates"]," or try ",["Story Forge","/forge"],"."]},
 {q:"Are WarPrime videos real footage?",short:["No. WarPrime films are AI-generated dramatizations and are labelled as made with AI. The history behind them is researched, but scenes, faces and voices are recreated with AI tools, not taken from archival footage. Original films such as SWARM use invented characters, countries and armies."],detail:["Each true-history story lists its sources, for example ",["the Pearl Harbor radar warning story","/content/pearl-harbor-radar-warning-nobody-believed"],"."]},
@@ -20,7 +20,7 @@ const faqs=[
 {q:"What is the War Gang?",short:["The War Gang is the WarPrime community. Every WarPrime Short ends with a question for the War Gang, inviting viewers to say what they would have done in that moment. Anyone can join by following WarPrime on X, TikTok, Bluesky, Pinterest, Medium or the WhatsApp channel."],detail:["All links are on the ",["Contact page","/contact"],". There is no newsletter or sign-up."]},
 {q:"How can I contact WarPrime?",short:["Email "+EMAIL+" or send a message on X to @warprimeai, the fastest way to get a reply. WarPrime welcomes collaborations, film festival and press enquiries, and story ideas from the War Gang community. Story ideas can also be shared publicly on the Ideas page."],detail:["Every channel is listed on the ",["Contact page","/contact"],"; ideas go to the ",["Ideas page","/ideas"],"."]}];
 const ld={"@context":"https://schema.org","@graph":[
- {"@type":"AboutPage","@id":SITE+"/about#page",url:SITE+"/about",name:"About WarPrime and Official Prime",isPartOf:{"@id":SITE+"/#website"},about:{"@id":SITE+"/#organization"},mainEntity:{"@id":SITE+"/#person"}},
+ {"@type":"AboutPage","@id":SITE+"/about#page",url:SITE+"/about",name:"About WarPrime and Official Prime",isPartOf:{"@id":SITE+"/#website"},about:{"@id":SITE+"/#organization"},mainEntity:{"@id":SITE+"/#person"},dateModified:UPDATED.iso},
  faqPageLd(faqs,"/about","faq"),
  {"@type":"CreativeWork","@id":SITE+"/about#the-last-frequency",name:"The Last Frequency",description:"A WarPrime story of loyalty, deception, and the voice that arrived too late.",author:{"@id":SITE+"/#person"},publisher:{"@id":SITE+"/#organization"},image:SITE+"/the-last-frequency-warprime-poster.jpg",url:LAST_FREQUENCY.medium,genre:"War drama"},
  {"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:SITE+"/"},{"@type":"ListItem",position:2,name:"About",item:SITE+"/about"}]}
@@ -32,10 +32,11 @@ export default function About(){return <main style={{background:"#10110f",minHei
 <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(ld)}}/>
 <nav aria-label="Breadcrumb" style={{fontSize:"13px"}}><a href="/" style={a}>WarPrime home</a> › About</nav>
 <h1 style={{fontSize:"34px",margin:"18px 0 8px"}}>About WarPrime and Official Prime</h1>
+<p style={{fontSize:"13px",opacity:.75,margin:0}}>Last updated: <time dateTime={UPDATED.iso}>{UPDATED.text}</time></p>
 <figure style={{margin:"20px 0"}}><img src="/official-prime-onyekachi-emmanuel.jpg" alt="Official Prime (Onyekachi Emmanuel), Nigerian AI filmmaker and creator of WarPrime" width="240" style={{borderRadius:"12px",maxWidth:"60%",height:"auto"}}/><figcaption style={{fontSize:"13px",opacity:.8}}>Official Prime (Onyekachi Emmanuel), creator of WarPrime</figcaption></figure>
 <p style={{fontSize:"18px"}}>{BIO}</p>
 <h2 style={h2}>Who makes the work</h2>
-<p><strong>Official Prime</strong> (Onyekachi Emmanuel, born 2000) writes, researches, directs and edits every WarPrime film and story. He works from Port Harcourt, Nigeria, under the name <strong>WarPrime Media and Films</strong>, a one-person creative brand started in 2026. On camera and in the chat tool he appears as <strong>Commander Prime</strong>.</p>
+<p><strong>Official Prime</strong> (Onyekachi Emmanuel, born 2000) writes, researches, directs and edits every WarPrime film and story. He works from Nigeria under the name <strong>WarPrime Media and Films</strong>, a one-person creative brand started in 2026. On camera and in the chat tool he appears as <strong>Commander Prime</strong>.</p>
 <h2 style={h2}>What WarPrime makes</h2>
 <ul>
 <li><strong>AI war films</strong> — cinematic short films about soldiers, choices and courage, and <a href="/films/swarm" style={a}>SWARM</a>, a WarPrime Original feature in progress. See all <a href="/films" style={a}>WarPrime films</a>.</li>

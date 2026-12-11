@@ -1,7 +1,7 @@
 import "./films.css";
 import FilmNav from "../../components/FilmNav";
 import FollowWarGang from "../../components/FollowWarGang";
-import { SITE } from "../../lib/brand";
+import { SITE, UPDATED } from "../../lib/brand";
 import { SWARM, LAST_FREQUENCY, abs } from "../../lib/films";
 
 const TITLE = "WarPrime Films — AI War Films by Official Prime";
@@ -11,12 +11,12 @@ export const metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: "/films" },
-  openGraph: { type: "website", url: "/films", siteName: "WARPRIME", title: "WarPrime Films", description: DESC, images: [{ url: SWARM.ogImage, width: 1200, height: 630, alt: "SWARM key art, a WarPrime Original AI film" }] },
+  openGraph: { type: "website", url: "/films", siteName: "WarPrime", title: "WarPrime Films", description: DESC, images: [{ url: SWARM.ogImage, width: 1200, height: 630, alt: "SWARM key art, a WarPrime Original AI film" }] },
   twitter: { card: "summary_large_image", site: "@warprimeai", creator: "@warprimeai", title: "WarPrime Films", description: DESC, images: [SWARM.ogImage] }
 };
 
 const ld = { "@context": "https://schema.org", "@graph": [
-  { "@type": "CollectionPage", "@id": SITE + "/films#page", url: SITE + "/films", name: TITLE, description: DESC, isPartOf: { "@id": SITE + "/#website" }, publisher: { "@id": SITE + "/#organization" },
+  { "@type": "CollectionPage", "@id": SITE + "/films#page", url: SITE + "/films", name: TITLE, description: DESC, isPartOf: { "@id": SITE + "/#website" }, publisher: { "@id": SITE + "/#organization" }, dateModified: UPDATED.iso,
     mainEntity: { "@type": "ItemList", itemListElement: [
       { "@type": "ListItem", position: 1, url: SITE + SWARM.path, name: "SWARM" },
       { "@type": "ListItem", position: 2, url: LAST_FREQUENCY.medium, name: LAST_FREQUENCY.title }] } },
@@ -35,6 +35,7 @@ export default function Films() {
       <p className="fm-eye">WarPrime Media and Films</p>
       <h1 style={{ fontSize: "clamp(42px,7vw,84px)", letterSpacing: "-3px", lineHeight: .95, margin: 0 }}>WarPrime films</h1>
       <p style={{ maxWidth: "680px", fontSize: "18px" }}>Original war stories, told as films. Every WarPrime film is written and edited by Official Prime and made with AI. Characters and countries in the originals are invented, and there is no gore.</p>
+      <p className="fm-small">Last updated: <time dateTime={UPDATED.iso}>{UPDATED.text}</time></p>
     </header>
 
     <article className="fm-film wide">

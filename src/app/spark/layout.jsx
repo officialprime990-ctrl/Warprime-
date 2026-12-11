@@ -1,7 +1,7 @@
 export const metadata = {
-  title: "WARPRIME Spark | Creative Lab",
-  description: "Creative experiments, story ideas and community projects from WARPRIME.",
+  title: "WarPrime Spark | Creative Lab",
+  description: "Creative experiments, story ideas and community projects from WarPrime.",
   alternates: { canonical: "/spark" },
-  openGraph: { title: "WARPRIME Spark | Creative Lab", description: "Creative experiments, story ideas and community projects from WARPRIME.", url: "/spark", type: "website", images: ["/og-image.svg"] }
+  openGraph: { title: "WarPrime Spark | Creative Lab", description: "Creative experiments, story ideas and community projects from WarPrime.", url: "/spark", type: "website", images: ["/og-image.svg"] }
 };
 export default function SparkLayout({children}) { return children; }

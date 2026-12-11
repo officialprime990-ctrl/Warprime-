@@ -8,9 +8,9 @@ async function getIdea(id) {
 }
 export async function generateMetadata({params}) {
  const idea=await getIdea(params.id);
- if(!idea)return {title:"Community Idea | WARPRIME",robots:{index:false,follow:true}};
- const description=idea.summary||idea.preview||"An approved community idea shared through WARPRIME.";
- return {title:idea.title+" | WARPRIME Community",description,alternates:{canonical:"/community/ideas/"+idea.id},openGraph:{title:idea.title+" | WARPRIME Community",description,url:"/community/ideas/"+idea.id,type:"article",images:["/og-image.svg"]}};
+ if(!idea)return {title:"Community Idea | WarPrime",robots:{index:false,follow:true}};
+ const description=idea.summary||idea.preview||"An approved community idea shared through WarPrime.";
+ return {title:idea.title+" | WarPrime Community",description,alternates:{canonical:"/community/ideas/"+idea.id},openGraph:{title:idea.title+" | WarPrime Community",description,url:"/community/ideas/"+idea.id,type:"article",images:["/og-image.svg"]}};
 }
 export default async function ApprovedIdeaPage({params}) {
  const idea=await getIdea(params.id); if(!idea)notFound();

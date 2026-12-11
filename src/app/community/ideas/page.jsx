@@ -2,10 +2,10 @@ import { supabase } from "../../../lib/public-supabase";
 import "../../public-discovery.css";
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Approved Community Ideas | WARPRIME",
-  description: "Discover community ideas reviewed and approved for public sharing through WARPRIME.",
+  title: "Approved Community Ideas | WarPrime",
+  description: "Discover community ideas reviewed and approved for public sharing through WarPrime.",
   alternates: { canonical: "/community/ideas" },
-  openGraph: { title: "Approved Community Ideas | WARPRIME", description: "Discover community ideas reviewed and approved for public sharing through WARPRIME.", url: "/community/ideas", type: "website", images: ["/og-image.svg"] }
+  openGraph: { title: "Approved Community Ideas | WarPrime", description: "Discover community ideas reviewed and approved for public sharing through WarPrime.", url: "/community/ideas", type: "website", images: ["/og-image.svg"] }
 };
 async function getApprovedIdeas() {
   const { data, error } = await supabase.from("public_collaboration_submissions")
@@ -17,7 +17,7 @@ async function getApprovedIdeas() {
 export default async function CommunityIdeasPage() {
   const ideas = await getApprovedIdeas();
   return <main className="public-discovery">
-    <div className="eyebrow">WARPRIME · COMMUNITY</div>
+    <div className="eyebrow">WarPrime · COMMUNITY</div>
     <h1>Ideas approved for the community.</h1>
     <p className="lead">This public directory displays submissions only after they have been approved for sharing. Private contact details and pending submissions are not shown.</p>
     {ideas.length ? <div className="grid">{ideas.map((idea) => <article className="panel" key={idea.id}>
