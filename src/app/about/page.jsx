@@ -17,6 +17,7 @@ const faqs=[
 const ld={"@context":"https://schema.org","@graph":[
  {"@type":"AboutPage","@id":SITE+"/about#page",url:SITE+"/about",name:"About WarPrime and Official Prime",isPartOf:{"@id":SITE+"/#website"},about:{"@id":SITE+"/#organization"},mainEntity:{"@id":SITE+"/#person"}},
  {"@type":"FAQPage",mainEntity:faqs.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))},
+ {"@type":"CreativeWork","@id":SITE+"/about#the-last-frequency",name:"The Last Frequency",description:"A WarPrime story of loyalty, deception, and the voice that arrived too late.",author:{"@id":SITE+"/#person"},publisher:{"@id":SITE+"/#organization"},image:SITE+"/the-last-frequency-warprime-poster.jpg",genre:"War drama"},
  {"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:SITE+"/"},{"@type":"ListItem",position:2,name:"About",item:SITE+"/about"}]}
 ]};
 const box={maxWidth:"760px",margin:"0 auto",padding:"40px 20px",color:"#e8e6df",fontFamily:"system-ui,sans-serif",lineHeight:1.65};
@@ -26,6 +27,7 @@ export default function About(){return <main style={{background:"#10110f",minHei
 <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(ld)}}/>
 <nav aria-label="Breadcrumb" style={{fontSize:"13px"}}><a href="/" style={a}>WarPrime home</a> › About</nav>
 <h1 style={{fontSize:"34px",margin:"18px 0 8px"}}>About WarPrime and Official Prime</h1>
+<figure style={{margin:"20px 0"}}><img src="/official-prime-onyekachi-emmanuel.jpg" alt="Official Prime (Onyekachi Emmanuel), Nigerian AI filmmaker and creator of WarPrime" width="240" style={{borderRadius:"12px",maxWidth:"60%",height:"auto"}}/><figcaption style={{fontSize:"13px",opacity:.8}}>Official Prime (Onyekachi Emmanuel), creator of WarPrime</figcaption></figure>
 <p style={{fontSize:"18px"}}>{BIO}</p>
 <h2 style={h2}>Who makes the work</h2>
 <p><strong>Official Prime</strong> (Onyekachi Emmanuel, born 2000) writes, researches, directs and edits every WarPrime film and story. He works from Port Harcourt, Nigeria, under the name <strong>WarPrime Media and Films</strong>, a one-person creative brand started in 2026. On camera and in the chat tool he appears as <strong>Commander Prime</strong>.</p>
@@ -36,6 +38,8 @@ export default function About(){return <main style={{background:"#10110f",minHei
 <li><strong>Storyboards with narration</strong> and original written stories, published on this site and on <a href="https://medium.com/@warprime" style={a}>Medium</a>.</li>
 <li><strong>Free tools</strong> — <a href="/forge" style={a}>Story Forge</a> turns any idea into a story and storyboard, and <a href="/chat" style={a}>Commander Prime</a> is an AI character you can ask about war history.</li>
 </ul>
+<h2 style={h2}>Featured: The Last Frequency</h2>
+<figure style={{margin:"12px 0"}}><img src="/the-last-frequency-warprime-poster.jpg" alt="The Last Frequency — a WarPrime story of loyalty, deception, and the voice that arrived too late. Poster by Official Prime (Mr War Official)" width="360" style={{borderRadius:"8px",maxWidth:"100%",height:"auto"}}/><figcaption style={{fontSize:"13px",opacity:.8}}>The Last Frequency — a WarPrime story of loyalty, deception, and the voice that arrived too late. AI-generated poster, credited to Mr War Official, a name Official Prime uses.</figcaption></figure>
 <h2 style={h2}>How AI is used</h2>
 <p>WarPrime is AI-assisted and human-written. AI tools generate the images, video clips and voices. The ideas, scripts, research, story structure, editing and final decisions come from Official Prime. Every film is an AI dramatization and is labelled as AI; nothing is presented as real archival footage. War is shown with respect and without gore.</p>
 <h2 style={h2}>How history facts are checked</h2>
