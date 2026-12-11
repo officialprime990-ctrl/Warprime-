@@ -3,6 +3,7 @@ import FilmNav from "../../../components/FilmNav";
 import FollowWarGang from "../../../components/FollowWarGang";
 import { SITE } from "../../../lib/brand";
 import { SWARM as F, LAST_FREQUENCY, abs } from "../../../lib/films";
+import { faqPageLd, FaqList } from "../../../lib/faq";
 
 const TITLE = "SWARM (WarPrime Original AI Film) — Trailer, Story & Characters";
 const DESC = "SWARM is a WarPrime Original AI film by Official Prime: a soldier whose skin becomes living butterflies, one for every comrade he couldn't bring home. Watch the official trailer. Made with AI.";
@@ -43,6 +44,7 @@ const ld = { "@context": "https://schema.org", "@graph": [
   video,
   { "@type": "WebPage", "@id": URL + "#page", url: URL, name: TITLE, description: DESC, isPartOf: { "@id": SITE + "/#website" },
     about: { "@id": URL + "#film" }, primaryImageOfPage: abs(F.keyArt), breadcrumb: { "@id": URL + "#breadcrumb" } },
+  faqPageLd(F.faqs, F.path, "faq"),
   { "@type": "BreadcrumbList", "@id": URL + "#breadcrumb", itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
     { "@type": "ListItem", position: 2, name: "Films", item: SITE + "/films" },
@@ -129,11 +131,11 @@ export default function SwarmPage() {
       <ul className="fm-links">{F.watch.map(w => <li key={w.url}><a href={w.url} rel="noopener" target="_blank"><b>{w.name}</b><span>{w.note}</span></a></li>)}</ul>
     </section>
 
-    <section className="fm-section fm-faq" aria-labelledby="faq">
+    <section className="fm-section fm-faq" id="faq" aria-labelledby="faq-h">
       <p className="fm-eye">Questions</p>
-      <h2 id="faq">About SWARM</h2>
-      {F.faqs.map(([q, a]) => <div key={q}><h3>{q}</h3><p>{a}</p></div>)}
-      <p style={{ marginTop: "18px" }}>More answers on the <a href="/about#questions">About page</a>.</p>
+      <h2 id="faq-h">SWARM questions</h2>
+      <FaqList faqs={F.faqs} />
+      <p style={{ marginTop: "18px" }}>Questions about WarPrime and Official Prime are answered on the <a href="/about#questions">About page</a>.</p>
     </section>
 
     <section className="fm-section" aria-labelledby="more">

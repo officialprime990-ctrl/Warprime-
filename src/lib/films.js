@@ -64,10 +64,18 @@ export const SWARM = {
   world:
     "Original fiction in WarPrime's own universe. All countries, armies, people and places are invented: the Free Coast of Varenne, Lumen Valley and the Hollow Wood. No real flags or insignia, and no gore.",
   faqs: [
-    ["What is SWARM?", "SWARM is a WarPrime Original AI film by Official Prime: an original war story about a soldier whose skin becomes living butterflies, one for every comrade he couldn't bring home. It is a feature of about 60 minutes in progress, made daily with free AI tools and released in parts."],
-    ["Who is Swarm?", "Swarm is Commander Prime, the WarPrime mascot. In the film he is Prime Okafor, a young WarPrime soldier whose body and face become covered in butterfly tattoos after a selection race against his rival, \u201cSpider\u201d Vance."],
-    ["Is SWARM made with AI?", "Yes. SWARM is made with AI. The images, video clips and voices are AI-generated using free tools; the story, screenplay and editing are by Official Prime. All characters, countries and armies are invented."],
-    ["Where can I watch the SWARM trailer?", "The official trailer is on the WarPrime website, the Internet Archive, Dailymotion, FilmFreeway, Odysee, X and Bluesky. The film is available soon on other streaming apps."]
+    { q: "What is SWARM by WarPrime?",
+      short: ["SWARM is a WarPrime Original AI film written and directed by Official Prime. It follows a young soldier whose skin becomes living butterflies, one for every comrade he couldn't bring home. It is a feature of about 60 minutes in progress, made daily with free AI tools and released in parts."],
+      detail: ["It is original fiction: every country, army and person in it is invented. ", ["Watch the trailer", "#trailer"], " or browse ", ["all WarPrime films", "/films"], "."] },
+    { q: "Who are the main characters in SWARM?",
+      short: ["The hero is Swarm, a young WarPrime corporal named Prime Okafor whose body and face become covered in butterfly tattoos. Swarm is Commander Prime, WarPrime's mascot. His rival is Corporal \u201cSpider\u201d Vance, a lean climber who races Prime in the selection race where everything changes."],
+      detail: ["Meet them in the ", ["characters section", "#characters"], ", and read who Commander Prime is on the ", ["About page", "/about#questions"], "."] },
+    { q: "Is SWARM made with AI?",
+      short: ["Yes. SWARM is made with AI and labelled that way everywhere it is posted. Its images, video clips and voices are generated with free AI tools such as Google Flow, Leonardo AI and Adobe Firefly. The story, screenplay, direction and editing are by Official Prime, and nothing is real footage."],
+      detail: ["See the full tool list and the parts released so far in ", ["How it's made", "#ai"], "."] },
+    { q: "Where can I watch the SWARM trailer?",
+      short: ["You can watch the official SWARM trailer at the top of this page, or on the Internet Archive, Dailymotion, FilmFreeway, Odysee, X and Bluesky. The full film is not out yet: SWARM is released in parts, and it will be available soon on other streaming apps."],
+      detail: ["Every link is in ", ["Where to watch SWARM", "#watch"], "."] }
   ]
 };
 

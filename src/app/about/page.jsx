@@ -1,5 +1,6 @@
 import { SITE, EMAIL, SOCIALS, BIO } from "../../lib/brand";
 import { SWARM, LAST_FREQUENCY } from "../../lib/films";
+import { faqPageLd, FaqList } from "../../lib/faq";
 import FilmNav from "../../components/FilmNav";
 import "../films/films.css";
 export const metadata={
@@ -10,17 +11,17 @@ export const metadata={
  twitter:{card:"summary_large_image",site:"@warprimeai",creator:"@warprimeai",title:"About WarPrime and Official Prime",description:"AI war films and true war-history stories by Official Prime, a Nigerian AI filmmaker.",images:["/opengraph-image"]}
 };
 const faqs=[
-["Who is behind WarPrime?","WarPrime is made by Official Prime, whose real name is Onyekachi Emmanuel. He is a Nigerian AI filmmaker based in Port Harcourt, Rivers State, and also appears as Commander Prime. WarPrime Media and Films is his creative brand; it is a solo project, not a registered company."],
-["What does WarPrime make?","Short cinematic AI war films, true war-history stories told in about a minute, narrated storyboards, written stories and an ebook in progress. The website also has two free tools: Story Forge, an AI story and storyboard generator, and Commander Prime, an AI chat character who tells war history."],
-["Are WarPrime videos real footage?","No. WarPrime films are AI-generated dramatizations and are labelled as AI. The history behind them is researched, but scenes, faces and voices are recreated, not archival footage."],
-["How is AI used?","AI tools generate images, video and voice. The stories, scripts, research, editing and final decisions are done by Official Prime. Fiction and true history are kept separate and labelled."],
-["How are history facts checked?","Each true-history story is checked against reputable sources such as the U.S. National Park Service, national museums, official military history offices and published histories. The sources are listed at the bottom of each history story, and corrections are made when an error is found."],
-...SWARM.faqs,
-["What is the War Gang?","The War Gang is the WarPrime community. Every WarPrime Short ends with a question to the War Gang, inviting viewers to say what they would have done."],
-["How can I contact WarPrime?","Email "+EMAIL+" or send a message on X at @warprimeai. Story ideas can be shared on the Ideas page."]];
+{q:"Who is Official Prime?",short:["Official Prime is the creator of WarPrime. His real name is Onyekachi Emmanuel, and he is a Nigerian AI filmmaker born in 2000 and based in Port Harcourt, Rivers State. He writes, researches, directs and edits every WarPrime film and story, and appears on screen as Commander Prime."],detail:["WarPrime Media and Films is his solo creative brand, started in 2026; it is not a registered company. See his work on the ",["Films page","/films"],"."]},
+{q:"Who is Commander Prime?",short:["Commander Prime is WarPrime's mascot and the on-screen persona of Official Prime. He has butterfly tattoos covering his body and face, wears a butterfly-pattern black jacket and speaks in a deep, calm voice. He is the hero Swarm in SWARM, the first WarPrime Original AI film."],detail:["Read his origin story on the ",["SWARM film page","/films/swarm"],", or ask him about war history in ",["Chat with Commander Prime","/chat"],", an AI chat character."]},
+{q:"What does WarPrime make?",short:["WarPrime makes cinematic AI war films, true war-history stories told in about a minute, narrated storyboards and written stories. Its first feature, SWARM, is in progress. The website also offers two free tools: Story Forge, an AI story and storyboard generator, and the Commander Prime history chat."],detail:["Browse ",["all WarPrime films","/films"],", the ",["latest war-history stories","/updates"]," or try ",["Story Forge","/forge"],"."]},
+{q:"Are WarPrime videos real footage?",short:["No. WarPrime films are AI-generated dramatizations and are labelled as made with AI. The history behind them is researched, but scenes, faces and voices are recreated with AI tools, not taken from archival footage. Original films such as SWARM use invented characters, countries and armies."],detail:["Each true-history story lists its sources, for example ",["the Pearl Harbor radar warning story","/content/pearl-harbor-radar-warning-nobody-believed"],"."]},
+{q:"How does WarPrime use AI?",short:["AI tools generate WarPrime's images, video clips and voices. The ideas, scripts, research, story structure, editing and final decisions come from Official Prime. Fiction and true history are kept separate and labelled, every film is marked as made with AI, and war is shown with respect and without gore."],detail:["See how SWARM is made one scene a day on ",["the SWARM page","/films/swarm#ai"],"."]},
+{q:"How are WarPrime history facts checked?",short:["Each true-history story is checked against reputable sources before publishing, such as the U.S. National Park Service, national museums, official military history offices and published histories. The sources are listed at the bottom of each history story, and corrections are made when an error is found."],detail:["Spotted a mistake? Email ",[EMAIL,"mailto:"+EMAIL]," and it will be corrected. Read the ",["latest stories","/updates"],"."]},
+{q:"What is the War Gang?",short:["The War Gang is the WarPrime community. Every WarPrime Short ends with a question for the War Gang, inviting viewers to say what they would have done in that moment. Anyone can join by following WarPrime on X, TikTok, Bluesky, Pinterest, Medium or the WhatsApp channel."],detail:["All links are on the ",["Contact page","/contact"],". There is no newsletter or sign-up."]},
+{q:"How can I contact WarPrime?",short:["Email "+EMAIL+" or send a message on X to @warprimeai, the fastest way to get a reply. WarPrime welcomes collaborations, film festival and press enquiries, and story ideas from the War Gang community. Story ideas can also be shared publicly on the Ideas page."],detail:["Every channel is listed on the ",["Contact page","/contact"],"; ideas go to the ",["Ideas page","/ideas"],"."]}];
 const ld={"@context":"https://schema.org","@graph":[
  {"@type":"AboutPage","@id":SITE+"/about#page",url:SITE+"/about",name:"About WarPrime and Official Prime",isPartOf:{"@id":SITE+"/#website"},about:{"@id":SITE+"/#organization"},mainEntity:{"@id":SITE+"/#person"}},
- {"@type":"FAQPage",mainEntity:faqs.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))},
+ faqPageLd(faqs,"/about","faq"),
  {"@type":"CreativeWork","@id":SITE+"/about#the-last-frequency",name:"The Last Frequency",description:"A WarPrime story of loyalty, deception, and the voice that arrived too late.",author:{"@id":SITE+"/#person"},publisher:{"@id":SITE+"/#organization"},image:SITE+"/the-last-frequency-warprime-poster.jpg",url:LAST_FREQUENCY.medium,genre:"War drama"},
  {"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:SITE+"/"},{"@type":"ListItem",position:2,name:"About",item:SITE+"/about"}]}
 ]};
@@ -53,7 +54,8 @@ export default function About(){return <main style={{background:"#10110f",minHei
 <h2 style={h2}>How history facts are checked</h2>
 <p>True-history stories are checked against reputable sources before publishing: national park and museum records, official military history offices and published histories. Each history story ends with a <strong>Sources</strong> section linking to the pages used. Fiction is always labelled as fiction and kept separate from history. If you spot an error, email <a href={"mailto:"+EMAIL} style={a}>{EMAIL}</a> and it will be corrected.</p>
 <h2 style={h2} id="questions">Questions people ask</h2>
-{faqs.map(([q,ans])=><section key={q} style={{margin:"18px 0"}}><h3 style={{fontSize:"18px",margin:"0 0 4px",color:"#c4f25b"}}>{q}</h3><p style={{margin:0}}>{ans}</p></section>)}
+<FaqList faqs={faqs} qStyle={{fontSize:"18px",margin:"0 0 4px",color:"#c4f25b"}} linkStyle={a}/>
+<p>Questions about the film itself are answered on the <a href="/films/swarm#faq" style={a}>SWARM page</a>.</p>
 <h2 style={h2}>Contact and profiles</h2>
 <p>Email: <a href={"mailto:"+EMAIL} style={a}>{EMAIL}</a></p>
 <ul>{SOCIALS.map(s=><li key={s.url}>{s.name}: <a href={s.url} rel="me noopener" style={a}>{s.handle}</a></li>)}</ul>
