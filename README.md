@@ -1,6 +1,6 @@
 # WarPrime — AI war films and true war-history stories
 
-**Live site:** https://warprime-creator-profile.vercel.app/
+**Live site:** https://warprimeai.vercel.app/
 
 WarPrime (WarPrime Media and Films) is the creative brand of **Official Prime** — Onyekachi Emmanuel, also known as Commander Prime — a Nigerian AI filmmaker from Port Harcourt. He turns true war history and original war stories into cinematic AI short films, narrated storyboards and written stories, told with respect and without gore, for a community called the **War Gang**.
 
@@ -15,10 +15,10 @@ The Next.js 14 (app router) source for the WarPrime website:
 - Structured data (schema.org JSON-LD), sitemap, robots and `llms.txt` for search and AI engines
 
 ## Links
-- Website: https://warprime-creator-profile.vercel.app/
-- About: https://warprime-creator-profile.vercel.app/about
-- Films: https://warprime-creator-profile.vercel.app/films
-- SWARM: https://warprime-creator-profile.vercel.app/films/swarm
+- Website: https://warprimeai.vercel.app/
+- About: https://warprimeai.vercel.app/about
+- Films: https://warprimeai.vercel.app/films
+- SWARM: https://warprimeai.vercel.app/films/swarm
 - X: https://x.com/warprimeai
 - TikTok: https://www.tiktok.com/@warprimeai
 - Bluesky: https://bsky.app/profile/warprime.bsky.social

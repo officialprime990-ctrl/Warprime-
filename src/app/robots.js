@@ -1,4 +1,4 @@
-const SITE = "https://warprime-creator-profile.vercel.app";
+const SITE = "https://warprimeai.vercel.app";
 const AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Perplexity-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Google-Extended", "Googlebot", "Bingbot", "Applebot", "Applebot-Extended", "DuckDuckBot"];
 export default function robots() {
   return {

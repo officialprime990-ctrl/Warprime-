@@ -6,7 +6,7 @@ const videoSchema = {
   name:"WarPrime Idea Lab Preview",
   description:"A preview of the WarPrime Idea Lab creative project.",
   contentUrl:videoUrl,
-  publisher:{"@type":"Person",name:"WarPrime",url:"https://warprime-creator-profile.vercel.app/"}
+  publisher:{"@type":"Person",name:"WarPrime",url:"https://warprimeai.vercel.app/"}
 };
 export const metadata = {
   title: "WarPrime Idea Lab Preview | Original Video",
