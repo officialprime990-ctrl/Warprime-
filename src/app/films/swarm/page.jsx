@@ -26,7 +26,7 @@ const video = {
   description: F.logline + " Made with AI; characters and places are invented.",
   thumbnailUrl: [abs(F.keyArt), abs(F.poster), F.trailer.dailymotionThumb],
   uploadDate: F.trailer.uploadDate, duration: F.trailer.duration,
-  embedUrl: F.trailer.dailymotionEmbed, contentUrl: F.trailer.contentUrl, url: F.trailer.archivePage,
+  embedUrl: F.trailer.odyseeEmbed, contentUrl: F.trailer.contentUrl, url: F.trailer.archivePage,
   inLanguage: "en", isFamilyFriendly: true,
   author: { "@id": SITE + "/#person" }, publisher: { "@id": SITE + "/#organization" },
   sameAs: F.watch.map(w => w.url)
@@ -69,8 +69,8 @@ export default function SwarmPage() {
       <section aria-labelledby="trailer">
         <p className="fm-eye">Official trailer</p>
         <h2 id="trailer">Watch the SWARM trailer</h2>
-        <div className="fm-video"><iframe src={F.trailer.dailymotionEmbed} title="SWARM official trailer (Made with AI) on Dailymotion" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /></div>
-        <p className="fm-small">Trailer played from Dailymotion. Full-quality download on the <a href={F.trailer.archivePage} rel="noopener" target="_blank">Internet Archive</a>. Made with AI.</p>
+        <div className="fm-video"><iframe src={F.trailer.odyseeEmbed} title="SWARM official trailer (Made with AI) on Odysee" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /></div>
+        <p className="fm-small">Trailer played from Odysee. Can't play it here? <a href="https://www.dailymotion.com/video/xc3dopi" rel="noopener" target="_blank">Watch on Dailymotion</a> or the <a href={F.trailer.archivePage} rel="noopener" target="_blank">Internet Archive</a>. Made with AI.</p>
         <p><strong>{F.caption}</strong></p>
         <a className="fm-cta solid" href="#watch">More places to watch</a><a className="fm-cta" href="#story">Read the story</a>
       </section>

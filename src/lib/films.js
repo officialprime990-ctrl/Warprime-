@@ -23,6 +23,7 @@ export const SWARM = {
     archivePage: "https://archive.org/details/SWARM-official-trailer-warprime",
     contentUrl: "https://archive.org/download/SWARM-official-trailer-warprime/SWARM-trailer-16x9.mp4",
     archiveThumb: "https://archive.org/download/SWARM-official-trailer-warprime/__ia_thumb.jpg",
+    odyseeEmbed: "https://odysee.com/$/embed/@WarPrime:6/SWARM-trailer-16x9:5",
     dailymotionEmbed: "https://www.dailymotion.com/embed/video/xc3dopi",
     dailymotionThumb: "https://s2.dmcdn.net/v/hbb5M1h5qQLNURdRU/x720",
     uploadDate: "2026-12-08T00:19:16+01:00",
