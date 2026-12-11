@@ -11,7 +11,7 @@ export default async function sitemap() {
     "/stories/my-name-is-emotions",
     "/stories/my-boss-why-are-you-looking-at-me",
     "/videos/idea-lab-preview", "/qcreate/discover",
-    "/community/ideas", "/about", "/contact", "/privacy", "/updates", "/forge"
+    "/community/ideas", "/about", "/contact", "/privacy", "/updates", "/forge", "/chat"
   ].map((path) => ({ url: SITE + path }));
   const [{data: ideas}, {data: content}] = await Promise.all([
     supabase.from("public_collaboration_submissions").select("id,created_at"),

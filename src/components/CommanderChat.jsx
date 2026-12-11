@@ -1,0 +1,95 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+
+const STORE_KEY = "warprime-commander-chat-v1";
+const MAX_STORED = 60;
+const STARTERS = [
+  "Give me a war film idea",
+  "Turn my idea into a storyboard",
+  "Tell me a WWII fact",
+  "Write a 45-second Short script hook"
+];
+const GREETING = "Commander Prime reporting for duty! Drop a war film idea, ask for a storyboard, a script or a history fact. Pidgin and slang welcome.";
+
+function load() {
+  try { const v = JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); return Array.isArray(v) ? v.filter((m) => m && typeof m.content === "string" && (m.role === "user" || m.role === "assistant")) : []; }
+  catch { return []; }
+}
+function save(msgs) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(msgs.slice(-MAX_STORED))); window.dispatchEvent(new Event("warprime-chat-sync")); } catch {}
+}
+const tidy = (t) => t.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#{1,6}\s+/gm, "");
+
+export default function CommanderChat({ compact = false }) {
+  const [msgs, setMsgs] = useState([]);
+  const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const [copied, setCopied] = useState(-1);
+  const scroller = useRef(null);
+  const box = useRef(null);
+
+  useEffect(() => {
+    setMsgs(load());
+    const sync = () => setMsgs(load());
+    window.addEventListener("storage", sync);
+    window.addEventListener("warprime-chat-sync", sync);
+    return () => { window.removeEventListener("storage", sync); window.removeEventListener("warprime-chat-sync", sync); };
+  }, []);
+
+  useEffect(() => { const el = scroller.current; if (el) el.scrollTop = el.scrollHeight; }, [msgs, busy, err]);
+
+  async function send(text) {
+    const content = (text ?? input).trim().slice(0, 2000);
+    if (!content || busy) return;
+    const next = [...msgs, { role: "user", content }];
+    setMsgs(next); save(next); setInput(""); setErr(""); setBusy(true);
+    if (box.current) box.current.style.height = "";
+    try {
+      const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: next.slice(-12) }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.reply) throw new Error(d.error || "Commander Prime is reloading… Give it a minute and send that again, War Gang.");
+      const done = [...next, { role: "assistant", content: d.reply }];
+      setMsgs(done); save(done);
+    } catch (e) {
+      setErr(e.message && e.message !== "Failed to fetch" ? e.message : "Commander Prime is reloading… Check your connection and try again.");
+    } finally { setBusy(false); }
+  }
+
+  function newChat() { setMsgs([]); save([]); setErr(""); setInput(""); }
+  async function copy(i, text) {
+    try { await navigator.clipboard.writeText(text); setCopied(i); setTimeout(() => setCopied(-1), 1500); } catch {}
+  }
+  function onKey(e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }
+  function grow(e) { setInput(e.target.value); e.target.style.height = "auto"; e.target.style.height = Math.min(e.target.scrollHeight, 140) + "px"; }
+
+  return (
+    <div className={"cp-chat" + (compact ? " cp-compact" : "")}>
+      <div className="cp-bar">
+        <span className="cp-status"><i />COMMANDER PRIME</span>
+        <button type="button" className="cp-new" onClick={newChat} disabled={busy}>+ NEW CHAT</button>
+      </div>
+      <div className="cp-scroll" ref={scroller} aria-live="polite">
+        <div className="cp-msg cp-bot"><div className="cp-bubble">{GREETING}</div></div>
+        {!msgs.length && (
+          <div className="cp-starters">
+            {STARTERS.map((s) => <button type="button" key={s} onClick={() => send(s)}>{s}</button>)}
+          </div>
+        )}
+        {msgs.map((m, i) => (
+          <div key={i} className={"cp-msg " + (m.role === "user" ? "cp-user" : "cp-bot")}>
+            <div className="cp-bubble">{m.role === "assistant" ? tidy(m.content) : m.content}</div>
+            {m.role === "assistant" && <button type="button" className="cp-copy" onClick={() => copy(i, tidy(m.content))}>{copied === i ? "COPIED ✓" : "COPY"}</button>}
+          </div>
+        ))}
+        {busy && <div className="cp-msg cp-bot"><div className="cp-bubble cp-typing" aria-label="Commander Prime is typing"><i /><i /><i /></div></div>}
+        {err && <div className="cp-err">{err}</div>}
+      </div>
+      <form className="cp-form" onSubmit={(e) => { e.preventDefault(); send(); }}>
+        <textarea ref={box} rows={1} value={input} onChange={grow} onKeyDown={onKey} maxLength={2000} placeholder="Message Commander Prime…" aria-label="Message Commander Prime" />
+        <button type="submit" className="cp-send" disabled={busy || !input.trim()} aria-label="Send">➤</button>
+      </form>
+      <p className="cp-fine">AI replies can be wrong. Chats stay in this browser only. <a href="/privacy">Privacy</a></p>
+    </div>
+  );
+}
