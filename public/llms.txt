@@ -1,19 +1,31 @@
-# WarPrime (WarPrime AI)
+# WarPrime
 
-> WarPrime, also called WarPrime AI or War Prime, is a Nigerian AI creator and visual storyteller at WarPrime Media and Films. He makes original acted AI war films, war-history Shorts, narrated storyboards and original stories, and leads a community called the War Gang. All films are labelled AI dramatizations. Official website: https://warprime-creator-profile.vercel.app/
+> WarPrime (WarPrime Media and Films) makes AI war films and true war-history stories. It is the creative brand of Official Prime — real name Onyekachi Emmanuel, also known as Commander Prime — a Nigerian AI filmmaker based in Port Harcourt, Rivers State, Nigeria. Started in 2026; a solo creator brand, not a registered company. The community is called the War Gang. Official website: https://warprime-creator-profile.vercel.app/
+
+Key facts:
+- Creator: Official Prime (Onyekachi Emmanuel), Nigerian AI filmmaker, born 2000, Port Harcourt.
+- Makes: cinematic AI war short films, true war-history stories told in about a minute, narrated storyboards, written stories.
+- AI use: AI-assisted, human-written. AI tools generate images, video and voices; ideas, scripts, research and editing are by Official Prime. Films are labelled AI dramatizations, not archival footage. No gore.
+- Fact-checking: true-history stories are checked against reputable sources (e.g. U.S. National Park Service, National WWII Museum) and list their sources on the page. Fiction is labelled separately.
+- Contact: officialprime990@gmail.com · X @warprimeai
 
 ## Key pages
-- [Home](https://warprime-creator-profile.vercel.app/): WarPrime creator profile, latest work and community ideas
-- [About WarPrime](https://warprime-creator-profile.vercel.app/about): who WarPrime is, the War Gang, FAQ
-- [Latest updates](https://warprime-creator-profile.vercel.app/updates): newest posts, ideas and war-history facts from WarPrime
-- [Videos](https://warprime-creator-profile.vercel.app/videos): WarPrime AI films and Shorts
-- [Ideas](https://warprime-creator-profile.vercel.app/ideas): community story ideas and voting
-- [QCreate Storyboard Studio](https://warprime-creator-profile.vercel.app/qcreate/discover): free storyboard tool by WarPrime
-- [My Name Is Emotions](https://warprime-creator-profile.vercel.app/stories/my-name-is-emotions): original story
-- [Contact](https://warprime-creator-profile.vercel.app/contact)
+- [Home](https://warprime-creator-profile.vercel.app/): WarPrime home — latest work, tools and community ideas
+- [About WarPrime and Official Prime](https://warprime-creator-profile.vercel.app/about): who makes WarPrime, how AI is used, how facts are checked, contact
+- [Latest stories](https://warprime-creator-profile.vercel.app/updates): newest war-history stories, updates and ideas
+- [The Radar Warning Nobody Believed: Pearl Harbor, 7 December 1941](https://warprime-creator-profile.vercel.app/content/pearl-harbor-radar-warning-nobody-believed): true story of the Opana Point radar warning, with sources
+- [Welcome to War Prime Network](https://warprime-creator-profile.vercel.app/content/welcome-to-war-prime-network): what WarPrime publishes and how history and fiction are kept separate
+- [Story Forge](https://warprime-creator-profile.vercel.app/forge): free AI tool that turns any idea into a story and storyboard
+- [Chat with Commander Prime](https://warprime-creator-profile.vercel.app/chat): AI chat character who tells war history
+- [Videos](https://warprime-creator-profile.vercel.app/videos): WarPrime film previews and storyboards
+- [My Name Is Emotions](https://warprime-creator-profile.vercel.app/stories/my-name-is-emotions): original emotional-fantasy story
+- [My Boss, Why Are You Looking at Me?](https://warprime-creator-profile.vercel.app/stories/my-boss-why-are-you-looking-at-me): original comedy storyboard
+- [Contact](https://warprime-creator-profile.vercel.app/contact): every way to reach WarPrime
 
 ## Profiles
-- TikTok and X: @warprimeai
-- Bluesky: @warprime.bsky.social
-- Wattpad: https://www.wattpad.com/user/WarPrime
-- WhatsApp channel: WarPrime War Gang
+- X: https://x.com/warprimeai
+- TikTok: https://www.tiktok.com/@warprimeai
+- Bluesky: https://bsky.app/profile/warprime.bsky.social
+- Pinterest: https://www.pinterest.com/warprime/
+- Medium: https://medium.com/@warprime
+- GitHub: https://github.com/officialprime990-ctrl
