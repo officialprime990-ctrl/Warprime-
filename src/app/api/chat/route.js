@@ -111,7 +111,14 @@ export async function POST(req) {
   if (process.env.GEMINI_API_KEY) providers.push(["gemini", () => viaGemini(process.env.GEMINI_API_KEY, msgs)]);
   const gwToken = process.env.AI_GATEWAY_API_KEY || req.headers.get("x-vercel-oidc-token") || process.env.VERCEL_OIDC_TOKEN;
   if (gwToken) providers.push(["vercel-ai-gateway", () => viaOpenAICompatible("https://ai-gateway.vercel.sh/v1/chat/completions", { Authorization: `Bearer ${gwToken}` }, "google/gemini-2.5-flash", msgs)]);
-  providers.push(["pollinations", () => viaOpenAICompatible("https://text.pollinations.ai/openai", {}, "openai", msgs)]);
+  // Keyless Pollinations has a short per-IP cooldown, so retry it briefly before giving up.
+  const pollinate = () => viaOpenAICompatible("https://text.pollinations.ai/openai", {}, "openai", msgs);
+  providers.push(["pollinations", async () => {
+    for (const wait of [0, 4000, 8000]) {
+      if (wait) await new Promise((r) => setTimeout(r, wait));
+      try { return await pollinate(); } catch (e) { if (wait === 8000) throw e; }
+    }
+  }]);
 
   for (const [name, run] of providers) {
     try {
