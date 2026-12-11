@@ -37,7 +37,7 @@ export default function Films() {
       <p style={{ maxWidth: "680px", fontSize: "18px" }}>Original war stories, told as films. Every WarPrime film is written and edited by Official Prime and made with AI. Characters and countries in the originals are invented, and there is no gore.</p>
     </header>
 
-    <article className="fm-film">
+    <article className="fm-film wide">
       <a href={SWARM.path}><img src={SWARM.keyArt} width="1376" height="768" alt="SWARM key art: Commander Prime with butterfly tattoos in a ruined town. AI-generated." /></a>
       <div>
         <p className="fm-eye">WarPrime Original · Feature in progress</p>

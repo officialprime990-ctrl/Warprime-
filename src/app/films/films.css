@@ -42,12 +42,15 @@
 .fm-cta{display:inline-block;border:1px solid #c4f25b;padding:13px 18px;color:#c4f25b;text-decoration:none;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin:8px 10px 0 0}
 .fm-cta.solid{background:#c4f25b;color:#10110f !important}
 .fm-film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:center;border:1px solid #34352e;background:#151612;padding:22px;margin:0 0 26px}
+.fm-film.wide{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.fm-card.textonly{background:linear-gradient(160deg,#1b1d16,#151612 60%)}
+.fm-card.textonly .body{display:flex;flex-direction:column;justify-content:center;flex:1}
 .fm-film img{width:100%;height:auto;display:block}
 .fm-faq h3{color:#c4f25b;font-size:18px;margin:20px 0 4px}
 .fm-faq p{margin:0}
 .fm-follow{border:1px solid #34352e;background:#151612;padding:26px}
 @media (max-width:820px){
- .fm-grid,.fm-film{grid-template-columns:1fr}
+ .fm-grid,.fm-film,.fm-film.wide{grid-template-columns:1fr}
  .fm-nav .links{gap:12px}
  .fm-hero-copy{position:static;background:#0b0c0a}
 }

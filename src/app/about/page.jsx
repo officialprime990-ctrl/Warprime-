@@ -1,5 +1,7 @@
 import { SITE, EMAIL, SOCIALS, BIO } from "../../lib/brand";
 import { SWARM, LAST_FREQUENCY } from "../../lib/films";
+import FilmNav from "../../components/FilmNav";
+import "../films/films.css";
 export const metadata={
  title:"About WarPrime and Official Prime | Nigerian AI War Filmmaker",
  description:"Who makes WarPrime: Official Prime (Onyekachi Emmanuel), a Nigerian AI filmmaker in Port Harcourt. What WarPrime Media and Films makes, how AI is used, how history facts are checked, and how to get in touch.",
@@ -25,7 +27,7 @@ const ld={"@context":"https://schema.org","@graph":[
 const box={maxWidth:"760px",margin:"0 auto",padding:"40px 20px",color:"#e8e6df",fontFamily:"system-ui,sans-serif",lineHeight:1.65};
 const h2={marginTop:"32px",fontSize:"24px"};
 const a={color:"#c4f25b"};
-export default function About(){return <main style={{background:"#10110f",minHeight:"100vh"}}><div style={box}>
+export default function About(){return <main style={{background:"#10110f",minHeight:"100vh"}}><FilmNav current="/about"/><div style={box}>
 <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(ld)}}/>
 <nav aria-label="Breadcrumb" style={{fontSize:"13px"}}><a href="/" style={a}>WarPrime home</a> › About</nav>
 <h1 style={{fontSize:"34px",margin:"18px 0 8px"}}>About WarPrime and Official Prime</h1>
