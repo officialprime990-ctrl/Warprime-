@@ -19,4 +19,4 @@ export const LEAD="WarPrime is the AI film brand of Nigerian creator Official Pr
 export const UPDATED={iso:"2026-12-11",text:"11 December 2026"};
 export const fmtDate=(v)=>{const d=new Date(v);return isNaN(d)?"":d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"Africa/Lagos"})};
 // Normalise stray brand spellings in database text (titles, summaries, bodies); URLs/handles are lowercase and untouched.
-export const brandText=(t)=>typeof t==="string"?t.replace(/\bWAR PRIME\b|\bWar Prime\b|\bWARPRIME\b|\bWarprime\b/g,"WarPrime"):t;
+export const brandText=(t)=>typeof t==="string"?t.replace(/\bWAR PRIME NETWORK\b/g,"WarPrime Network").replace(/\bWAR PRIME\b|\bWar Prime\b|\bWARPRIME\b|\bWarprime\b/g,"WarPrime"):t;
