@@ -1,0 +1,152 @@
+import "../films.css";
+import FilmNav from "../../../components/FilmNav";
+import FollowWarGang from "../../../components/FollowWarGang";
+import { SITE } from "../../../lib/brand";
+import { SWARM as F, LAST_FREQUENCY, abs } from "../../../lib/films";
+
+const TITLE = "SWARM (WarPrime Original AI Film) — Trailer, Story & Characters";
+const DESC = "SWARM is a WarPrime Original AI film by Official Prime: a soldier whose skin becomes living butterflies, one for every comrade he couldn't bring home. Watch the official trailer. Made with AI.";
+const URL = SITE + F.path;
+
+export const metadata = {
+  title: TITLE,
+  description: DESC,
+  keywords: ["SWARM", "SWARM WarPrime", "SWARM AI film", "WarPrime Original", "Commander Prime", "Official Prime", "AI war film", "AI movie trailer", "Made with AI"],
+  alternates: { canonical: F.path },
+  openGraph: {
+    type: "video.movie", url: F.path, siteName: "WARPRIME", title: "SWARM — A WarPrime Original AI Film",
+    description: F.tagline + " Watch the official trailer. Made with AI.",
+    images: [{ url: F.ogImage, width: 1200, height: 630, alt: "SWARM key art: Commander Prime with butterfly tattoos as butterflies rise from a burning town. AI-generated." }]
+  },
+  twitter: { card: "summary_large_image", site: "@warprimeai", creator: "@warprimeai", title: "SWARM — A WarPrime Original AI Film", description: F.tagline + " Watch the official trailer. Made with AI.", images: [F.ogImage] }
+};
+
+const video = {
+  "@type": "VideoObject", "@id": URL + "#trailer", name: F.trailer.name,
+  description: F.logline + " Made with AI; characters and places are invented.",
+  thumbnailUrl: [abs(F.keyArt), abs(F.poster), F.trailer.archiveThumb],
+  uploadDate: F.trailer.uploadDate, duration: F.trailer.duration,
+  embedUrl: F.trailer.embedUrl, contentUrl: F.trailer.contentUrl, url: F.trailer.archivePage,
+  inLanguage: "en", isFamilyFriendly: true,
+  author: { "@id": SITE + "/#person" }, publisher: { "@id": SITE + "/#organization" },
+  sameAs: F.watch.map(w => w.url)
+};
+const ld = { "@context": "https://schema.org", "@graph": [
+  { "@type": ["Movie", "CreativeWork"], "@id": URL + "#film", name: "SWARM", alternateName: "SWARM: A WarPrime Original", url: URL,
+    description: F.logline, abstract: F.tagline, image: [abs(F.keyArt), abs(F.poster)], genre: ["War drama", "Action", "Fantasy"],
+    inLanguage: "en", countryOfOrigin: { "@type": "Country", name: "Nigeria" }, creativeWorkStatus: "In production",
+    author: { "@id": SITE + "/#person" }, director: { "@id": SITE + "/#person" }, creator: { "@id": SITE + "/#person" },
+    publisher: { "@id": SITE + "/#organization" }, productionCompany: { "@id": SITE + "/#organization" },
+    character: [{ "@type": "Person", name: "Swarm (Prime Okafor / Commander Prime)" }, { "@type": "Person", name: "\"Spider\" Vance" }],
+    keywords: "AI film, made with AI, war drama, butterflies, Commander Prime, WarPrime Original",
+    trailer: { "@id": URL + "#trailer" }, isPartOf: { "@id": SITE + "/#website" }, sameAs: ["https://filmfreeway.com/SWARM319"] },
+  video,
+  { "@type": "WebPage", "@id": URL + "#page", url: URL, name: TITLE, description: DESC, isPartOf: { "@id": SITE + "/#website" },
+    about: { "@id": URL + "#film" }, primaryImageOfPage: abs(F.keyArt), breadcrumb: { "@id": URL + "#breadcrumb" } },
+  { "@type": "BreadcrumbList", "@id": URL + "#breadcrumb", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
+    { "@type": "ListItem", position: 2, name: "Films", item: SITE + "/films" },
+    { "@type": "ListItem", position: 3, name: "SWARM", item: URL }] }
+] };
+
+export default function SwarmPage() {
+  return <main className="fm">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+    <FilmNav current="/films" />
+    <nav aria-label="Breadcrumb" className="fm-crumb"><a href="/">Home</a> › <a href="/films">Films</a> › SWARM</nav>
+
+    <header className="fm-hero">
+      <img src={F.keyArt} width="1376" height="768" alt="SWARM key art: Commander Prime, covered in butterfly tattoos, stands in a ruined town as butterflies rise from his body. AI-generated image." fetchPriority="high" />
+      <div className="fm-hero-copy">
+        <p className="fm-eye">{F.kicker}</p>
+        <h1>SWARM</h1>
+        <p className="fm-tag">{F.tagline}</p>
+        <div className="fm-badges"><span className="fm-badge ai">Made with AI</span><span className="fm-badge">{F.status}</span><span className="fm-badge">~60 min feature</span><span className="fm-badge">Original fiction</span></div>
+      </div>
+    </header>
+
+    <div className="fm-grid">
+      <section aria-labelledby="trailer">
+        <p className="fm-eye">Official trailer</p>
+        <h2 id="trailer">Watch the SWARM trailer</h2>
+        <div className="fm-video"><iframe src={F.trailer.embedUrl} title="SWARM official trailer (Made with AI) on the Internet Archive" loading="lazy" allow="fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /></div>
+        <p className="fm-small">Trailer hosted on the Internet Archive. Can't play it here? <a href="https://www.dailymotion.com/video/xc3dopi" rel="noopener" target="_blank">Watch on Dailymotion</a>. Made with AI.</p>
+        <p><strong>{F.caption}</strong></p>
+        <a className="fm-cta solid" href="#watch">More places to watch</a><a className="fm-cta" href="#story">Read the story</a>
+      </section>
+      <aside className="fm-poster">
+        <img src={F.poster} width="720" height="1280" alt="SWARM poster: A WarPrime Original. Every butterfly is someone he couldn't bring home. Official Prime, WarPrime Media and Films, made with AI." loading="lazy" />
+      </aside>
+    </div>
+
+    <section className="fm-section" id="story" aria-labelledby="story-h">
+      <p className="fm-eye">The story</p>
+      <h2 id="story-h">Every butterfly is a name</h2>
+      <p style={{ fontSize: "19px", color: "#e8e6df" }}>{F.logline}</p>
+      <p>It begins with <em>The Race</em>: Prime and his rival are forced into a selection race through the Hollow Wood, where the old butterfly hives live. When Vance stumbles into a hive, Prime gives up the win and goes back for him. The bites leave no blood. They turn Prime's skin into living butterfly tattoos, and he becomes Swarm.</p>
+      <p>Every butterfly is someone he couldn't bring home. Using the swarm costs one butterfly, and when it leaves, he forgets that person. <strong>{F.theme}</strong></p>
+      <p className="fm-small">{F.world}</p>
+    </section>
+
+    <section className="fm-section" aria-labelledby="characters">
+      <p className="fm-eye">Characters</p>
+      <h2 id="characters">Swarm and his rival</h2>
+      <div className="fm-cards">
+        {F.characters.map(c => <article key={c.name} className={"fm-card" + (c.img ? "" : " textonly")}>
+          {c.img ? <img src={c.img} alt={c.alt} width="480" height="270" loading="lazy" /> : null}
+          <div className="body">{c.img ? null : <div className="mark" aria-hidden="true">VS</div>}<h3>{c.name}</h3><p>{c.text}</p><p className="quote">{c.line}</p></div>
+        </article>)}
+      </div>
+    </section>
+
+    <section className="fm-section" aria-labelledby="commander">
+      <div className="fm-film" style={{ margin: 0 }}>
+        <img src="/films/swarm/swarm-trailer-butterflies.jpg" width="480" height="270" alt="Swarm releases a black river of butterflies into the smoke. AI-generated still from the SWARM trailer." loading="lazy" />
+        <div>
+          <p className="fm-eye">WarPrime's mascot</p>
+          <h2 id="commander">Swarm is Commander Prime</h2>
+          <p>Commander Prime is the face of WarPrime and the voice of the War Gang. In SWARM he finally gets his origin story: the butterfly tattoos, the butterfly-pattern black jacket, the cornrows and the deep, calm voice. His words: <em>&ldquo;For the next one.&rdquo;</em></p>
+          <a className="fm-cta" href="/chat">Chat with Commander Prime</a><a className="fm-cta" href="/about">Who makes WarPrime</a>
+        </div>
+      </div>
+    </section>
+
+    <section className="fm-section" aria-labelledby="ai">
+      <p className="fm-eye">How it's made</p>
+      <h2 id="ai">Made with AI, one scene a day</h2>
+      <p>SWARM is made with AI. Official Prime wrote the full screenplay (54 scenes, about one minute each) and makes the film one scene a day with free AI video tools, then edits each scene and releases it as a new part. The finished parts will be assembled into the full feature. The images, video clips and voices are AI-generated; the story, screenplay, direction and editing are his. All characters, countries and armies are invented, and nothing is real footage.</p>
+      <p>Free AI tools used so far:</p>
+      <ul className="fm-tools">{F.tools.map(t => <li key={t}>{t}</li>)}</ul>
+      <h3 style={{ marginTop: "26px" }}>Parts released so far</h3>
+      <ul>{F.parts.map(p => <li key={p.n}><a href={p.url} rel="noopener" target="_blank">Part {p.n}: {p.title}</a> (on X)</li>)}</ul>
+      <p className="fm-small">Status: {F.status}. New parts are posted on <a href="https://x.com/warprimeai" rel="noopener" target="_blank">X @warprimeai</a>.</p>
+    </section>
+
+    <section className="fm-section" id="watch" aria-labelledby="watch-h">
+      <p className="fm-eye">Watch the trailer</p>
+      <h2 id="watch-h">Where to watch SWARM</h2>
+      <p>{F.caption}</p>
+      <ul className="fm-links">{F.watch.map(w => <li key={w.url}><a href={w.url} rel="noopener" target="_blank"><b>{w.name}</b><span>{w.note}</span></a></li>)}</ul>
+    </section>
+
+    <section className="fm-section fm-faq" aria-labelledby="faq">
+      <p className="fm-eye">Questions</p>
+      <h2 id="faq">About SWARM</h2>
+      {F.faqs.map(([q, a]) => <div key={q}><h3>{q}</h3><p>{a}</p></div>)}
+      <p style={{ marginTop: "18px" }}>More answers on the <a href="/about#questions">About page</a>.</p>
+    </section>
+
+    <section className="fm-section" aria-labelledby="more">
+      <p className="fm-eye">More from WarPrime</p>
+      <h2 id="more">Keep watching and reading</h2>
+      <div className="fm-cards">
+        <article className="fm-card"><div className="body"><h3><a href="/films">All WarPrime films</a></h3><p>SWARM, The Last Frequency and what comes next.</p></div></article>
+        <article className="fm-card"><div className="body"><h3><a href={LAST_FREQUENCY.medium} rel="noopener" target="_blank">{LAST_FREQUENCY.title}</a></h3><p>{LAST_FREQUENCY.tagline} Read it on Medium.</p></div></article>
+        <article className="fm-card"><div className="body"><h3><a href="/content/pearl-harbor-radar-warning-nobody-believed">The radar warning nobody believed</a></h3><p>A true Pearl Harbor story, with sources.</p></div></article>
+        <article className="fm-card"><div className="body"><h3><a href="/forge">Story Forge</a></h3><p>Turn your own idea into a story and storyboard, free.</p></div></article>
+      </div>
+    </section>
+
+    <div className="fm-section"><FollowWarGang /></div>
+  </main>;
+}

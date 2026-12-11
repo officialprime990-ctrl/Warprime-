@@ -1,0 +1,2 @@
+const items=[["/","HOME"],["/films","FILMS"],["/updates","STORIES"],["/about","ABOUT"],["/chat","CHAT"],["/contact","CONTACT"]];
+export default function FilmNav({current}){return <nav className="fm-nav" aria-label="Main"><a className="brand" href="/">WARPRIME<span>.</span></a><div className="links">{items.map(([h,l])=><a key={h} href={h} aria-current={current===h?"page":undefined}>{l}</a>)}</div></nav>;}

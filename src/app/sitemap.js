@@ -7,12 +7,12 @@ const supabase = createClient(
 );
 export default async function sitemap() {
   const fixed = [
-    "/", "/videos", "/ideas", "/spark", "/collaborations",
+    "/", "/films", "/films/swarm", "/videos", "/ideas", "/spark", "/collaborations",
     "/stories/my-name-is-emotions",
     "/stories/my-boss-why-are-you-looking-at-me",
     "/videos/idea-lab-preview", "/qcreate/discover",
     "/community/ideas", "/about", "/contact", "/privacy", "/updates", "/forge", "/chat"
-  ].map((path) => ({ url: SITE + path, changeFrequency: path === "/" || path === "/updates" ? "daily" : "weekly", priority: path === "/" ? 1 : (["/about","/updates","/forge","/chat"].includes(path) ? 0.9 : 0.6) }));
+  ].map((path) => ({ url: SITE + path, changeFrequency: path === "/" || path === "/updates" ? "daily" : "weekly", priority: path === "/" ? 1 : (["/about","/updates","/forge","/chat","/films","/films/swarm"].includes(path) ? 0.9 : 0.6) }));
   const [{data: ideas}, {data: content}] = await Promise.all([
     supabase.from("public_collaboration_submissions").select("id,created_at"),
     supabase.from("content_items").select("slug,published_at").eq("is_published", true)

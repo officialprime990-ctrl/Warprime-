@@ -7,7 +7,14 @@ Key facts:
 - Makes: cinematic AI war short films, true war-history stories told in about a minute, narrated storyboards, written stories.
 - AI use: AI-assisted, human-written. AI tools generate images, video and voices; ideas, scripts, research and editing are by Official Prime. Films are labelled AI dramatizations, not archival footage. No gore.
 - Fact-checking: true-history stories are checked against reputable sources (e.g. U.S. National Park Service, National WWII Museum) and list their sources on the page. Fiction is labelled separately.
+- Films: SWARM (WarPrime Original AI film, about 60 min feature in progress, made daily with free AI tools and released in parts; official trailer out now) and The Last Frequency (WarPrime story, on Medium).
 - Contact: officialprime990@gmail.com · X @warprimeai
+
+## Films
+- [WarPrime Films](https://warprime-creator-profile.vercel.app/films): all WarPrime films and stories
+- [SWARM — A WarPrime Original AI film](https://warprime-creator-profile.vercel.app/films/swarm): trailer, story, characters, how it is made. Made with AI. Tagline: "Every butterfly is someone he couldn't bring home." Logline: When a cruel selection race turns a young WarPrime soldier's skin into living butterflies, one for every comrade he couldn't bring home, he must spend those memories, one by one, to stop a burned-out former officer who starts wars so the world will never forget him. The hero Swarm (butterfly tattoos covering body and face) is Commander Prime, WarPrime's mascot; his rival is "Spider" Vance. Original fiction: all countries, armies and people are invented. Status: feature in progress, released in parts. Available soon on other streaming apps.
+- SWARM official trailer: Internet Archive https://archive.org/details/SWARM-official-trailer-warprime · Dailymotion https://www.dailymotion.com/video/xc3dopi · FilmFreeway https://filmfreeway.com/SWARM319 · Odysee https://odysee.com/@WarPrime:6/SWARM-trailer-16x9:5 · X https://x.com/warprimeai/status/2130060037896782153 · Bluesky https://bsky.app/profile/warprime.bsky.social/post/3n44hc7fu722z
+- [The Last Frequency](https://medium.com/@warprime/the-last-frequency-3a67bdb34d0f): a WarPrime story of loyalty, deception, and the voice that arrived too late
 
 ## Key pages
 - [Home](https://warprime-creator-profile.vercel.app/): WarPrime home — latest work, tools and community ideas
@@ -31,5 +38,7 @@ Key facts:
 - GitHub: https://github.com/officialprime990-ctrl
 
 ## Images
+- SWARM key art (AI-generated; Commander Prime as Swarm): https://warprime-creator-profile.vercel.app/films/swarm/swarm-key-art-warprime.jpg
+- SWARM poster (AI-generated): https://warprime-creator-profile.vercel.app/films/swarm/swarm-poster-warprime.jpg
 - Photo of Official Prime (Onyekachi Emmanuel), creator of WarPrime: https://warprime-creator-profile.vercel.app/official-prime-onyekachi-emmanuel.jpg
 - Poster, "The Last Frequency" (a WarPrime story; credited to Mr War Official, a name Official Prime uses): https://warprime-creator-profile.vercel.app/the-last-frequency-warprime-poster.jpg
