@@ -31,7 +31,7 @@ function json(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 }
 
-async function fetchWithTimeout(url, opts, ms = 25000) {
+async function fetchWithTimeout(url, opts, ms = 20000) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), ms);
   try { return await fetch(url, { ...opts, signal: ctrl.signal, cache: "no-store" }); }
@@ -91,7 +91,17 @@ async function viaOpenAICompatible(url, headers, model, msgs) {
     headers: { "Content-Type": "application/json", ...headers },
     body: JSON.stringify({ model, temperature: 0.8, max_tokens: 1500, messages: [{ role: "system", content: SYSTEM }, ...msgs] })
   });
-  if (!r.ok) throw new Error("provider " + r.status);
+  if (!r.ok) {
+    let retry = "";
+    if (r.status === 402 || r.status === 429) {
+      const ra = Number(r.headers.get("retry-after"));
+      const body = await r.text().catch(() => "");
+      const m = body.match(/[Rr]etry after (\d+)\s*s/);
+      const secs = m ? Number(m[1]) : (ra > 0 ? ra : 0);
+      if (secs) retry = " retry=" + Math.min(secs, 60);
+    }
+    throw new Error("provider " + r.status + retry);
+  }
   const d = await r.json();
   const text = (d.choices?.[0]?.message?.content || "").trim();
   if (!text) throw new Error("provider empty");
@@ -111,13 +121,20 @@ export async function POST(req) {
   if (process.env.GEMINI_API_KEY) providers.push(["gemini", () => viaGemini(process.env.GEMINI_API_KEY, msgs)]);
   const gwToken = process.env.AI_GATEWAY_API_KEY || req.headers.get("x-vercel-oidc-token") || process.env.VERCEL_OIDC_TOKEN;
   if (gwToken) providers.push(["vercel-ai-gateway", () => viaOpenAICompatible("https://ai-gateway.vercel.sh/v1/chat/completions", { Authorization: `Bearer ${gwToken}` }, "google/gemini-2.5-flash", msgs)]);
-  // Keyless Pollinations has a short per-IP cooldown, so retry it briefly before giving up.
-  const pollinate = () => viaOpenAICompatible("https://text.pollinations.ai/openai", {}, "openai", msgs);
+  // Keyless Pollinations allows ~1 reply per 45s per server IP; wait out its stated cooldown within our time budget.
+  const deadline = Date.now() + 55000;
   providers.push(["pollinations", async () => {
-    for (const wait of [0, 4000, 8000]) {
-      if (wait) await new Promise((r) => setTimeout(r, wait));
-      try { return await pollinate(); } catch (e) { if (wait === 8000) throw e; }
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try { return await viaOpenAICompatible("https://text.pollinations.ai/openai", {}, "openai", msgs); }
+      catch (e) {
+        const m = String(e?.message || "");
+        const secs = Number((m.match(/retry=(\d+)/) || [])[1] || 4);
+        const wait = (secs + 1) * 1000;
+        if (Date.now() + wait + 8000 > deadline) throw e;
+        await new Promise((r) => setTimeout(r, wait));
+      }
     }
+    throw new Error("pollinations busy");
   }]);
 
   for (const [name, run] of providers) {

@@ -26,6 +26,7 @@ export default function CommanderChat({ compact = false }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [copied, setCopied] = useState(-1);
+  const [slow, setSlow] = useState(false);
   const scroller = useRef(null);
   const box = useRef(null);
 
@@ -45,6 +46,8 @@ export default function CommanderChat({ compact = false }) {
     const next = [...msgs, { role: "user", content }];
     setMsgs(next); save(next); setInput(""); setErr(""); setBusy(true);
     if (box.current) box.current.style.height = "";
+    setSlow(false);
+    const slowTimer = setTimeout(() => setSlow(true), 8000);
     try {
       const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: next.slice(-12) }) });
       const d = await r.json().catch(() => ({}));
@@ -53,7 +56,7 @@ export default function CommanderChat({ compact = false }) {
       setMsgs(done); save(done);
     } catch (e) {
       setErr(e.message && e.message !== "Failed to fetch" ? e.message : "Commander Prime is reloading… Check your connection and try again.");
-    } finally { setBusy(false); }
+    } finally { clearTimeout(slowTimer); setSlow(false); setBusy(false); }
   }
 
   function newChat() { setMsgs([]); save([]); setErr(""); setInput(""); }
@@ -82,7 +85,7 @@ export default function CommanderChat({ compact = false }) {
             {m.role === "assistant" && <button type="button" className="cp-copy" onClick={() => copy(i, tidy(m.content))}>{copied === i ? "COPIED ✓" : "COPY"}</button>}
           </div>
         ))}
-        {busy && <div className="cp-msg cp-bot"><div className="cp-bubble cp-typing" aria-label="Commander Prime is typing"><i /><i /><i /></div></div>}
+        {busy && <div className="cp-msg cp-bot"><div className="cp-bubble cp-typing" aria-label="Commander Prime is typing"><i /><i /><i /></div>{slow && <span className="cp-slow">Commander Prime is reloading… hold tight, lots of War Gang chatting right now.</span>}</div>}
         {err && <div className="cp-err">{err}</div>}
       </div>
       <form className="cp-form" onSubmit={(e) => { e.preventDefault(); send(); }}>
