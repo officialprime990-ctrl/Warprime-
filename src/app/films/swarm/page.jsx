@@ -6,8 +6,8 @@ import { SITE, UPDATED } from "../../../lib/brand";
 import { SWARM as F, LAST_FREQUENCY, abs } from "../../../lib/films";
 import { faqPageLd, FaqList } from "../../../lib/faq";
 
-const TITLE = "SWARM (WarPrime Original AI Film) — Trailer, Story & Characters";
-const DESC = "SWARM is a WarPrime Original AI film by Official Prime: a soldier whose skin becomes living butterflies, one for every comrade he couldn't bring home. Watch the official trailer. Made with AI.";
+const TITLE = "SWARM | Original AI War Film by WARPRIME";
+const DESC = "Watch the trailer and explore the story of SWARM, an original AI-generated war film by WARPRIME where every butterfly on a soldier's skin holds the memory of someone he couldn't bring home.";
 const URL = SITE + F.path;
 
 export const metadata = {
@@ -15,11 +15,11 @@ export const metadata = {
   description: DESC,
   alternates: { canonical: F.path },
   openGraph: {
-    type: "video.movie", url: F.path, siteName: "WarPrime", title: "SWARM — A WarPrime Original AI Film",
-    description: F.tagline + " Watch the official trailer. Made with AI.",
+    type: "video.movie", url: F.path, siteName: "WarPrime", title: TITLE,
+    description: DESC,
     images: [{ url: F.ogImage, width: 1200, height: 630, alt: "SWARM key art: Commander Prime with butterfly tattoos as butterflies rise from a burning town. AI-generated." }]
   },
-  twitter: { card: "summary_large_image", site: "@warprimeai", creator: "@warprimeai", title: "SWARM — A WarPrime Original AI Film", description: F.tagline + " Watch the official trailer. Made with AI.", images: [F.ogImage] }
+  twitter: { card: "summary_large_image", site: "@warprimeai", creator: "@warprimeai", title: TITLE, description: DESC, images: [F.ogImage] }
 };
 
 const video = {
