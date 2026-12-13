@@ -4,8 +4,15 @@ import FollowWarGang from "../../components/FollowWarGang";
 import { SITE, UPDATED } from "../../lib/brand";
 import { SWARM, LAST_FREQUENCY, abs } from "../../lib/films";
 
+const LAST_ENEMY = {
+  title: "The Last Enemy",
+  logline: "His own army calls him a traitor. The enemy calls him a murderer. And the prisoner he was sent to find is the brother they told him was dead. An AI war film series by WarPrime; story and characters are invented.",
+  teaser: "https://www.dailymotion.com/video/xc42qn6",
+  trailerX: "https://x.com/warprimefilms/status/2131101049205526673"
+};
+
 const TITLE = "WarPrime Films — AI War Films by Official Prime";
-const DESC = "Original WarPrime films made with AI by Nigerian filmmaker Official Prime: SWARM, a feature in progress with its official trailer out now, and The Last Frequency.";
+const DESC = "Original WarPrime films made with AI by Nigerian filmmaker Official Prime: SWARM, a feature in progress with its official trailer out now, The Last Enemy (official teaser out now) and The Last Frequency.";
 
 export const metadata = {
   title: TITLE,
@@ -19,7 +26,9 @@ const ld = { "@context": "https://schema.org", "@graph": [
   { "@type": "CollectionPage", "@id": SITE + "/films#page", url: SITE + "/films", name: TITLE, description: DESC, isPartOf: { "@id": SITE + "/#website" }, publisher: { "@id": SITE + "/#organization" }, dateModified: UPDATED.iso,
     mainEntity: { "@type": "ItemList", itemListElement: [
       { "@type": "ListItem", position: 1, url: SITE + SWARM.path, name: "SWARM" },
-      { "@type": "ListItem", position: 2, url: LAST_FREQUENCY.medium, name: LAST_FREQUENCY.title }] } },
+      { "@type": "ListItem", position: 2, url: LAST_ENEMY.teaser, name: LAST_ENEMY.title },
+      { "@type": "ListItem", position: 3, url: LAST_FREQUENCY.medium, name: LAST_FREQUENCY.title }] } },
+  { "@type": "CreativeWork", "@id": SITE + "/films#the-last-enemy", name: LAST_ENEMY.title, description: LAST_ENEMY.logline, url: LAST_ENEMY.teaser, sameAs: [LAST_ENEMY.trailerX], author: { "@id": SITE + "/#person" }, publisher: { "@id": SITE + "/#organization" }, genre: "War drama" },
   { "@type": "CreativeWork", "@id": SITE + "/about#the-last-frequency", name: LAST_FREQUENCY.title, description: LAST_FREQUENCY.tagline, image: abs(LAST_FREQUENCY.poster), url: LAST_FREQUENCY.medium, author: { "@id": SITE + "/#person" }, publisher: { "@id": SITE + "/#organization" }, genre: "War drama" },
   { "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
@@ -47,6 +56,16 @@ export default function Films() {
         <p>{SWARM.logline}</p>
         <div className="fm-badges"><span className="fm-badge ai">Made with AI</span><span className="fm-badge">~60 min, released in parts</span><span className="fm-badge">Trailer out now</span></div>
         <a className="fm-cta solid" href={SWARM.path + "#trailer"}>Watch the trailer</a><a className="fm-cta" href={SWARM.path}>Story and characters</a>
+      </div>
+    </article>
+
+    <article className="fm-film" id="the-last-enemy">
+      <div>
+        <p className="fm-eye">WarPrime Original · AI war film series</p>
+        <h2>The Last Enemy</h2>
+        <p>{LAST_ENEMY.logline}</p>
+        <div className="fm-badges"><span className="fm-badge ai">Made with AI</span><span className="fm-badge">Official teaser out now</span></div>
+        <a className="fm-cta solid" href={LAST_ENEMY.teaser} rel="noopener" target="_blank">Watch the official teaser</a><a className="fm-cta" href={LAST_ENEMY.trailerX} rel="noopener" target="_blank">Official trailer on X</a>
       </div>
     </article>
 
