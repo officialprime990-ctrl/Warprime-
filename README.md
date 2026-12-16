@@ -31,3 +31,64 @@ The Next.js 14 (app router) source for the WarPrime website:
 npm install
 npm run dev
 ```
+
+## WarPrime Weekly newsletter
+
+The homepage newsletter form posts to the Supabase Edge Function in
+`supabase/functions/warprime-newsletter/index.ts`. Subscriber records are held in
+`public.newsletter_subscribers`; row-level security is enabled and public roles have
+no table privileges. The flow uses double opt-in confirmation and a per-subscriber
+unsubscribe token.
+
+### Email provider setup
+
+1. Create a Resend account and verify a domain you own for sending. Use a sender such
+   as `WarPrime <newsletter@yourdomain.com>`; do not use a Gmail address or a
+   `vercel.app` host as the sender domain.
+2. In Supabase Dashboard → Edge Functions → Secrets, set:
+   - `RESEND_API_KEY`
+   - `NEWSLETTER_FROM`
+   - `NEWSLETTER_CRON_SECRET` (generate a long random value)
+   - Optional: `SITE_URL=https://warprimeai.vercel.app`
+3. Store the same cron secret in Supabase Vault and schedule the dispatcher. The
+   database already has `pg_cron`, `pg_net`, and Vault available.
+
+Example SQL (replace the placeholder with the exact `NEWSLETTER_CRON_SECRET`
+you configured in Edge Function Secrets):
+
+```sql
+select vault.create_secret(
+  'https://hkgpicroicfhlvrisroj.supabase.co/functions/v1/warprime-newsletter',
+  'warprime_newsletter_function_url'
+);
+
+select vault.create_secret(
+  'REPLACE_WITH_THE_SAME_NEWSLETTER_CRON_SECRET',
+  'warprime_newsletter_cron_secret'
+);
+
+select cron.schedule(
+  'warprime-weekly-dispatch',
+  '0 8 * * *',
+  $$
+  select net.http_post(
+    url := (select decrypted_secret from vault.decrypted_secrets
+            where name = 'warprime_newsletter_function_url'),
+    headers := jsonb_build_object(
+      'Content-Type', 'application/json',
+      'Authorization', 'Bearer ' || (
+        select decrypted_secret from vault.decrypted_secrets
+        where name = 'warprime_newsletter_cron_secret'
+      )
+    ),
+    body := '{"action":"weekly-send"}'::jsonb,
+    timeout_milliseconds := 10000
+  );
+  $$
+);
+```
+
+The dispatcher runs daily so it can work through larger lists within provider sending
+limits, but it only emails a confirmed subscriber when their last newsletter was at
+least seven days ago. It processes up to 100 recipients per run. Review the provider
+plan before growing beyond its daily allowance.
