@@ -8,7 +8,7 @@ const supabase = createClient(
 export default async function sitemap() {
   const fixed = [
     "/", "/films", "/films/swarm", "/videos", "/ideas", "/spark", "/collaborations",
-    "/stories/my-name-is-emotions",
+    "/stories", "/stories/my-name-is-emotions",
     "/stories/my-boss-why-are-you-looking-at-me",
     "/videos/idea-lab-preview", "/qcreate", "/qcreate/discover",
     "/community/ideas", "/about", "/contact", "/privacy", "/updates", "/forge", "/chat"
