@@ -14,7 +14,7 @@ export default function OpenGraphImage() {
         <div style={{fontSize:76,lineHeight:1.02,fontWeight:800,letterSpacing:-2}}>QCREATE</div>
         <div style={{fontSize:30,lineHeight:1.25,color:"#dedfce"}}>Plan the scenes, dialogue and visual direction for your next original story.</div>
       </div>
-      <div style={{display:"flex",justifyContent:"space-between",alignItems:"end"}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end"}}>
         <div style={{fontSize:17,letterSpacing:3,color:"#c4f25b"}}>SCENES  •  DIALOGUE  •  VISUAL SEQUENCES</div>
         <div style={{display:"flex",gap:10}}>
           <div style={{width:58,height:10,background:"#c4f25b",borderRadius:8}} />
