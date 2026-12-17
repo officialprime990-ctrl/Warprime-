@@ -59,7 +59,10 @@ async function getFreshPage(cache, key) {
 }
 
 async function networkFirstWithFastFallback(request, key, event) {
-  const networkPromise = fetch(request).then(async (response) => {
+  const networkPromise = fetch(request);
+
+  // Keep the cache write alive without making the visitor wait for it.
+  event.waitUntil(networkPromise.then(async (response) => {
     const type = response.headers.get("content-type") || "";
     if (response.ok && type.includes("text/html") && !response.headers.has("set-cookie")) {
       const headers = new Headers(response.headers);
@@ -78,10 +81,7 @@ async function networkFirstWithFastFallback(request, key, event) {
       await pageCache.put(key, copy);
       await trimCache(pageCache, MAX_PAGES);
     }
-    return response;
-  });
-
-  event.waitUntil(networkPromise.then(() => undefined).catch(() => undefined));
+  }).catch(() => undefined));
   const cache = await caches.open(PAGE_CACHE);
   const freshCachedPromise = getFreshPage(cache, key);
 
