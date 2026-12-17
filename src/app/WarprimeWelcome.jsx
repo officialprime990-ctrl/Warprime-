@@ -7,6 +7,8 @@ const VOICE_URL = "https://media.pixverse.ai/pixverse/audio/tts/440986581625613.
 export default function WarprimeWelcome({ image, video, title }) {
   const [greeting, setGreeting] = useState("Welcome to WarPrime");
   const [day, setDay] = useState("");
+  const [voiceReady, setVoiceReady] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
     const now = new Date();
@@ -41,6 +43,7 @@ export default function WarprimeWelcome({ image, video, title }) {
             width="160"
             height="160"
             loading="lazy"
+            decoding="async"
           />
           <span>OFFICIAL PRIME · COMMANDER WARPRIME</span>
         </div>
@@ -56,6 +59,7 @@ export default function WarprimeWelcome({ image, video, title }) {
               height="180"
               loading="eager"
               fetchPriority="high"
+              decoding="async"
             />
             <span className="welcome-art-stamp">WP</span>
           </div>
@@ -63,18 +67,48 @@ export default function WarprimeWelcome({ image, video, title }) {
             <span className="eyebrow">VOICE INTRODUCTION · PIXVERSE</span>
             <h3>Hear what we create.</h3>
             <p>A short welcome from Commander Prime.</p>
-            <audio controls preload="none">
-              <source src={VOICE_URL} type="audio/mpeg" />
-              Your browser does not support audio playback.
-            </audio>
+            {voiceReady ? (
+              <audio controls autoPlay preload="metadata">
+                <source src={VOICE_URL} type="audio/mpeg" />
+                Your browser does not support audio playback.
+              </audio>
+            ) : (
+              <button
+                className="welcome-media-play"
+                type="button"
+                onClick={() => setVoiceReady(true)}
+                aria-label="Load and play the WarPrime voice introduction"
+              >
+                PLAY VOICE INTRODUCTION ↗
+              </button>
+            )}
           </div>
         </article>
 
         <article className="welcome-video">
-          <video controls preload="none" playsInline poster={image}>
-            <source src={video} type="video/mp4" />
-            Your browser does not support video playback.
-          </video>
+          {videoReady ? (
+            <video controls autoPlay playsInline preload="metadata" poster={image}>
+              <source src={video} type="video/mp4" />
+              Your browser does not support video playback.
+            </video>
+          ) : (
+            <button
+              className="welcome-video-launch"
+              type="button"
+              onClick={() => setVideoReady(true)}
+              aria-label="Load and play the WarPrime video preview"
+            >
+              <img
+                src={image}
+                alt=""
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+              <span className="welcome-video-play">PLAY VIDEO PREVIEW ↗</span>
+            </button>
+          )}
           <div className="welcome-video-overlay" aria-hidden="true">
             <span>WARPRIME</span>
             <strong>IDEAS INTO WORLDS</strong>
