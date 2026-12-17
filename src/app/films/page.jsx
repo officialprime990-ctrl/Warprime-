@@ -1,3 +1,4 @@
+import { responsiveImageUrl, responsiveImageSrcSet } from "../../lib/responsive-image";
 import "./films.css";
 import FilmNav from "../../components/FilmNav";
 import FollowWarGang from "../../components/FollowWarGang";
@@ -48,7 +49,17 @@ export default function Films() {
     </header>
 
     <article className="fm-film wide">
-      <a href={SWARM.path}><img src={SWARM.keyArt} width="1376" height="768" alt="SWARM key art: Commander Prime with butterfly tattoos in a ruined town. AI-generated." /></a>
+      <a href={SWARM.path}><img
+  src={responsiveImageUrl(SWARM.keyArt, 750, 65)}
+  srcSet={responsiveImageSrcSet(SWARM.keyArt, [384, 640, 750, 828, 1080, 1200], 65)}
+  sizes="(max-width: 760px) 94vw, 640px"
+  width="1376"
+  height="768"
+  alt="SWARM key art: Commander Prime with butterfly tattoos in a ruined town. AI-generated."
+  loading="eager"
+  fetchPriority="high"
+  decoding="async"
+/></a>
       <div>
         <p className="fm-eye">WarPrime Original · Feature in progress</p>
         <h2><a href={SWARM.path} style={{ color: "#f2f1e9", textDecoration: "none" }}>SWARM</a></h2>
@@ -70,7 +81,14 @@ export default function Films() {
     </article>
 
     <article className="fm-film">
-      <a href={LAST_FREQUENCY.medium} rel="noopener" target="_blank" style={{ maxWidth: "360px" }}><img src={LAST_FREQUENCY.poster} alt="The Last Frequency poster: a WarPrime story of loyalty, deception, and the voice that arrived too late. AI-generated poster." loading="lazy" /></a>
+      <a href={LAST_FREQUENCY.medium} rel="noopener" target="_blank" style={{ maxWidth: "360px" }}><img
+  src={responsiveImageUrl(LAST_FREQUENCY.poster, 384, 65)}
+  srcSet={responsiveImageSrcSet(LAST_FREQUENCY.poster, [256, 384, 640], 65)}
+  sizes="(max-width: 760px) 65vw, 360px"
+  alt="The Last Frequency poster: a WarPrime story of loyalty, deception, and the voice that arrived too late. AI-generated poster."
+  loading="lazy"
+  decoding="async"
+/></a>
       <div>
         <p className="fm-eye">WarPrime story</p>
         <h2>{LAST_FREQUENCY.title}</h2>
