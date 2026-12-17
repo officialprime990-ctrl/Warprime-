@@ -1,0 +1,34 @@
+{
+  "id": "/",
+  "name": "WarPrime — AI Films, Stories and Creative Tools",
+  "short_name": "WarPrime",
+  "description": "WarPrime Media and Films by Official Prime. AI films, stories and creative tools.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#10110f",
+  "theme_color": "#10110f",
+  "categories": ["entertainment", "education", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/warprime-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Open Films",
+      "short_name": "Films",
+      "url": "/films"
+    },
+    {
+      "name": "Open QCreate",
+      "short_name": "QCreate",
+      "url": "/qcreate"
+    }
+  ]
+}
