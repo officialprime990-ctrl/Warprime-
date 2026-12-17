@@ -11,7 +11,7 @@ export default async function sitemap() {
     "/stories", "/stories/my-name-is-emotions",
     "/stories/my-boss-why-are-you-looking-at-me",
     "/videos/idea-lab-preview", "/qcreate", "/qcreate/discover",
-    "/community/ideas", "/about", "/contact", "/privacy", "/updates", "/forge", "/chat"
+    "/community", "/faq", "/community/ideas", "/about", "/contact", "/privacy", "/updates", "/forge", "/chat"
   ].map((path) => ({ url: SITE + path, changeFrequency: path === "/" || path === "/updates" ? "daily" : "weekly", priority: path === "/" ? 1 : (["/about","/updates","/forge","/chat","/films","/films/swarm"].includes(path) ? 0.9 : 0.6) }));
   const [{data: ideas}, {data: content}] = await Promise.all([
     supabase.from("public_collaboration_submissions").select("id,created_at"),
@@ -23,4 +23,4 @@ export default async function sitemap() {
   }));
   const seen = new Set(fixed.map((item) => item.url));
   const contentUrls = (content || []).filter((item) => item.slug).map((item) => ({
-    url: SITE + "/content/" + item.slug, priority:¶»§q«^
+    url: SITE + "/content/" ¶»§q«^
