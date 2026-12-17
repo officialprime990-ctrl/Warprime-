@@ -1,0 +1,15 @@
+/* Small styles required by the always-visible chat launcher. The full chat UI stylesheet loads with CommanderChat only when opened. */
+.cp-fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:52px;height:52px;border-radius:50%;background:#c4f25b;color:#11130d;border:0;display:grid;place-items:center;box-shadow:0 6px 22px rgba(0,0,0,.5);font-size:26px;line-height:1;opacity:.92}
+.cp-fab:hover{opacity:1}
+.cp-fab-spacer{height:0}
+.cp-panel{position:fixed;z-index:41;right:16px;bottom:80px;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 110px));display:flex;flex-direction:column;background:#141511;border:1px solid #515443;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.cp-panel-head{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 8px 14px;border-bottom:1px solid #2c2d27}
+.cp-panel-head a{color:#c4f25b;font-size:10px;letter-spacing:1.4px;text-decoration:none}
+.cp-panel-head button{background:none;border:0;color:#f2f1e9;font-size:26px;line-height:1;padding:0 4px}
+.cp-panel .cp-chat{flex:1}
+@media(max-width:560px){
+  .cp-fab{width:46px;height:46px;font-size:22px}
+  .cp-fab-spacer{height:64px}
+  .cp-panel{right:0;left:0;bottom:0;width:100%;height:min(78vh,calc(100dvh - 60px));border-left:0;border-right:0;border-bottom:0}
+  .cp-fab-open{display:none}
+}
