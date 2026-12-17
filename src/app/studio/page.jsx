@@ -26,7 +26,14 @@ export default function Studio(){
   })();
   return()=>{live=false;subscription?.unsubscribe()}
  },[]);
- useEffect(()=>{if(!supabase||!session){setStaff(false);return}supabase.from("user_roles").select("role").eq("user_id",session.user.id).then(({data})=>setStaff((data||[]).some(r=>["admin","moderator"].includes(r.role)))},[supabase,session]);
+ useEffect(()=>{
+  if(!supabase||!session){setStaff(false);return}
+  let live=true;
+  supabase.from("user_roles").select("role").eq("user_id",session.user.id).then(({data})=>{
+   if(live)setStaff((data||[]).some(r=>["admin","moderator"].includes(r.role)));
+  });
+  return()=>{live=false}
+ },[supabase,session?.user?.id]);
  useEffect(()=>{if(staff&&supabase)load()},[staff,supabase]);
  async function load(){const {data,error}=await supabase.from("content_items").select("*").order("created_at",{ascending:false}).limit(100);if(error)setMsg(error.message);else setItems(data||[])}
  async function login(e){e.preventDefault();if(!supabase){setMsg("Connecting to the publishing workspace…");return}const {error}=await supabase.auth.signInWithPassword({email,password:pw});setMsg(error?error.message:"")}
