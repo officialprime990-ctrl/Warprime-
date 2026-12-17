@@ -10,7 +10,14 @@ export const metadata={
  applicationName:"WarPrime",
  manifest:"/manifest.webmanifest",
  appleWebApp:{capable:true,title:"WarPrime",statusBarStyle:"black-translucent"},
- icons:{icon:[{url:"/icons/warprime-mark.svg",type:"image/svg+xml"}]},
+ icons:{
+  icon:[
+   {url:"/icons/warprime-mark.svg",type:"image/svg+xml"},
+   {url:"/icons/warprime-mark-192.png",sizes:"192x192",type:"image/png"},
+   {url:"/icons/warprime-mark-512.png",sizes:"512x512",type:"image/png"}
+  ],
+  apple:[{url:"/icons/apple-touch-icon.png",sizes:"180x180",type:"image/png"}]
+ },
  description:"WarPrime Media and Films: AI war films, true war-history stories, storyboards and narration by Official Prime (Onyekachi Emmanuel), a Nigerian AI filmmaker. Try Story Forge and chat with Commander Prime.",
  alternates:{canonical:"/"},
  openGraph:{type:"website",locale:"en_NG",url:"/",siteName:"WarPrime",title:"WarPrime: AI War Films and True War-History Stories",description:LEAD,images:[{url:"/opengraph-image",width:1200,height:630,alt:"WarPrime — Stories that stay with you."}]},
