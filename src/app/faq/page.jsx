@@ -8,7 +8,7 @@ const faqs=[
 ["Can I collaborate with WarPrime?","Use the Contact page to propose a project, offer a skill or explain how you would like to contribute. Do not include passwords, payment card details or sensitive personal data."],
 ["How does the daily question work?","A new discussion prompt rotates automatically each day across creative AI, Story Lab, business ideas, filmmaking, learning and community opportunities."],
 ["How can I join the community?","Open the Community page, enter your email to receive a secure sign-in link, then submit a discussion for review."],
-["How do I receive WarPrime updates?","The free newsletter route is being connected. Until the publication signup is connected, follow the Latest page and official social accounts for updates."],
+["How do I receive WarPrime updates?",<>Subscribe free to the Official Prime newsletter at <a href="https://warprimeai.substack.com/subscribe" target="_blank" rel="noopener noreferrer">warprimeai.substack.com</a>. The publication uses the handle @warprimeai. You can also read the latest website updates on the <a href="/updates">WarPrime Latest page</a>.</>],
 ["Are AI-generated previews factual?","No. Generated scenes and story previews are creative material. Historical or real-world claims should be checked against reliable sources and clearly distinguished from fiction."],
 ["How do I report a problem?","Use the Contact page and include the page URL, browser/device and a short description. Never send passwords or private account credentials."]
 ];
