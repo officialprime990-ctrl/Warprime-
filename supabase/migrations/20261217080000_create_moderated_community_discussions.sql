@@ -19,4 +19,7 @@ create policy "Public can read approved community discussions"
   on public.community_discussions for select to anon, authenticated using (status = 'approved');
 drop policy if exists "Signed-in members can submit community discussions" on public.community_discussions;
 create policy "Signed-in members can submit community discussions"
-  on public.c¶»§q«^
+  on public.community_discussions for insert to authenticated
+  with check ((select auth.uid()) = user_id and status = 'pending');
+comment on table public.community_discussions is
+  'WarPrime moderated community discussion submissions. New posts remain pending until approved by staff.';

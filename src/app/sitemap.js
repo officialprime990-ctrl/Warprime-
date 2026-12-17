@@ -23,4 +23,12 @@ export default async function sitemap() {
   }));
   const seen = new Set(fixed.map((item) => item.url));
   const contentUrls = (content || []).filter((item) => item.slug).map((item) => ({
-    url: SITE + "/content/" ¶»§q«^
+    url: SITE + "/content/" + item.slug, priority: 0.8,
+    ...(item.published_at ? {lastModified:new Date(item.published_at)} : {})
+  })).filter((item) => {
+    if (seen.has(item.url)) return false;
+    seen.add(item.url);
+    return true;
+  });
+  const all = [...fixed, ...ideaUrls, ...contentUrls];
+  return all.filter((item, index) => all.findIndex(other => other.url === ite
