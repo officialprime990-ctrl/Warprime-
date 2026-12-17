@@ -58,10 +58,7 @@ async function getFreshPage(cache, key) {
   return time && Date.now() - time <= MAX_PAGE_AGE ? cached : null;
 }
 
-async function networkFirstWithFastFallback(request, key) {
-  const cache = await caches.open(PAGE_CACHE);
-  const freshCachedPromise = getFreshPage(cache, key);
-
+async function networkFirstWithFastFallback(request, key, event) {
   const networkPromise = fetch(request).then(async (response) => {
     const type = response.headers.get("content-type") || "";
     if (response.ok && type.includes("text/html") && !response.headers.has("set-cookie")) {
@@ -72,11 +69,16 @@ async function networkFirstWithFastFallback(request, key) {
         statusText: response.statusText,
         headers
       });
-      await cache.put(key, copy);
-      await trimCache(cache, MAX_PAGES);
+      const pageCache = await caches.open(PAGE_CACHE);
+      await pageCache.put(key, copy);
+      await trimCache(pageCache, MAX_PAGES);
     }
     return response;
   });
+
+  event.waitUntil(networkPromise.then(() => undefined).catch(() => undefined));
+  const cache = await caches.open(PAGE_CACHE);
+  const freshCachedPromise = getFreshPage(cache, key);
 
   const quickResponse = await Promise.race([
     networkPromise,
@@ -109,12 +111,12 @@ self.addEventListener("fetch", (event) => {
   const isPublicImageOrIcon = /\.(?:svg|png|jpe?g|webp|avif|ico|woff2?)$/i.test(url.pathname);
 
   if (isHashedStatic || isOptimizedImage || isPublicImageOrIcon) {
-    event.respondWith(cacheFirst(request).catch(() => caches.match(request)));
+    event.respondWith(cacheFirst(request).catch(async () => (await caches.match(request)) || new Response("", { status: 503 })));
     return;
   }
 
   if (request.mode === "navigate" && STATIC_PAGES.has(url.pathname)) {
     const key = new Request(url.origin + url.pathname, { method: "GET" });
-    event.respondWith(networkFirstWithFastFallback(request, key));
+    event.respondWith(networkFirstWithFastFallback(request, key, event));
   }
 });
