@@ -1,6 +1,6 @@
 const PAGE_CACHE = "warprime-pages-v1";
 const ASSET_CACHE = "warprime-assets-v1";
-const PRECACHE = ["/offline.html", "/manifest.webmanifest", "/icons/warprime-mark.svg"];
+const PRECACHE = ["/offline.html", "/manifest.webmanifest", "/icons/warprime-mark.svg", "/icons/warprime-mark-192.png", "/icons/warprime-mark-512.png", "/icons/warprime-mark-512-maskable.png", "/icons/apple-touch-icon.png"];
 const MAX_PAGE_AGE = 5 * 60 * 1000;
 const MAX_PAGES = 18;
 const MAX_ASSETS = 90;
