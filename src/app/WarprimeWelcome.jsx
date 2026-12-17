@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import primePortrait from "../../public/official-prime-onyekachi-emmanuel.jpg";
 import { useEffect, useState } from "react";
 
 const VOICE_URL = "https://media.pixverse.ai/pixverse/audio/tts/440986581625613.mp3";
@@ -9,6 +11,7 @@ export default function WarprimeWelcome({ image, video, title }) {
   const [day, setDay] = useState("");
   const [voiceReady, setVoiceReady] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
+  const imageSrc = typeof image === "string" ? image : image.src;
 
   useEffect(() => {
     const now = new Date();
@@ -37,13 +40,14 @@ export default function WarprimeWelcome({ image, video, title }) {
           </p>
         </div>
         <div className="welcome-portrait">
-          <img
-            src="/official-prime-onyekachi-emmanuel.jpg"
+          <Image
+            src={primePortrait}
             alt="Official Prime, creator of WarPrime"
-            width="160"
-            height="160"
+            sizes="58px"
+            quality={60}
             loading="lazy"
             decoding="async"
+            style={{ width: "58px", height: "58px", objectFit: "cover" }}
           />
           <span>OFFICIAL PRIME · COMMANDER WARPRIME</span>
         </div>
@@ -52,14 +56,16 @@ export default function WarprimeWelcome({ image, video, title }) {
       <div className="welcome-media">
         <article className="welcome-voice">
           <div className="welcome-voice-art">
-            <img
+            <Image
               src={image}
               alt="SWARM, a WarPrime original film"
-              width="180"
-              height="180"
+              fill
+              sizes="(max-width: 760px) 86px, 116px"
+              quality={65}
               loading="eager"
-              fetchPriority="high"
+              fetchPriority="low"
               decoding="async"
+              style={{ objectFit: "cover" }}
             />
             <span className="welcome-art-stamp">WP</span>
           </div>
@@ -87,7 +93,7 @@ export default function WarprimeWelcome({ image, video, title }) {
 
         <article className="welcome-video">
           {videoReady ? (
-            <video controls autoPlay playsInline preload="metadata" poster={image}>
+            <video controls autoPlay playsInline preload="metadata" poster={imageSrc}>
               <source src={video} type="video/mp4" />
               Your browser does not support video playback.
             </video>
@@ -98,13 +104,15 @@ export default function WarprimeWelcome({ image, video, title }) {
               onClick={() => setVideoReady(true)}
               aria-label="Load and play the WarPrime video preview"
             >
-              <img
+              <Image
                 src={image}
                 alt=""
-                width="1280"
-                height="720"
+                fill
+                sizes="(max-width: 760px) 90vw, 45vw"
+                quality={65}
                 loading="lazy"
                 decoding="async"
+                style={{ objectFit: "cover" }}
               />
               <span className="welcome-video-play">PLAY VIDEO PREVIEW ↗</span>
             </button>
