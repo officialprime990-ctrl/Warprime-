@@ -80,3 +80,14 @@
 .stories-card-preview img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .35s ease}
 @media(hover:hover){.stories-card-preview:hover img{transform:scale(1.035)}}
 @media(prefers-reduced-motion:reduce){.stories-card-preview img{transition:none}}
+
+
+/* Media is requested only after the visitor chooses to play it. */
+.welcome-video-launch{display:block;position:relative;width:100%;padding:0;aspect-ratio:16/9;overflow:hidden;border:0;background:#080908;color:#f2f1e9;text-align:left}
+.welcome-video-launch img{display:block;width:100%;height:100%;object-fit:cover}
+.welcome-video-play{position:absolute;left:16px;bottom:16px;padding:11px 14px;background:#c4f25b;color:#10110f;font-size:10px;font-weight:900;letter-spacing:1.2px}
+.welcome-media-play{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:9px 12px;border:1px solid #60614f;background:transparent;color:#c4f25b;font-size:10px;font-weight:800;letter-spacing:1px}
+.welcome-media-play:hover,.welcome-video-launch:focus-visible{border-color:#c4f25b}
+.cp-chat-loading{min-height:220px;display:grid;place-items:center;padding:24px;color:#b9bbb1;font-size:13px}
+@media(max-width:760px){.welcome-video-play{left:12px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){.welcome-video-launch img{transition:none}}

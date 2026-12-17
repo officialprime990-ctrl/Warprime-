@@ -1,7 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import CommanderChat from "./CommanderChat";
+
+const CommanderChat = lazy(() => import("./CommanderChat"));
 
 export default function ChatLauncher() {
   const path = usePathname() || "/";
@@ -22,7 +23,9 @@ export default function ChatLauncher() {
             <a href="/chat">OPEN FULL CHAT ↗</a>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close chat">×</button>
           </div>
-          <CommanderChat compact />
+          <Suspense fallback={<div className="cp-chat-loading" role="status">Opening Commander Prime…</div>}>
+            <CommanderChat compact />
+          </Suspense>
         </div>
       )}
       <button type="button" className={"cp-fab" + (open ? " cp-fab-open" : "")} onClick={() => setOpen(!open)} aria-label={open ? "Close chat" : "Chat with Commander Prime"}>

@@ -9,7 +9,7 @@ export default function CommunityBoardLazy(){
   if(!("IntersectionObserver" in window)){load();return ()=>{active=false}}
   const observer=new IntersectionObserver(entries=>{
    if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();load()}
-  },{rootMargin:"420px 0px"});
+  },{rootMargin:"160px 0px"});
   observer.observe(node);
   return ()=>{active=false;observer.disconnect()};
  },[]);
