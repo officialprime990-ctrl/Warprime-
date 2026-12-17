@@ -63,6 +63,11 @@ async function networkFirstWithFastFallback(request, key, event) {
     const type = response.headers.get("content-type") || "";
     if (response.ok && type.includes("text/html") && !response.headers.has("set-cookie")) {
       const headers = new Headers(response.headers);
+      // Fetch exposes a decoded response body in the browser. Remove transfer
+      // encoding/length metadata before constructing the cached wrapper.
+      headers.delete("content-encoding");
+      headers.delete("content-length");
+      headers.delete("content-range");
       headers.set("x-warprime-cached-at", String(Date.now()));
       const copy = new Response(await response.clone().arrayBuffer(), {
         status: response.status,
