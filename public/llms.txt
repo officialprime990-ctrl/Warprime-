@@ -37,6 +37,11 @@ Key facts:
 - Medium: https://medium.com/@warprime
 - GitHub: https://github.com/officialprime990-ctrl
 
+## Newsletter
+- Newsletter publication: https://warprimeai.substack.com/ (Official Prime, handle @warprimeai)
+- Free email subscription: https://warprimeai.substack.com/subscribe
+- Substack manages newsletter signup and email preferences; the WarPrime website links to the hosted publication.
+
 ## Images
 - SWARM key art (AI-generated; Commander Prime as Swarm): https://warprimeai.vercel.app/films/swarm/swarm-key-art-warprime.jpg
 - SWARM poster (AI-generated): https://warprimeai.vercel.app/films/swarm/swarm-poster-warprime.jpg
