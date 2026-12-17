@@ -1,3 +1,4 @@
+import { responsiveImageUrl, responsiveImageSrcSet } from "../../lib/responsive-image";
 import { SITE, EMAIL, SOCIALS, BIO, UPDATED } from "../../lib/brand";
 import { SWARM, LAST_FREQUENCY } from "../../lib/films";
 import { faqPageLd, FaqList } from "../../lib/faq";
@@ -33,7 +34,17 @@ export default function About(){return <main style={{background:"#10110f",minHei
 <nav aria-label="Breadcrumb" style={{fontSize:"13px"}}><a href="/" style={a}>WarPrime home</a> › About</nav>
 <h1 style={{fontSize:"34px",margin:"18px 0 8px"}}>About WarPrime and Official Prime</h1>
 <p style={{fontSize:"13px",opacity:.75,margin:0}}>Last updated: <time dateTime={UPDATED.iso}>{UPDATED.text}</time></p>
-<figure style={{margin:"20px 0"}}><img src="/official-prime-onyekachi-emmanuel.jpg" alt="Official Prime (Onyekachi Emmanuel), Nigerian AI filmmaker and creator of WarPrime" width="240" style={{borderRadius:"12px",maxWidth:"60%",height:"auto"}}/><figcaption style={{fontSize:"13px",opacity:.8}}>Official Prime (Onyekachi Emmanuel), creator of WarPrime</figcaption></figure>
+<figure style={{margin:"20px 0"}}><img
+  src={responsiveImageUrl("/official-prime-onyekachi-emmanuel.jpg", 384, 60)}
+  srcSet={responsiveImageSrcSet("/official-prime-onyekachi-emmanuel.jpg", [256, 384, 640], 60)}
+  sizes="(max-width: 640px) 60vw, 240px"
+  alt="Official Prime (Onyekachi Emmanuel), Nigerian AI filmmaker and creator of WarPrime"
+  width="240"
+  height="427"
+  loading="lazy"
+  decoding="async"
+  style={{borderRadius:"12px",maxWidth:"60%",height:"auto"}}
+/><figcaption style={{fontSize:"13px",opacity:.8}}>Official Prime (Onyekachi Emmanuel), creator of WarPrime</figcaption></figure>
 <p style={{fontSize:"18px"}}>{BIO}</p>
 <h2 style={h2}>Who makes the work</h2>
 <p><strong>Official Prime</strong> (Onyekachi Emmanuel, born 2000) writes, researches, directs and edits every WarPrime film and story. He works from Nigeria under the name <strong>WarPrime Media and Films</strong>, a one-person creative brand started in 2026. On camera and in the chat tool he appears as <strong>Commander Prime</strong>.</p>
@@ -45,10 +56,29 @@ export default function About(){return <main style={{background:"#10110f",minHei
 <li><strong>Free tools</strong> — <a href="/forge" style={a}>Story Forge</a> turns any idea into a story and storyboard, and <a href="/chat" style={a}>Commander Prime</a> is an AI character you can ask about war history.</li>
 </ul>
 <h2 style={h2}>Featured film: SWARM</h2>
-<figure style={{margin:"12px 0"}}><a href="/films/swarm"><img src={SWARM.keyArt} alt="SWARM key art: Commander Prime with butterfly tattoos in a ruined town. AI-generated." width="1376" height="768" style={{borderRadius:"8px",width:"100%",height:"auto"}}/></a><figcaption style={{fontSize:"13px",opacity:.8}}>SWARM, a WarPrime Original AI film. Made with AI.</figcaption></figure>
+<figure style={{margin:"12px 0"}}><a href="/films/swarm"><img
+  src={responsiveImageUrl(SWARM.keyArt, 750, 65)}
+  srcSet={responsiveImageSrcSet(SWARM.keyArt, [384, 640, 750, 828, 1080, 1200], 65)}
+  sizes="(max-width: 760px) 92vw, 640px"
+  alt="SWARM key art: Commander Prime with butterfly tattoos in a ruined town. AI-generated."
+  width="1376"
+  height="768"
+  loading="lazy"
+  decoding="async"
+  style={{borderRadius:"8px",width:"100%",height:"auto"}}
+/></a><figcaption style={{fontSize:"13px",opacity:.8}}>SWARM, a WarPrime Original AI film. Made with AI.</figcaption></figure>
 <p>{SWARM.tagline} Swarm is Commander Prime, WarPrime's mascot, and his rival is &ldquo;Spider&rdquo; Vance. The film is a feature of about 60 minutes in progress, made daily with free AI tools and released in parts. <a href="/films/swarm#trailer" style={a}>Watch the official trailer</a>.</p>
 <h2 style={h2}>Featured: The Last Frequency</h2>
-<figure style={{margin:"12px 0"}}><img src="/the-last-frequency-warprime-poster.jpg" alt="The Last Frequency — a WarPrime story of loyalty, deception, and the voice that arrived too late. Poster by Official Prime (Mr War Official)" width="360" style={{borderRadius:"8px",maxWidth:"100%",height:"auto"}}/><figcaption style={{fontSize:"13px",opacity:.8}}>The Last Frequency — a WarPrime story of loyalty, deception, and the voice that arrived too late. AI-generated poster, credited to Mr War Official, a name Official Prime uses.</figcaption></figure>
+<figure style={{margin:"12px 0"}}><img
+  src={responsiveImageUrl("/the-last-frequency-warprime-poster.jpg", 384, 65)}
+  srcSet={responsiveImageSrcSet("/the-last-frequency-warprime-poster.jpg", [256, 384, 640], 65)}
+  sizes="(max-width: 760px) 65vw, 320px"
+  alt="The Last Frequency — a WarPrime story of loyalty, deception, and the voice that arrived too late. Poster by Official Prime (Mr War Official)"
+  width="360"
+  loading="lazy"
+  decoding="async"
+  style={{borderRadius:"8px",maxWidth:"100%",height:"auto"}}
+/><figcaption style={{fontSize:"13px",opacity:.8}}>The Last Frequency — a WarPrime story of loyalty, deception, and the voice that arrived too late. AI-generated poster, credited to Mr War Official, a name Official Prime uses.</figcaption></figure>
 <p><a href={LAST_FREQUENCY.medium} style={a}>Read The Last Frequency on Medium</a> · <a href="/films" style={a}>All WarPrime films</a></p>
 <h2 style={h2}>How AI is used</h2>
 <p>WarPrime is AI-assisted and human-written. AI tools generate the images, video clips and voices. The ideas, scripts, research, story structure, editing and final decisions come from Official Prime. Every film is an AI dramatization and is labelled as AI; nothing is presented as real archival footage. War is shown with respect and without gore.</p>
