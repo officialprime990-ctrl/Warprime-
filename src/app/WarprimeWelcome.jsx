@@ -1,7 +1,5 @@
 "use client";
 
-import Image from "next/image";
-import primePortrait from "../../public/official-prime-onyekachi-emmanuel.jpg";
 import { useEffect, useState } from "react";
 
 const VOICE_URL = "https://media.pixverse.ai/pixverse/audio/tts/440986581625613.mp3";
@@ -11,7 +9,9 @@ export default function WarprimeWelcome({ image, video, title }) {
   const [day, setDay] = useState("");
   const [voiceReady, setVoiceReady] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
-  const imageSrc = typeof image === "string" ? image : image.src;
+  const imageSrc = image;
+  const imageUrl = (source, width, quality) => `/_next/image?url=${encodeURIComponent(source)}&w=${width}&q=${quality}`;
+  const imageSrcSet = (source, widths, quality) => widths.map(width => `${imageUrl(source, width, quality)} ${width}w`).join(", ");
 
   useEffect(() => {
     const now = new Date();
@@ -40,11 +40,13 @@ export default function WarprimeWelcome({ image, video, title }) {
           </p>
         </div>
         <div className="welcome-portrait">
-          <Image
-            src={primePortrait}
-            alt="Official Prime, creator of WarPrime"
+          <img
+            src={imageUrl("/official-prime-onyekachi-emmanuel.jpg", 128, 60)}
+            srcSet={imageSrcSet("/official-prime-onyekachi-emmanuel.jpg", [96, 128, 256], 60)}
             sizes="58px"
-            quality={60}
+            alt="Official Prime, creator of WarPrime"
+            width="58"
+            height="58"
             loading="lazy"
             decoding="async"
             style={{ width: "58px", height: "58px", objectFit: "cover" }}
@@ -56,16 +58,17 @@ export default function WarprimeWelcome({ image, video, title }) {
       <div className="welcome-media">
         <article className="welcome-voice">
           <div className="welcome-voice-art">
-            <Image
-              src={image}
-              alt="SWARM, a WarPrime original film"
-              fill
+            <img
+              src={imageUrl(image, 384, 65)}
+              srcSet={imageSrcSet(image, [96, 128, 256, 384], 65)}
               sizes="(max-width: 760px) 86px, 116px"
-              quality={65}
+              alt="SWARM, a WarPrime original film"
+              width="116"
+              height="116"
               loading="eager"
               fetchPriority="low"
               decoding="async"
-              style={{ objectFit: "cover" }}
+              style={{ width: "100%", height: "100%", objectFit: "cover" }}
             />
             <span className="welcome-art-stamp">WP</span>
           </div>
@@ -104,15 +107,16 @@ export default function WarprimeWelcome({ image, video, title }) {
               onClick={() => setVideoReady(true)}
               aria-label="Load and play the WarPrime video preview"
             >
-              <Image
-                src={image}
-                alt=""
-                fill
+              <img
+                src={imageUrl(image, 750, 65)}
+                srcSet={imageSrcSet(image, [384, 640, 750, 828, 1080, 1200], 65)}
                 sizes="(max-width: 760px) 90vw, 45vw"
-                quality={65}
+                alt=""
+                width="1280"
+                height="720"
                 loading="lazy"
                 decoding="async"
-                style={{ objectFit: "cover" }}
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />
               <span className="welcome-video-play">PLAY VIDEO PREVIEW ↗</span>
             </button>
