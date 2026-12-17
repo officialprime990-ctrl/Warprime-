@@ -1,4 +1,5 @@
 "use client";
+import "./chat.css";
 import { useEffect, useRef, useState } from "react";
 
 const STORE_KEY = "warprime-commander-chat-v1";
