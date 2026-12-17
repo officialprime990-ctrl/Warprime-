@@ -6,7 +6,7 @@ export const revalidate = 600;
 const featuredStories = [
   {
     href: "/stories/my-name-is-emotions",
-    image: "/stories/my-name-is-emotions/opengraph-image",
+    image: "https://gen.krea.ai/images/provenance/61e69967-8376-4806-9ce6-2d8f3ed33422/0-5bd548d4ce72.png",
     imageAlt: "My Name Is Emotions — original WarPrime Story Lab title artwork.",
     type: "ORIGINAL STORY",
     title: "My Name Is Emotions",
