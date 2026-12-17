@@ -1,31 +1,47 @@
 "use client";
 import {useEffect,useState} from "react";
-import {supabase} from "../../lib/public-supabase";
+import { getSupabaseClient } from "../../lib/get-supabase-client";
 const TYPES=["update","idea","story","fact","article","video","episode","audio"];
 const blank={id:null,title:"",slug:"",summary:"",body:"",content_type:"update",media_url:"",thumbnail_url:"",is_historical_fact:false,source_notes:"",is_published:true};
 const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80);
 const inp={width:"100%",padding:"10px",margin:"4px 0 12px",background:"#1b1c18",color:"#eee",border:"1px solid #3a3b33",borderRadius:"8px",fontSize:"15px"};
 const btn={padding:"10px 16px",background:"#c4f25b",color:"#111",border:0,borderRadius:"8px",fontWeight:700,marginRight:"8px"};
 export default function Studio(){
- const [session,setSession]=useState(null),[staff,setStaff]=useState(false),[email,setEmail]=useState(""),[pw,setPw]=useState("");
+ const [supabase,setSupabase]=useState(null),[session,setSession]=useState(null),[staff,setStaff]=useState(false),[email,setEmail]=useState(""),[pw,setPw]=useState("");
  const [f,setF]=useState(blank),[items,setItems]=useState([]),[msg,setMsg]=useState("");
- useEffect(()=>{supabase.auth.getSession().then(({data})=>setSession(data.session));const {data:s}=supabase.auth.onAuthStateChange((_e,x)=>setSession(x));return()=>s.subscription.unsubscribe()},[]);
- useEffect(()=>{if(!session){setStaff(false);return}supabase.from("user_roles").select("role").eq("user_id",session.user.id).then(({data})=>setStaff((data||[]).some(r=>["admin","moderator"].includes(r.role))))},[session]);
- useEffect(()=>{if(staff)load()},[staff]);
+ useEffect(()=>{
+  let live=true,subscription;
+  (async()=>{
+   try{
+    const client=await getSupabaseClient();
+    if(!live)return;
+    setSupabase(client);
+    const {data:{subscription:authSubscription}}=client.auth.onAuthStateChange((_e,x)=>setSession(x));
+    subscription=authSubscription;
+    const {data}=await client.auth.getSession();
+    if(live)setSession(data.session||null);
+   }catch{
+    if(live)setMsg("The publishing workspace could not connect. Refresh and try again.");
+   }
+  })();
+  return()=>{live=false;subscription?.unsubscribe()}
+ },[]);
+ useEffect(()=>{if(!supabase||!session){setStaff(false);return}supabase.from("user_roles").select("role").eq("user_id",session.user.id).then(({data})=>setStaff((data||[]).some(r=>["admin","moderator"].includes(r.role)))},[supabase,session]);
+ useEffect(()=>{if(staff&&supabase)load()},[staff,supabase]);
  async function load(){const {data,error}=await supabase.from("content_items").select("*").order("created_at",{ascending:false}).limit(100);if(error)setMsg(error.message);else setItems(data||[])}
- async function login(e){e.preventDefault();const {error}=await supabase.auth.signInWithPassword({email,password:pw});setMsg(error?error.message:"")}
- async function save(e){e.preventDefault();if(!f.title.trim()){setMsg("Add a title.");return}
+ async function login(e){e.preventDefault();if(!supabase){setMsg("Connecting to the publishing workspace…");return}const {error}=await supabase.auth.signInWithPassword({email,password:pw});setMsg(error?error.message:"")}
+ async function save(e){e.preventDefault();if(!supabase){setMsg("Connecting to the publishing workspace…");return}if(!f.title.trim()){setMsg("Add a title.");return}
   const row={title:f.title.trim(),slug:f.slug.trim()||slugify(f.title),summary:f.summary||null,body:f.body||null,content_type:f.content_type,media_url:f.media_url||null,thumbnail_url:f.thumbnail_url||null,is_historical_fact:f.is_historical_fact,source_notes:f.source_notes||null,is_published:f.is_published,updated_at:new Date().toISOString(),published_at:f.is_published?(f.published_at||new Date().toISOString()):null};
   const {error}=f.id?await supabase.from("content_items").update(row).eq("id",f.id):await supabase.from("content_items").insert(row);
   if(error){setMsg("Not saved: "+error.message);return}
   setMsg(f.is_published?"Published! Live at /content/"+row.slug:"Saved as draft.");setF(blank);load()}
- async function del(it){if(!confirm("Delete \""+it.title+"\"? This can't be undone."))return;const {error}=await supabase.from("content_items").delete().eq("id",it.id);setMsg(error?error.message:"Deleted.");load()}
+ async function del(it){if(!supabase)return;if(!confirm("Delete \""+it.title+"\"? This can't be undone."))return;const {error}=await supabase.from("content_items").delete().eq("id",it.id);setMsg(error?error.message:"Deleted.");load()}
  const set=k=>e=>setF({...f,[k]:e.target.type==="checkbox"?e.target.checked:e.target.value});
  return <main style={{background:"#10110f",minHeight:"100vh",color:"#e8e6df",fontFamily:"system-ui,sans-serif"}}><div style={{maxWidth:"760px",margin:"0 auto",padding:"28px 16px"}}>
  <h1 style={{margin:"0 0 4px"}}>WarPrime Studio</h1><p style={{color:"#999",marginTop:0}}>Post updates, ideas and stories straight to your website.</p>
  {msg&&<p style={{background:"#22301a",padding:"10px",borderRadius:"8px"}}>{msg}</p>}
- {!session?<form onSubmit={login}><label>Email<input style={inp} value={email} onChange={e=>setEmail(e.target.value)} type="email" autoComplete="username"/></label><label>Password<input style={inp} value={pw} onChange={e=>setPw(e.target.value)} type="password" autoComplete="current-password"/></label><button style={btn}>Sign in</button><p style={{color:"#999",fontSize:"13px"}}>Use your WarPrime site account (the one you use on the Ideas page).</p></form>
- :!staff?<p>Signed in as {session.user.email}, but this account isn't a WarPrime admin. <button style={btn} onClick={()=>supabase.auth.signOut()}>Sign out</button></p>
+ {!session?<form onSubmit={login}><label>Email<input style={inp} value={email} onChange={e=>setEmail(e.target.value)} type="email" autoComplete="username"/></label><label>Password<input style={inp} value={pw} onChange={e=>setPw(e.target.value)} type="password" autoComplete="current-password"/></label><button style={btn} disabled={!supabase}>Sign in</button><p style={{color:"#999",fontSize:"13px"}}>Use your WarPrime site account (the one you use on the Ideas page).</p></form>
+ :!staff?<p>Signed in as {session.user.email}, but this account isn't a WarPrime admin. <button style={btn} onClick={()=>supabase?.auth.signOut()}>Sign out</button></p>
  :<>
  <form onSubmit={save} style={{background:"#171813",padding:"16px",borderRadius:"12px"}}>
   <h2 style={{marginTop:0}}>{f.id?"Edit post":"New post"}</h2>
