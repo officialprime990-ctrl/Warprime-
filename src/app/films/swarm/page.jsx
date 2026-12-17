@@ -1,3 +1,4 @@
+import { responsiveImageUrl, responsiveImageSrcSet } from "../../../lib/responsive-image";
 import { Fragment } from "react";
 import "../films.css";
 import FilmNav from "../../../components/FilmNav";
@@ -59,7 +60,17 @@ export default function SwarmPage() {
     <nav aria-label="Breadcrumb" className="fm-crumb"><a href="/">Home</a> › <a href="/films">Films</a> › SWARM</nav>
 
     <header className="fm-hero">
-      <img src={F.keyArt} width="1376" height="768" alt="SWARM key art: Commander Prime, covered in butterfly tattoos, stands in a ruined town as butterflies rise from his body. AI-generated image." fetchPriority="high" />
+      <img
+        src={responsiveImageUrl(F.keyArt, 828, 65)}
+        srcSet={responsiveImageSrcSet(F.keyArt, [384, 640, 750, 828, 1080, 1200, 1920], 65)}
+        sizes="(max-width: 760px) 100vw, 1200px"
+        width="1376"
+        height="768"
+        alt="SWARM key art: Commander Prime, covered in butterfly tattoos, stands in a ruined town as butterflies rise from his body. AI-generated image."
+        fetchPriority="high"
+        loading="eager"
+        decoding="async"
+/>
       <div className="fm-hero-copy">
         <p className="fm-eye">{F.kicker}</p>
         <h1>SWARM</h1>
@@ -79,7 +90,16 @@ export default function SwarmPage() {
         <a className="fm-cta solid" href="#watch">More places to watch</a><a className="fm-cta" href="#story">Read the story</a>
       </section>
       <aside className="fm-poster">
-        <img src={F.poster} width="720" height="1280" alt="SWARM poster: A WarPrime Original. Every butterfly is someone he couldn't bring home. Official Prime, WarPrime Media and Films, made with AI." loading="lazy" />
+        <img
+          src={responsiveImageUrl(F.poster, 384, 65)}
+          srcSet={responsiveImageSrcSet(F.poster, [256, 384, 640], 65)}
+          sizes="(max-width: 760px) 70vw, 320px"
+          width="720"
+          height="1280"
+          alt="SWARM poster: A WarPrime Original. Every butterfly is someone he couldn't bring home. Official Prime, WarPrime Media and Films, made with AI."
+          loading="lazy"
+          decoding="async"
+/>
       </aside>
     </div>
 
