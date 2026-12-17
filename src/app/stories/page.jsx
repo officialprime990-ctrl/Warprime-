@@ -6,18 +6,24 @@ export const revalidate = 600;
 const featuredStories = [
   {
     href: "/stories/my-name-is-emotions",
+    image: "https://gen.krea.ai/images/provenance/61e69967-8376-4806-9ce6-2d8f3ed33422/0-5bd548d4ce72.png",
+    imageAlt: "My Name Is Emotions — original WarPrime Story Lab title artwork.",
     type: "ORIGINAL STORY",
     title: "My Name Is Emotions",
     description: "An original emotional story by Official Prime, developed through visual storytelling and character-led scenes.",
   },
   {
     href: "/stories/my-boss-why-are-you-looking-at-me",
+    image: "/storyboards/boss-poster.webp",
+    imageAlt: "Poster artwork for My Boss, Why Are You Looking at Me?",
     type: "CHAPTERS · STORYBOARD",
     title: "My Boss, Why Are You Looking at Me?",
     description: "A suspense story told through chapters, visual beats and a growing mystery.",
   },
   {
     href: "/films/swarm",
+    image: "/films/swarm/swarm-key-art-warprime.jpg",
+    imageAlt: "SWARM, a WarPrime original AI-assisted film.",
     type: "WARPRIME ORIGINAL · FILM",
     title: "SWARM",
     description: "A soldier carries the memories of those he could not bring home. An original AI-assisted feature in progress.",
@@ -105,6 +111,9 @@ export default async function StoriesIndex() {
       <section className="stories-index-grid" aria-label="Featured WarPrime stories and films">
         {featuredStories.map((story, index) => (
           <article className="stories-index-card" key={story.href}>
+            <a className="stories-card-preview" href={story.href} aria-label={"Open " + story.title}>
+              <img src={story.image} alt={story.imageAlt} width="1200" height="675" loading="lazy" decoding="async" />
+            </a>
             <span className="eyebrow">0{index + 1} / {story.type}</span>
             <h2>{story.title}</h2>
             <p>{story.description}</p>

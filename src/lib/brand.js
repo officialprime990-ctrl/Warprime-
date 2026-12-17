@@ -6,6 +6,7 @@ export const SOCIALS=[
  {name:"Bluesky",handle:"@warprime.bsky.social",url:"https://bsky.app/profile/warprime.bsky.social"},
  {name:"Pinterest",handle:"warprime",url:"https://www.pinterest.com/warprime/"},
  {name:"Medium",handle:"@warprime",url:"https://medium.com/@warprime"},
+ {name:"Substack",handle:"@warprimeai",url:"https://warprimeai.substack.com/"},
  {name:"GitHub",handle:"officialprime990-ctrl",url:"https://github.com/officialprime990-ctrl"}
 ];
 export const SAME_AS=SOCIALS.map(s=>s.url);
