@@ -1,6 +1,6 @@
 import "./style.css";
 import "./responsive-refresh.css";
-import "../components/chat.css";
+import "../components/chat-launcher.css";
 import ChatLauncher from "../components/ChatLauncher";
 import { SITE, SOCIALS, LEAD, personLd, orgLd, websiteLd } from "../lib/brand";
 const graph={"@context":"https://schema.org","@graph":[personLd,orgLd,websiteLd]};
