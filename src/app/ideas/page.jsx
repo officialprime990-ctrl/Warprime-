@@ -25,14 +25,18 @@ export default function Ideas(){
     setSupabase(client);
     const {data:{subscription:authSubscription}}=client.auth.onAuthStateChange((_event,s)=>setSession(s));
     subscription=authSubscription;
-    const {data}=await client.auth.getSession();
-    if(live)setSession(data.session||null);
-    const {data:rows,error}=await client.from("public_collaboration_submissions").select("*").order("created_at",{ascending:false}).limit(80);
+    const [sessionResult, rowsResult, countsResult]=await Promise.all([
+     client.auth.getSession(),
+     client.from("public_collaboration_submissions").select("*").order("created_at",{ascending:false}).limit(80),
+     client.rpc("collaboration_vote_totals")
+    ]);
     if(!live)return;
-    if(error){setNotice("The community board could not load. Refresh and try again.");return}
-    setItems(rows||[]);
-    const {data:counts}=await client.rpc("collaboration_vote_totals");
-    if(live){const map={};(counts||[]).forEach(x=>map[x.submission_id]=Number(x.vote_count));setVotes(map)}
+    setSession(sessionResult.data.session||null);
+    if(rowsResult.error){setNotice("The community board could not load. Refresh and try again.");return}
+    setItems(rowsResult.data||[]);
+    const map={};
+    (countsResult.data||[]).forEach(x=>map[x.submission_id]=Number(x.vote_count));
+    setVotes(map);
    }catch{
     if(live)setNotice("The idea board could not connect. Refresh and try again.");
    }
