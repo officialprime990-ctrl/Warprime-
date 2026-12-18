@@ -31,7 +31,7 @@ function json(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 }
 
-async function fetchWithTimeout(url, opts, ms = 20000) {
+async function fetchWithTimeout(url, opts, ms = 8500) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), ms);
   try { return await fetch(url, { ...opts, signal: ctrl.signal, cache: "no-store" }); }
@@ -108,6 +108,48 @@ async function viaOpenAICompatible(url, headers, model, msgs) {
   return text;
 }
 
+function offlineChatReply(msgs) {
+  const prompt = msgs[msgs.length - 1]?.content || "";
+  const lower = prompt.toLowerCase();
+  if (/storyboard|panels|scenes/.test(lower)) {
+    return `Commander Prime is in limited offline mode, so this is a starter outline rather than a live AI-generated answer.
+
+Your idea: “${prompt.slice(0, 700)}”
+
+1. Opening shot — establish the place, character and immediate problem.
+2. First change — reveal information that makes the situation harder.
+3. Pressure — force the character to make a difficult choice.
+4. Turning point — show the consequence of that choice.
+5. Final image — end on one clear visual that stays with the audience.
+
+When the live AI service is available again, send this idea once more for a fuller storyboard.`;
+  }
+  if (/short|script|hook|45.second|60.second/.test(lower)) {
+    return `Commander Prime is in limited offline mode. Here is a basic script starter, not a live AI-generated reply.
+
+HOOK: “The radio went silent. Then it called my name.”
+SHOT 1: A soldier checks a damaged radio.
+SHOT 2: The radio crackles with a voice nobody recognises.
+SHOT 3: The team looks toward the empty road.
+TURN: The message contains a detail only one missing teammate could know.
+ENDING: The radio speaks again: “You are not alone.”
+
+Send the idea again when the live AI service is available for a tailored script.`;
+  }
+  if (/history|wwii|world war|pearl harbor|fact|historical/.test(lower)) {
+    return `Commander Prime is in limited offline mode. I won't invent a history fact while the live AI service is unavailable.
+
+Tell me the exact event, person or year you want checked. A reliable history answer should separate confirmed records from disputed claims and cite official archives, museums or university history resources.`;
+  }
+  return `Commander Prime is in limited offline mode, but your message has been received.
+
+Your idea: “${prompt.slice(0, 900)}”
+
+A useful next step is to define the main character, the problem they must solve, what makes the situation difficult, and what changes by the ending.
+
+The live AI provider is temporarily unavailable. Try again later for a fully generated response.`;
+}
+
 export async function POST(req) {
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || req.headers.get("x-real-ip") || "anon";
   if (limited(ip)) return json({ error: "Easy, soldier! That's 20 messages in 10 minutes. Take a short breather and come back." }, 429);
@@ -121,21 +163,9 @@ export async function POST(req) {
   if (process.env.GEMINI_API_KEY) providers.push(["gemini", () => viaGemini(process.env.GEMINI_API_KEY, msgs)]);
   const gwToken = process.env.AI_GATEWAY_API_KEY || req.headers.get("x-vercel-oidc-token") || process.env.VERCEL_OIDC_TOKEN;
   if (gwToken) providers.push(["vercel-ai-gateway", () => viaOpenAICompatible("https://ai-gateway.vercel.sh/v1/chat/completions", { Authorization: `Bearer ${gwToken}` }, "google/gemini-2.5-flash", msgs)]);
-  // Keyless Pollinations allows ~1 reply per 45s per server IP; wait out its stated cooldown within our time budget.
-  const deadline = Date.now() + 55000;
-  providers.push(["pollinations", async () => {
-    for (let attempt = 0; attempt < 3; attempt++) {
-      try { return await viaOpenAICompatible("https://text.pollinations.ai/openai", {}, "openai", msgs); }
-      catch (e) {
-        const m = String(e?.message || "");
-        const secs = Number((m.match(/retry=(\d+)/) || [])[1] || 4);
-        const wait = (secs + 1) * 1000;
-        if (Date.now() + wait + 8000 > deadline) throw e;
-        await new Promise((r) => setTimeout(r, wait));
-      }
-    }
-    throw new Error("pollinations busy");
-  }]);
+  // The shared keyless provider is rate-limited. Make one bounded attempt;
+  // do not keep visitors waiting through repeated cooldowns.
+  providers.push(["pollinations", () => viaOpenAICompatible("https://text.pollinations.ai/openai", {}, "openai", msgs)]);
 
   for (const [name, run] of providers) {
     try {
@@ -145,7 +175,7 @@ export async function POST(req) {
       console.warn("chat provider failed:", name, String(e?.message || e).slice(0, 80));
     }
   }
-  return json({ error: FALLBACK }, 503);
+  return json({ reply: offlineChatReply(msgs), provider: "offline-fallback", notice: "The live AI service is temporarily unavailable. This is a basic offline response, not a live AI generation." });
 }
 
 export function GET() {
