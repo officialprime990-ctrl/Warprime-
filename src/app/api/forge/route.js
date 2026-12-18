@@ -1,6 +1,7 @@
 // Story Forge API: server-only. Provider chain: Gemini (GEMINI_API_KEY) -> Vercel AI Gateway -> Pollinations (keyless).
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 const MAX_INPUT = 1000;
 const MODES = {
@@ -31,7 +32,7 @@ function json(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 }
 
-async function fetchWithTimeout(url, opts, ms = 45000) {
+async function fetchWithTimeout(url, opts, ms = 8500) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), ms);
   try { return await fetch(url, { ...opts, signal: ctrl.signal, cache: "no-store" }); }
@@ -77,6 +78,86 @@ async function viaOpenAICompatible(url, headers, model, prompt) {
   return text;
 }
 
+function offlineForge(idea, mode) {
+  const clean = idea.replace(/\s+/g, " ").trim().slice(0, 850);
+  if (mode === "storyboard") {
+    return `OFFLINE STORYBOARD STARTER
+
+IDEA: ${clean}
+
+1. OPENING — Wide shot. Establish the location and introduce the main character facing the first sign of trouble.
+   Visual: A quiet place with one detail that feels out of place.
+   Narration: “Everything looked normal until one small thing changed.”
+
+2. THE WARNING — Medium shot. The character notices a clue that others dismiss.
+   Visual: A message, object or sound interrupts the routine.
+   Narration: “The warning was clear. Nobody wanted to believe it.”
+
+3. THE PRESSURE — Close-up. A new obstacle makes the problem personal.
+   Visual: The character must choose between safety and responsibility.
+   Narration: “There was no easy way out.”
+
+4. THE DISCOVERY — Tracking shot. The character finds information that changes the meaning of the opening.
+   Visual: The clue connects to someone or something unexpected.
+   Narration: “The truth was closer than anyone thought.”
+
+5. THE CHOICE — Over-the-shoulder shot. The character makes a decision.
+   Visual: One action changes the direction of the story.
+   Narration: “This time, the choice was theirs.”
+
+6. THE FINAL IMAGE — Wide shot. Show the consequence and leave one strong question.
+   Visual: A changed location, an empty chair or a signal returning.
+   Narration: “The story was not over.”`;
+  }
+  if (mode === "script") {
+    return `OFFLINE SHORT-SCRIPT STARTER
+
+IDEA: ${clean}
+
+HOOK (0–2s): “The one thing they were told to ignore became the only thing that mattered.”
+SHOT 1: Show the character noticing the problem.
+VOICE-OVER: “At first, nobody took it seriously.”
+SHOT 2: Reveal the first consequence.
+VOICE-OVER: “Then the situation changed.”
+SHOT 3: Put the character before a difficult choice.
+VOICE-OVER: “There was one move left.”
+SHOT 4: Reveal a twist connected to the original idea.
+VOICE-OVER: “But the truth was not what they expected.”
+ENDING: “War Gang, would YOU make that choice?”`;
+  }
+  if (mode === "fact") {
+    return `HISTORY FACT RESEARCH STARTER
+
+TOPIC: ${clean}
+
+I won't invent historical facts while the live AI provider is unavailable.
+
+To build this accurately:
+1. Identify the exact event, date and location.
+2. Check at least two reputable sources, preferably an official archive, museum or university.
+3. Separate documented facts from later recollections and disputed interpretations.
+4. Record the source for every date, number and quotation.
+5. Turn only verified details into a short, clearly labelled history angle.
+
+Add the event or year when the live AI service is available and I can help develop the fact angle.`;
+  }
+  return `OFFLINE WAR-STORY STARTER
+
+IDEA: ${clean}
+
+TITLE: The Last Signal
+
+A small team receives a message that appears to solve their problem, but one detail does not match what they know. The leader must decide whether to trust the message or protect the team until they can verify it.
+
+OPENING: Begin with the message arriving at the worst possible moment.
+CONFLICT: Each character interprets the message differently.
+TURNING POINT: A detail in the message reveals that the problem is more complicated.
+CLIMAX: The lead character makes a choice that costs something important.
+ENDING: Resolve the immediate danger, but leave one unanswered question for the next chapter.
+
+This is a basic offline outline, not a live AI-generated story. Try again later for a fully developed version.`;
+}
+
 export async function POST(req) {
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || req.headers.get("x-real-ip") || "anon";
   if (limited(ip)) return json({ error: "Easy, soldier! You've forged 10 stories in 10 minutes. Take a short break and come back." }, 429);
@@ -104,7 +185,7 @@ export async function POST(req) {
       console.warn("forge provider failed:", name, String(e?.message || e).slice(0, 80));
     }
   }
-  return json({ error: "Forge is warming up. Try again in a minute, War Gang." }, 503);
+  return json({ text: offlineForge(idea, mode), mode, provider: "offline-fallback", notice: "The live AI service is temporarily unavailable. This is a basic offline starter, not live AI generation." });
 }
 
 export function GET() {
