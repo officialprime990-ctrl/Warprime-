@@ -1,7 +1,7 @@
 // Commander Prime chat API: server-only, multi-turn. Provider chain: Gemini (GEMINI_API_KEY) -> Vercel AI Gateway -> Pollinations (keyless).
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
+export const maxDuration = 30;
 
 const MAX_MESSAGES = 12;
 const MAX_MSG_CHARS = 2000;
