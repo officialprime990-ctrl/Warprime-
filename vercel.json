@@ -12,7 +12,13 @@
     {
       "source": "/(.*)",
       "destination": "https://warprime.officialprime990.workers.dev/$1",
-      "permanent": false
+      "permanent": false,
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-warprime-edge"
+        }
+      ]
     }
   ]
 }
