@@ -4,6 +4,7 @@ const PRECACHE = ["/offline.html", "/manifest.webmanifest", "/icons/warprime-mar
 const MAX_PAGE_AGE = 5 * 60 * 1000;
 const MAX_PAGES = 18;
 const MAX_ASSETS = 90;
+const NAVIGATION_NETWORK_TIMEOUT = 2200;
 
 const STATIC_PAGES = new Set([
   "/", "/about", "/films", "/films/swarm", "/stories",
@@ -82,25 +83,32 @@ async function networkFirstWithFastFallback(request, key, event) {
       await trimCache(pageCache, MAX_PAGES);
     }
   }).catch(() => undefined));
+
   const cache = await caches.open(PAGE_CACHE);
   const freshCachedPromise = getFreshPage(cache, key);
 
   const quickResponse = await Promise.race([
     networkPromise,
-    new Promise((resolve) => setTimeout(() => resolve(null), 750))
+    new Promise((resolve) => setTimeout(() => resolve(null), NAVIGATION_NETWORK_TIMEOUT))
   ]);
 
   if (quickResponse) return quickResponse;
 
+  // A slow or stalled request must not hold navigation open indefinitely.
+  // Prefer a recently cached page, then any previously cached page, and
+  // finally the pre-cached offline screen. The network request may still
+  // finish in the background and refresh the page cache for the next visit.
   const freshCached = await freshCachedPromise;
   if (freshCached) return freshCached;
 
-  try {
-    return await networkPromise;
-  } catch {
-    const stale = await cache.match(key);
-    return stale || caches.match("/offline.html");
-  }
+  const stale = await cache.match(key);
+  if (stale) return stale;
+
+  return (await cache.match("/offline.html")) ||
+    new Response("WarPrime is temporarily unavailable. Please try again.", {
+      status: 503,
+      headers: { "Content-Type": "text/plain; charset=utf-8" }
+    });
 }
 
 self.addEventListener("fetch", (event) => {
