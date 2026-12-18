@@ -26,6 +26,7 @@ export default function CommanderChat({ compact = false }) {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [notice, setNotice] = useState("");
   const [copied, setCopied] = useState(-1);
   const [slow, setSlow] = useState(false);
   const scroller = useRef(null);
@@ -45,7 +46,7 @@ export default function CommanderChat({ compact = false }) {
     const content = (text ?? input).trim().slice(0, 2000);
     if (!content || busy) return;
     const next = [...msgs, { role: "user", content }];
-    setMsgs(next); save(next); setInput(""); setErr(""); setBusy(true);
+    setMsgs(next); save(next); setInput(""); setErr(""); setNotice(""); setBusy(true);
     if (box.current) box.current.style.height = "";
     setSlow(false);
     const slowTimer = setTimeout(() => setSlow(true), 8000);
@@ -55,8 +56,21 @@ export default function CommanderChat({ compact = false }) {
       if (!r.ok || !d.reply) throw new Error(d.error || "Commander Prime is reloading… Give it a minute and send that again, War Gang.");
       const done = [...next, { role: "assistant", content: d.reply }];
       setMsgs(done); save(done);
+      setNotice(d.notice || (d.provider === "offline-fallback" ? "Live AI is temporarily unavailable; this reply is an offline starter." : ""));
     } catch (e) {
-      setErr(e.message && e.message !== "Failed to fetch" ? e.message : "Commander Prime is reloading… Check your connection and try again.");
+      const unavailable = e.message === "Failed to fetch" || e.message === "NETWORK_UNAVAILABLE" || e.name === "AbortError";
+      if (unavailable) {
+        const offline = `Commander Prime is temporarily offline, but I received your message:
+
+“${content.slice(0, 700)}”
+
+For now, shape it by identifying the main character, the problem, the stakes and the ending. Send it again when the live AI connection returns for a full response.`;
+        const done = [...next, { role: "assistant", content: offline }];
+        setMsgs(done); save(done);
+        setNotice("The live AI connection could not be reached. This is a basic offline response, not an AI-generated answer.");
+      } else {
+        setErr(e.message || "Commander Prime could not complete that request. Please try again.");
+      }
     } finally { clearTimeout(slowTimer); setSlow(false); setBusy(false); }
   }
 
@@ -75,6 +89,7 @@ export default function CommanderChat({ compact = false }) {
       </div>
       <div className="cp-scroll" ref={scroller} aria-live="polite">
         <div className="cp-msg cp-bot"><div className="cp-bubble">{GREETING}</div></div>
+        {notice && <p className="cp-fine" role="status">{notice}</p>}
         {!msgs.length && (
           <div className="cp-starters">
             {STARTERS.map((s) => <button type="button" key={s} onClick={() => send(s)}>{s}</button>)}
