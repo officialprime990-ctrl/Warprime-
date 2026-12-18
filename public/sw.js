@@ -60,10 +60,13 @@ async function getFreshPage(cache, key) {
 }
 
 async function networkFirstWithFastFallback(request, key, event) {
-  const networkPromise = fetch(request);
+  // Resolve network failures to null so a rejected fetch can reach the cache
+  // and offline fallbacks instead of rejecting the navigation response.
+  const networkPromise = fetch(request).catch(() => null);
 
   // Keep the cache write alive without making the visitor wait for it.
   event.waitUntil(networkPromise.then(async (response) => {
+    if (!response) return;
     const type = response.headers.get("content-type") || "";
     if (response.ok && type.includes("text/html") && !response.headers.has("set-cookie")) {
       const headers = new Headers(response.headers);
@@ -84,31 +87,36 @@ async function networkFirstWithFastFallback(request, key, event) {
     }
   }).catch(() => undefined));
 
-  const cache = await caches.open(PAGE_CACHE);
-  const freshCachedPromise = getFreshPage(cache, key);
+  const cache = await caches.open(PAGE_CACHE).catch(() => null);
+  const freshCachedPromise = cache
+    ? getFreshPage(cache, key).catch(() => null)
+    : Promise.resolve(null);
 
   const quickResponse = await Promise.race([
     networkPromise,
     new Promise((resolve) => setTimeout(() => resolve(null), NAVIGATION_NETWORK_TIMEOUT))
   ]);
 
-  if (quickResponse) return quickResponse;
+  // Return normal responses immediately. For failed server responses, first
+  // try existing page content rather than replacing a working cached page.
+  if (quickResponse && (quickResponse.ok || quickResponse.status < 500)) {
+    return quickResponse;
+  }
 
-  // A slow or stalled request must not hold navigation open indefinitely.
-  // Prefer a recently cached page, then any previously cached page, and
-  // finally the pre-cached offline screen. The network request may still
-  // finish in the background and refresh the page cache for the next visit.
+  // A slow, stalled, or rejected request must not hold navigation open.
+  // Prefer a recently cached page, then any previous page, then the offline
+  // screen that was precached during service-worker installation.
   const freshCached = await freshCachedPromise;
   if (freshCached) return freshCached;
 
-  const stale = await cache.match(key);
+  const stale = cache ? await cache.match(key).catch(() => null) : null;
   if (stale) return stale;
 
-  return (await cache.match("/offline.html")) ||
-    new Response("WarPrime is temporarily unavailable. Please try again.", {
-      status: 503,
-      headers: { "Content-Type": "text/plain; charset=utf-8" }
-    });
+  const offline = await caches.match("/offline.html").catch(() => null);
+  return offline || new Response("WarPrime is temporarily unavailable. Please try again.", {
+    status: 503,
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }
+  });
 }
 
 self.addEventListener("fetch", (event) => {
@@ -124,7 +132,10 @@ self.addEventListener("fetch", (event) => {
   const isPublicImageOrIcon = /\.(?:svg|png|jpe?g|webp|avif|ico|woff2?)$/i.test(url.pathname);
 
   if (isHashedStatic || isOptimizedImage || isPublicImageOrIcon) {
-    event.respondWith(cacheFirst(request).catch(async () => (await caches.match(request)) || new Response("", { status: 503 })));
+    event.respondWith(cacheFirst(request).catch(async () => (await caches.match(request)) || new Response("", {
+      status: 503,
+      headers: { "Cache-Control": "no-store" }
+    })));
     return;
   }
 
