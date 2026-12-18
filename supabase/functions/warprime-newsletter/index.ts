@@ -17,7 +17,7 @@ try {
 const admin = createClient(supabaseUrl, secretKey, {
   auth: { persistSession: false, autoRefreshToken: false },
 });
-const siteUrl = (Deno.env.get("SITE_URL") ?? "https://warprimeai.vercel.app").replace(/\/+$/, "");
+const siteUrl = (Deno.env.get("SITE_URL") ?? "https://warprime-creator-profile.vercel.app").replace(/\/+$/, "");
 const functionUrl = supabaseUrl + "/functions/v1/warprime-newsletter";
 
 function json(data: unknown, status = 200) {
