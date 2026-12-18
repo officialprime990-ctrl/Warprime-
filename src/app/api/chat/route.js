@@ -161,6 +161,11 @@ export async function POST(req) {
 
   const providers = [];
   if (process.env.GEMINI_API_KEY) providers.push(["gemini", () => viaGemini(process.env.GEMINI_API_KEY, msgs)]);
+  // Cloudflare Workers AI: Google Gemma 4, a separate hosted model/provider.
+  if (process.env.CLOUDFLARE_AI_API_TOKEN && process.env.CLOUDFLARE_ACCOUNT_ID) {
+    const cfUrl = `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions`;
+    providers.push(["cloudflare-workers-ai-gemma-4", () => viaOpenAICompatible(cfUrl, { Authorization: `Bearer ${process.env.CLOUDFLARE_AI_API_TOKEN}` }, "@cf/google/gemma-4-26b-a4b-it", msgs)]);
+  }
   const gwToken = process.env.AI_GATEWAY_API_KEY || req.headers.get("x-vercel-oidc-token") || process.env.VERCEL_OIDC_TOKEN;
   if (gwToken) providers.push(["vercel-ai-gateway", () => viaOpenAICompatible("https://ai-gateway.vercel.sh/v1/chat/completions", { Authorization: `Bearer ${gwToken}` }, "google/gemini-2.5-flash", msgs)]);
   // The shared keyless provider is rate-limited. Make one bounded attempt;
