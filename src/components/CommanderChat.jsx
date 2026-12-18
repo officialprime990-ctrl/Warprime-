@@ -53,7 +53,8 @@ export default function CommanderChat({ compact = false }) {
     try {
       const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: next.slice(-12) }) });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok || !d.reply) throw new Error(d.error || "Commander Prime is reloading… Give it a minute and send that again, War Gang.");
+      if (!r.ok) throw new Error(r.status >= 500 ? "NETWORK_UNAVAILABLE" : (d.error || "Commander Prime is reloading… Give it a minute and send that again, War Gang."));
+      if (!d.reply) throw new Error("NETWORK_UNAVAILABLE");
       const done = [...next, { role: "assistant", content: d.reply }];
       setMsgs(done); save(done);
       setNotice(d.notice || (d.provider === "offline-fallback" ? "Live AI is temporarily unavailable; this reply is an offline starter." : ""));
