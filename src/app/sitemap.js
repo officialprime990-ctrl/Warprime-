@@ -1,4 +1,4 @@
-const SITE = "https://warprimeai.vercel.app";
+const SITE = "https://warprime-creator-profile.vercel.app";
 const routes = [
   "/", "/films", "/films/swarm", "/videos", "/videos/idea-lab-preview",
   "/stories", "/stories/my-name-is-emotions",
