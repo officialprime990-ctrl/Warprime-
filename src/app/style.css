@@ -91,3 +91,84 @@
 .cp-chat-loading{min-height:220px;display:grid;place-items:center;padding:24px;color:#b9bbb1;font-size:13px}
 @media(max-width:760px){.welcome-video-play{left:12px;bottom:12px}}
 @media(prefers-reduced-motion:reduce){.welcome-video-launch img{transition:none}}
+
+
+/* WarPrime premium white edition — dynamic ambient hero and featured artwork */
+:root{color-scheme:light}
+body{background:#f7f8f4;color:#171a15}
+.nav{background:rgba(250,251,247,.92);border-bottom-color:#e2e6dc;box-shadow:0 8px 30px rgba(20,28,15,.035)}
+.brand{color:#171a15}
+.navlinks a,.navbtn{color:#343a30}
+.navbtn{border-color:#cbd2c2}
+.navbtn:hover{background:#c4f25b;color:#171a15;border-color:#c4f25b}
+.hero{isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;inset:5% -8% 0 30%;pointer-events:none;background:radial-gradient(ellipse at 65% 38%,rgba(196,242,91,.30),transparent 42%),radial-gradient(ellipse at 85% 78%,rgba(185,199,183,.38),transparent 46%),linear-gradient(120deg,transparent 35%,rgba(255,255,255,.85));filter:blur(10px);animation:wp-ambient-drift 16s ease-in-out infinite alternate}
+.hero h1{color:#171a15}
+.hero h1 em,.section h2 em{color:#668b27}
+.eyebrow{color:#668b27}
+.lead,.section-intro,.section>p:not(.eyebrow),.about>p:not(.eyebrow){color:#555e50}
+.hero-mark{border-color:#dce2d4;background:rgba(255,255,255,.48);box-shadow:0 24px 80px rgba(50,70,30,.07)}
+.hero-mark span{color:#e2e9d8}
+.hero-mark i{color:#668b27}
+.hero-note,.muted{color:#77806f}
+.cta{background:#c4f25b;color:#171a15;border-color:#a9d43f;font-weight:800}
+.textlink{color:#343a30}
+.section{border-top-color:#e1e5dc}
+.cards article,.opportunity,.idea-card{background:#fff;border-color:#e2e6dc;box-shadow:0 10px 34px rgba(25,35,20,.035)}
+.cards p,.opportunity p,.idea-card>p{color:#5f6859}
+.cards b,.opportunity .inline-action,.inline-action{color:#668b27}
+.location strong{color:#171a15}
+.contact-links a{border-color:#e0e5da;color:#687161;background:#fff}
+.contact-links strong{color:#171a15}
+footer{border-top-color:#e1e5dc}
+footer p,footer small{color:#737c6d}
+.welcome-preview{position:relative;isolation:isolate;border:1px solid #e0e6d9;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(245,249,238,.96));box-shadow:0 22px 70px rgba(39,55,27,.075)}
+.welcome-preview::before{content:"";position:absolute;z-index:-1;inset:-35% -10%;pointer-events:none;background:radial-gradient(ellipse at 78% 28%,rgba(196,242,91,.32),transparent 38%),radial-gradient(ellipse at 16% 86%,rgba(214,224,210,.62),transparent 42%);animation:wp-ambient-drift 18s ease-in-out infinite alternate}
+.welcome-topline{border-bottom-color:#e2e7dc}
+.welcome-date{color:#747d6d}
+.welcome-heading h2{color:#171a15}
+.welcome-heading h2 em{color:#668b27}
+.welcome-heading-copy p{color:#5b6456}
+.welcome-portrait span{color:#66705f}
+.welcome-portrait img{border-color:#d5dec9}
+.welcome-voice,.welcome-video{border-color:#e0e5da;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 12px 34px rgba(30,42,24,.055)}
+.welcome-voice-copy h3{color:#171a15}
+.welcome-voice-copy p{color:#687161}
+.welcome-media-play{border-color:#cbd5c0;color:#557722;background:#f8fbf4;border-radius:5px}
+.welcome-video-label>span:not(.eyebrow){color:#3d4638}
+.welcome-video-label a{color:#668b27}
+.welcome-video-overlay{background:rgba(250,252,247,.9);border-left-color:#8dbb3d}
+.welcome-video-overlay span{color:#171a15}
+.welcome-video-overlay strong{color:#668b27}
+.welcome-video-play{background:#c4f25b;color:#171a15;border-radius:4px}
+#swarm>a{border-color:#dfe5d8!important;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(22,30,18,.10)}
+#swarm>a img{transition:transform 8s ease;transform-origin:center}
+#swarm>a:hover img{transform:scale(1.045)}
+#swarm>a>span{border-radius:3px}
+.stories-index-card,.community-values article,.discussion-card,.discussion-empty,.discussion-compose,.faq-contact{background:#fff;border-color:#e1e6dc}
+.stories-index-card h2,.discussion-card h3,.discussion-empty h3,.discussion-compose h3,.faq-contact h2{color:#171a15}
+.stories-index-card p,.discussion-card p,.discussion-empty p,.discussion-compose>p,.faq-contact p{color:#5d6757}
+.stories-index-card>a,.stories-related a,.community-bottom a{color:#668b27}
+.stories-index-card time,.discussion-meta span,.discussion-empty p{color:#7b8573}
+.daily-question{background:radial-gradient(circle at 85% 10%,rgba(196,242,91,.30),transparent 40%),#fff;border-color:#dce4d1}
+.daily-question h2{color:#171a15}
+.daily-question p{color:#596352}
+.discussion-compose input,.discussion-compose textarea,.discussion-compose select,.idea-form input,.idea-form textarea,.idea-form select,.newsletter-field input{background:#fbfcf9;color:#171a15;border-color:#d5ddce}
+.discussion-compose label,.idea-form label,.newsletter-field{color:#47513f}
+.discussion-compose button,.community-button,.faq-contact a{background:#c4f25b;color:#171a15}
+.topic-filter button{background:#fff;border-color:#dce3d5;color:#414b39}
+.topic-filter button.active{background:#c4f25b;color:#171a15;border-color:#a9d43f}
+.newsletter-section{background:linear-gradient(130deg,#fff,#f2f7e9);border-color:#e0e6d9;border-radius:14px}
+.newsletter-copy h2{color:#171a15}
+.newsletter-copy>p:last-child{color:#5b6456}
+.newsletter-consent{color:#606a59}
+.newsletter-privacy{color:#7b8573}
+.newsletter-submit{background:#c4f25b;color:#171a15}
+.auth-modal{background:#fff;color:#171a15;border-color:#dce3d5}
+.auth-modal input{background:#fbfcf9;color:#171a15;border-color:#d5ddce}
+.auth-modal h2{color:#171a15}
+.close{color:#171a15}
+.switch{color:#668b27}
+@keyframes wp-ambient-drift{0%{transform:translate3d(-1.5%,0,0) scale(1)}100%{transform:translate3d(1.5%,1.2%,0) scale(1.06)}}
+@media(hover:hover){.welcome-voice,.welcome-video{transition:transform .35s ease,box-shadow .35s ease}.welcome-voice:hover,.welcome-video:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(30,42,24,.10)}}
+@media(prefers-reduced-motion:reduce){.hero::before,.welcome-preview::before{animation:none}#swarm>a img{transition:none}.welcome-voice,.welcome-video{transition:none}}
