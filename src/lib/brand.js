@@ -1,4 +1,4 @@
-export const SITE="https://warprime.officialprime990.workers.dev";
+export const SITE="https://warprime-creator-profile.vercel.app";
 export const EMAIL="officialprime990@gmail.com";
 export const SOCIALS=[
  {name:"X",handle:"@warprimeai",url:"https://x.com/warprimeai"},
