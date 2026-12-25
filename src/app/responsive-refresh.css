@@ -134,3 +134,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .wp-site-footer nav a,.wp-footer-social a{color:#606b58;text-decoration:none;font-size:11px}
 .wp-site-footer nav a:hover,.wp-footer-social a:hover{color:#4e741b;text-decoration:underline}
 .wp-site-footer small{font-size:10px;color:#8a9383}
+
+
+/* Figma mobile composition: compact brand row, full-width search row, then feed chips. */
+@media(max-width:620px){
+  .wp-topbar{height:auto;min-height:110px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:40px 38px;align-content:center;row-gap:8px;padding:8px 14px 10px;background:#fff;backdrop-filter:none}
+  .wp-brand{grid-column:1;grid-row:1;gap:8px;font-size:18px}
+  .wp-brand-mark{width:30px;height:29px;border-radius:8px}
+  .wp-top-actions{grid-column:2;grid-row:1}
+  .wp-create-link{display:none}
+  .wp-profile-link{width:34px;height:34px}
+  .wp-search{grid-column:1/-1;grid-row:2;width:100%;height:38px;border-color:#dfe7da;background:#fff}
+  .wp-search input{font-size:12px;padding:0 14px}
+  .wp-search button{width:46px;background:#f0f5eb;border-left:0}
+  .wp-topic-row{top:110px;padding:10px 0 14px;gap:7px;background:rgba(247,250,245,.97)}
+  .wp-topic-row a{padding:8px 12px;font-size:11px}
+  .wp-home-feed{padding:8px 14px 90px}
+  .wp-section-heading{margin-top:8px;margin-bottom:16px}
+  .wp-section-heading h2{font-size:23px;letter-spacing:-.7px}
+  .wp-video-grid{grid-template-columns:1fr;gap:22px}
+  .wp-video-thumb{aspect-ratio:1.96/1;border-radius:12px}
+  .wp-video-info{padding-top:10px;gap:11px}
+  .wp-video-info strong{font-size:13px}
+  .wp-mobile-nav{min-height:69px;padding-bottom:calc(7px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);backdrop-filter:none}
+}
