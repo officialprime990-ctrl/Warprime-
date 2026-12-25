@@ -1,4 +1,5 @@
 import { SWARM, LAST_FREQUENCY } from "../../lib/films";
+import WarPrimeAppShell from "../../components/WarPrimeAppShell";
 export const metadata={title:"Search WarPrime | Films, Stories and Videos",description:"Search WarPrime films, stories, videos and creative projects.",robots:{index:true,follow:true}};
 const items=[
  {title:"SWARM",description:SWARM.logline,href:"/films/swarm",type:"Original AI film",image:SWARM.keyArt},
@@ -15,10 +16,10 @@ const items=[
 export default async function SearchPage({searchParams}) {
  const params=await searchParams; const q=String(params?.q||"").trim(); const words=q.toLowerCase().split(/\\s+/).filter(Boolean);
  const results=q?items.filter(item=>words.every(word=>(item.title+" "+item.description+" "+item.type).toLowerCase().includes(word))):[];
- return <main className="wp-search-page">
+ return <WarPrimeAppShell active="search"><main className="wp-search-page">
   <a className="wp-back-home" href="/">← WARPRIME HOME</a>
   <h1>Search WarPrime</h1>
   <form className="wp-search wp-search-page-form" action="/search"><label className="wp-sr-only" htmlFor="wp-search-page-input">Search WarPrime</label><input id="wp-search-page-input" name="q" type="search" defaultValue={q} placeholder="Search films, stories and videos"/><button type="submit" aria-label="Search">⌕</button></form>
   {q?<><p className="wp-search-count">{results.length} result{results.length===1?"":"s"} for “{q}”</p>{results.length?<div className="wp-search-results">{results.map(item=><a href={item.href} key={item.title}><span>{item.type}</span><h2>{item.title}</h2><p>{item.description}</p><b>OPEN ↗</b></a>)}</div>:<p className="wp-search-empty">No exact match yet. Try “SWARM”, “story”, “video” or “community”.</p>}</>:<p className="wp-search-empty">Search WarPrime films, stories, videos and creative tools.</p>}
- </main>;
+ </main></WarPrimeAppShell>;
 }
