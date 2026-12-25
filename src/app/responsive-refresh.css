@@ -124,3 +124,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .wp-app-content .vsteps-grid b{color:#668b27}
 .wp-app-content .vfooter{border-top-color:#e1e6dc}
 .wp-app-content .vfooter a:not(.vbrand){color:#668b27}
+
+.wp-site-footer{display:flex;flex-direction:column;align-items:center;gap:12px;padding:34px 20px 26px;border-top:1px solid #e1e6dc;background:#fafbf8;text-align:center;color:#697363}
+.wp-footer-brand{font-size:22px;font-weight:900;letter-spacing:-1px;color:#171a15;text-decoration:none}
+.wp-footer-brand span{color:#729c2b}
+.wp-site-footer>p{margin:0;font-size:12px}
+.wp-footer-feature{color:#557a22;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.7px}
+.wp-site-footer nav,.wp-footer-social{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px}
+.wp-site-footer nav a,.wp-footer-social a{color:#606b58;text-decoration:none;font-size:11px}
+.wp-site-footer nav a:hover,.wp-footer-social a:hover{color:#4e741b;text-decoration:underline}
+.wp-site-footer small{font-size:10px;color:#8a9383}
