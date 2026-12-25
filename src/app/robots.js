@@ -1,5 +1,7 @@
-const SITE = "https://warprime.officialprime990.workers.dev";
+import { SITE } from "../lib/brand";
+
 const AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Perplexity-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Google-Extended", "Googlebot", "Bingbot", "Applebot", "Applebot-Extended", "DuckDuckBot"];
+
 export default function robots() {
   return {
     rules: [
