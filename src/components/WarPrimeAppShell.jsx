@@ -1,5 +1,3 @@
-import { SWARM } from "../lib/films";
-
 function Icon({name,size=20}) {
   const paths = {
     home: <><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></>,
@@ -22,6 +20,7 @@ const links = [
   {href:"/stories",label:"Stories",icon:"book"},
   {href:"/community",label:"Community",icon:"users"},
   {href:"/qcreate/discover",label:"QCreate Studio",icon:"spark"},
+  {href:"/ideas",label:"Idea Workshop",icon:"spark"},
 ];
 
 export default function WarPrimeAppShell({children,active="home"}) {
@@ -39,7 +38,6 @@ export default function WarPrimeAppShell({children,active="home"}) {
       <aside className="wp-sidebar" aria-label="Main navigation">
         {links.map(item=><a key={item.href} href={item.href} className={active===item.label.toLowerCase()?"active":""} aria-current={active===item.label.toLowerCase()?"page":undefined}><Icon name={item.icon}/><span>{item.label}</span></a>)}
         <div className="wp-sidebar-rule"/>
-        <a href="/ideas"><Icon name="spark"/><span>Idea Workshop</span></a>
         <a href="/faq"><Icon name="book"/><span>Help & FAQ</span></a>
         <p>WARPRIME MEDIA AND FILMS</p>
       </aside>
