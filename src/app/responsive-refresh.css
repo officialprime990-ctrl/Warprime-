@@ -105,3 +105,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:900px){.wp-video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wp-topbar{grid-template-columns:auto minmax(130px,1fr) auto;padding:0 16px;gap:12px}.wp-brand{font-size:18px}.wp-brand small{display:none}.wp-app-frame{grid-template-columns:76px minmax(0,1fr)}.wp-sidebar{padding:16px 8px}.wp-sidebar>a{justify-content:center;padding:0;gap:0}.wp-sidebar>a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.wp-sidebar-rule{margin:14px 6px}.wp-sidebar>p{display:none}.wp-create-link{padding:9px}.wp-create-link span{display:none}}
 @media(max-width:620px){.wp-topbar{height:60px;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:0 12px}.wp-brand{gap:7px;font-size:16px}.wp-brand-mark{width:30px;height:25px}.wp-top-actions{gap:8px}.wp-create-link{width:34px;height:34px;padding:0;border-radius:50%}.wp-create-link svg{width:17px}.wp-profile-link{width:34px;height:34px}.wp-app-frame{display:block;min-height:calc(100vh - 60px)}.wp-sidebar{display:none}.wp-home-feed{padding:10px 14px 90px}.wp-topic-row{top:60px;padding:10px 0 14px;gap:7px}.wp-topic-row a{padding:8px 12px;font-size:11px}.wp-video-grid{grid-template-columns:1fr;gap:24px}.wp-video-thumb{border-radius:10px}.wp-video-info{padding-top:10px}.wp-video-info strong{font-size:14px}.wp-mobile-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:center;min-height:64px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));border-top:1px solid var(--wp-line);background:rgba(250,251,247,.97);backdrop-filter:blur(12px)}.wp-mobile-nav a{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#697363;text-decoration:none;font-size:9px}.wp-mobile-nav a.active{color:#537622;font-weight:800}.wp-mobile-nav a.active svg{color:#668b27}.wp-search{height:36px}.wp-search input{padding:0 12px;font-size:12px}.wp-search button{width:42px}.wp-section-heading{align-items:center}.wp-section-heading h2{font-size:25px}.wp-app-content .video-page{padding:0 14px 85px}.wp-search-page{padding:28px 16px 100px}.wp-search-page-form{height:42px}}
 @media(prefers-reduced-motion:reduce){.wp-video-thumb img{transition:none}}
+
+/* Bring the existing video-learning route into the shared light app shell. */
+.wp-app-content .video-page{color:#171a15}
+.wp-app-content .vhero,.wp-app-content .vown,.wp-app-content .vstory-feature,.wp-app-content .vboards,.wp-app-content .vlearn,.wp-app-content .vsteps{border-bottom-color:#e1e6dc}
+.wp-app-content .veye{color:#668b27}
+.wp-app-content .vhero h1,.wp-app-content .vdesc h2,.wp-app-content .vsection-head h2,.wp-app-content .vsteps h2,.wp-app-content .vstory-feature h2{color:#171a15}
+.wp-app-content .vhero h1 em,.wp-app-content .vstory-feature h2 em{color:#668b27}
+.wp-app-content .vhero>p:not(.veye),.wp-app-content .vdesc>p:not(.veye),.wp-app-content .vsection-head>p:not(.veye),.wp-app-content .vstory-feature>div>p:not(.veye){color:#596352}
+.wp-app-content .vscreen{background:#fff;border-color:#e1e6dc;border-radius:14px}
+.wp-app-content .vstory-card{border-color:#dce4d1;background:radial-gradient(ellipse at 75% 10%,#e8f1dc,#fff 70%);color:#171a15;border-radius:14px}
+.wp-app-content .vstory-card strong{color:#171a15}
+.wp-app-content .vstory-card b,.wp-app-content .vstory-card span,.wp-app-content .vchannel{color:#668b27}
+.wp-app-content .vboard-card,.wp-app-content .vlearn-card,.wp-app-content .vsteps-grid article{background:#fff;border-color:#e1e6dc;border-radius:12px}
+.wp-app-content .vboard-card h3,.wp-app-content .vlearn-card h3,.wp-app-content .vsteps-grid h3{color:#171a15}
+.wp-app-content .vboard-card>p:last-child,.wp-app-content .vsteps-grid p,.wp-app-content .vnote{color:#606a59}
+.wp-app-content .vthumb{background:radial-gradient(ellipse at center,#e8efdf,#f7f9f4 70%);border-color:#e1e6dc;color:#668b27}
+.wp-app-content .vsteps-grid b{color:#668b27}
+.wp-app-content .vfooter{border-top-color:#e1e6dc}
+.wp-app-content .vfooter a:not(.vbrand){color:#668b27}
