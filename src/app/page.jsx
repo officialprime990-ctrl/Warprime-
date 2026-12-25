@@ -3,6 +3,7 @@ import { SITE, LEAD, UPDATED, WHATSAPP_CHANNEL } from "../lib/brand";
 import CommunityBoardLazy from "./CommunityBoardLazy";
 import WarprimeWelcome from "./WarprimeWelcome";
 import NewsletterSignup from "./NewsletterSignup";
+import WarPrimeAppShell from "../components/WarPrimeAppShell";
 export const revalidate=600;
 const HOME_TITLE="WARPRIME | AI Films, War Stories & Creative AI Storytelling";
 const HOME_DESC="Explore original AI war films like SWARM, true war-history stories, and creative AI tools by WARPRIME (Onyekachi Emmanuel). Turn ideas into watchable worlds.";
@@ -16,10 +17,20 @@ const ld={"@context":"https://schema.org","@graph":[
   {"@type":"AudioObject","@id":SITE+"/#voice-introduction",name:"WarPrime voice introduction",description:"A spoken welcome to WarPrime and its stories, films and creative work.",contentUrl:"https://media.pixverse.ai/pixverse/audio/tts/440986581625613.mp3",encodingFormat:"audio/mpeg",duration:"PT21S",publisher:{"@id":SITE+"/#organization"},inLanguage:"en"}
 ]};
 export default function Home(){
-return <main id="top">
+return <WarPrimeAppShell active="home"><main id="top" className="wp-home-feed">
 <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(ld)}}/>
-<nav className="nav"><a className="brand" href="#top">WarPrime<span>.</span></a><div className="navlinks"><a href="/films">FILMS</a><a href="/stories">STORIES</a><a href="/community">COMMUNITY</a><a href="/faq">FAQ</a><a href="/about">ABOUT</a><a href="#work">WORK</a><a href="#collab">COLLABORATE</a><a href="#contact">CONTACT</a><a href="/forge">STORY FORGE</a><a href="/chat">CHAT</a></div><a className="navbtn" href="/community">JOIN</a></nav>
+
 <WarprimeWelcome image={SWARM.keyArt} video="https://media.pixverse.ai/pixverse%2Fmp4%2Fmedia%2Fweb%2Faf49e116-ec7a-45cf-96b4-fc55d806f342_seed0.mp4" title="WarPrime — Ideas into Worlds" />
+<nav className="wp-topic-row" aria-label="Explore content"><a className="selected" href="/">All</a><a href="/films">War films</a><a href="/stories">Stories</a><a href="/videos">Videos</a><a href="/updates">War history</a><a href="/qcreate/discover">Storyboards</a><a href="/community">Community</a><a href="/ideas">Ideas</a></nav>
+<section className="wp-recommended" aria-labelledby="wp-recommended-title">
+ <div className="wp-section-heading"><div><p className="eyebrow">YOUR WARPRIME FEED</p><h2 id="wp-recommended-title">Explore the latest worlds</h2></div><a href="/films">View all ↗</a></div>
+ <div className="wp-video-grid">
+  <a className="wp-video-card" href="/films/swarm"><span className="wp-video-thumb"><img src="/films/swarm/swarm-key-art-warprime.jpg" alt="SWARM film key art" loading="lazy"/><b>FEATURE IN PROGRESS</b></span><span className="wp-video-info"><i className="wp-channel-mark">WP</i><span><strong>SWARM — Every butterfly is someone he couldn't bring home</strong><small>WarPrime Originals · AI war film</small><small>Original fiction · Trailer available</small></span></span></a>
+  <a className="wp-video-card" href="/films#the-last-enemy"><span className="wp-video-thumb wp-thumb-enemy"><span>THE LAST<br/>ENEMY</span><b>OFFICIAL TEASER</b></span><span className="wp-video-info"><i className="wp-channel-mark">WP</i><span><strong>The Last Enemy — A soldier branded a traitor</strong><small>WarPrime Originals · AI war series</small><small>Official teaser available</small></span></span></a>
+  <a className="wp-video-card" href="/stories/my-name-is-emotions"><span className="wp-video-thumb"><img src="https://gen.krea.ai/images/provenance/61e69967-8376-4806-9ce6-2d8f3ed33422/0-5bd548d4ce72.png" alt="My Name Is Emotions story artwork" loading="lazy"/><b>ORIGINAL STORY</b></span><span className="wp-video-info"><i className="wp-channel-mark">WP</i><span><strong>My Name Is Emotions — An original story</strong><small>WarPrime Story Lab</small><small>Story and visual development</small></span></span></a>
+  <a className="wp-video-card" href="/stories/my-boss-why-are-you-looking-at-me"><span className="wp-video-thumb"><img src="/storyboards/boss-poster.webp" alt="My Boss, Why Are You Looking at Me poster" loading="lazy"/><b>STORYBOARD</b></span><span className="wp-video-info"><i className="wp-channel-mark">WP</i><span><strong>My Boss, Why Are You Looking at Me?</strong><small>WarPrime Stories · Suspense</small><small>Five-chapter visual story</small></span></span></a>
+ </div>
+</section>
 <section className="hero"><div className="hero-copy"><p className="eyebrow">AI FILMMAKER · AI WAR FILMS · TRUE WAR HISTORY</p><h1 style={{fontSize:"clamp(40px,5.6vw,68px)",letterSpacing:"-2px",lineHeight:1.02,margin:"30px 0 26px"}}>WarPrime: AI War Films and <em>True War-History Stories</em></h1><p className="lead">{LEAD}</p><p className="lead" style={{marginTop:"-4px"}}>Official Prime writes, researches, directs and edits every story; AI tools generate the images, video and voices, and every film is labelled as made with AI. <span style={{color:"#c4f25b"}}>Stories that stay with you.</span></p><div className="hero-actions"><a className="cta" href="/films/swarm">WATCH SWARM <span>↘</span></a><a className="textlink" href="/about">ABOUT WarPrime</a></div><p className="hero-note">Last updated: <time dateTime={UPDATED.iso}>{UPDATED.text}</time></p></div><div className="hero-mark"><span>WP</span><i>MAKE IT<br/>MATTER.</i></div></section>
 <section id="swarm" className="section" aria-labelledby="swarm-home"><p className="eyebrow">NEW / A WarPrime ORIGINAL · MADE WITH AI</p><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,420px),1fr))",gap:"34px",alignItems:"center"}}><a href="/films/swarm#trailer" aria-label="Watch the SWARM trailer" style={{position:"relative",display:"block",border:"1px solid #34352e"}}><img
   src="/_next/image?url=%2Ffilms%2Fswarm%2Fswarm-key-art-warprime.jpg&w=750&q=65"
@@ -39,4 +50,4 @@ return <main id="top">
 <section className="section contact" id="contact"><p className="eyebrow">04 / CONTACT & SUPPORT</p><h2>Let’s collaborate<br/>and spark something.</h2><p>Have an idea, a useful skill, a business that needs a website, or a way to support someone else? Get in touch. If you cannot use an opportunity, perhaps another person can.</p><div className="contact-links"><a href="mailto:officialprime990@gmail.com">EMAIL <strong>officialprime990@gmail.com</strong> ↗</a><a href="https://wa.me/2349124618226" target="_blank" rel="noreferrer">WHATSAPP <strong>+234 912 461 8226</strong> ↗</a><a href="https://www.tiktok.com/@warprimeai" target="_blank" rel="noreferrer">TIKTOK <strong>@warprimeai</strong> ↗</a><a href="https://x.com/warprimeai" target="_blank" rel="noreferrer">X <strong>@warprimeai</strong> ↗</a><a href={WHATSAPP_CHANNEL.url} target="_blank" rel="noreferrer">WHATSAPP CHANNEL <strong>{WHATSAPP_CHANNEL.handle}</strong> ↗</a></div></section>
 <NewsletterSignup/>
 <footer><a className="brand" href="#top">WarPrime<span>.</span></a><p>AI war films and true war-history stories by Official Prime. <a href="/films">Films</a> · <a href="/films/swarm">SWARM</a> · <a href="/about">About</a> · <a href="/updates">Latest stories</a></p><small>© 2026 WarPrime. Last updated: <time dateTime={UPDATED.iso}>{UPDATED.text}</time>.</small></footer>
-</main>}
+</main></WarPrimeAppShell>}
