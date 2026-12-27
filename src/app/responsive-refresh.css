@@ -158,3 +158,48 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .wp-video-info strong{font-size:13px}
   .wp-mobile-nav{min-height:69px;padding-bottom:calc(7px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);backdrop-filter:none}
 }
+
+/* WARPRIME 2026 — original X/Grok-inspired creator platform */
+:root{--wp-ink:#f2f0e8;--wp-muted:#a4a79c;--wp-line:#303129;--wp-accent:#d4ad58;--wp-surface:#171813;--wp-canvas:#0b0c0a}
+.wp-app-shell{background:#0b0c0a;color:#f2f0e8}
+.wp-topbar{height:70px;grid-template-columns:230px minmax(220px,640px) 1fr;gap:26px;padding:0 26px;background:rgba(10,11,9,.96);border-bottom:1px solid #2d2e27;backdrop-filter:blur(16px)}
+.wp-brand{color:#f5f2e9;font-size:22px;letter-spacing:-1.1px}.wp-brand-mark{background:#d4ad58;color:#15130d;border-radius:8px 8px 8px 2px}.wp-brand small{color:#b7a071}
+.wp-search{height:42px;border:1px solid #38392f;border-radius:24px;background:#151611}.wp-search input{color:#f2f0e8}.wp-search input::placeholder{color:#888b80}.wp-search button{border-left:1px solid #38392f;background:#202118;color:#d4ad58}.wp-search button:hover{background:#2b2a20}
+.wp-create-link{color:#e9e3d4;border:1px solid #4b4432;background:#171711}.wp-profile-link{background:#2b281e;color:#d4ad58;border:1px solid #51452d}
+.wp-app-frame{grid-template-columns:220px minmax(0,1fr);background:#0b0c0a}.wp-app-frame:has(.wp-discovery-rail){grid-template-columns:220px minmax(0,1fr) 300px}
+.wp-sidebar{top:70px;height:calc(100vh - 70px);padding:22px 14px 28px 18px;background:#0b0c0a;border-right:1px solid #292a24}
+.wp-sidebar-label{margin:6px 12px 12px;color:#8f8060;font-size:9px;letter-spacing:1.7px;font-weight:800}
+.wp-sidebar>a{min-height:46px;border-radius:9px;color:#c7c5b9;font-size:13px}.wp-sidebar>a:hover{background:#1b1c16;color:#f6f2e7}.wp-sidebar>a.active{background:#282318;color:#f1d59b;font-weight:800}.wp-sidebar>a.active svg{color:#d4ad58}
+.wp-sidebar-rule{background:#2c2d26;margin:18px 10px}
+.wp-sidebar-note{display:grid;gap:6px;margin:28px 10px 0;padding:15px 12px;border:1px solid #343126;border-radius:10px;background:linear-gradient(145deg,#1b1a13,#11120e)}.wp-sidebar-note strong{color:#d4ad58;font-size:9px;letter-spacing:1.3px}.wp-sidebar-note span{color:#8e9085;font-size:11px;line-height:1.5}
+.wp-home-feed{max-width:1120px;margin:0 auto;padding:18px clamp(18px,2.5vw,34px) 70px;color:#f2f0e8}
+.wp-topic-row{top:70px;background:rgba(11,12,10,.97);border-bottom:1px solid #282921;padding:10px 0 14px}.wp-topic-row a{border:1px solid #34352b;background:#171812;color:#c7c5b9;border-radius:22px}.wp-topic-row a:hover,.wp-topic-row a.selected{background:#d4ad58;border-color:#d4ad58;color:#15130d}
+.wp-recommended{padding:8px 0 36px}.wp-section-heading h2{color:#f2f0e8}.wp-section-heading>a{color:#d4ad58}
+.wp-video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 18px}.wp-video-thumb{border:1px solid #34352b;border-radius:10px;background:#171812}.wp-video-thumb>b{background:rgba(8,9,7,.88);color:#e9d6aa}
+.wp-thumb-enemy{background:radial-gradient(circle at 80% 10%,rgba(212,173,88,.24),transparent 36%),linear-gradient(130deg,#29251a,#10110d 72%);color:#f5f0e4}.wp-channel-mark{background:#d4ad58;color:#1b170d}
+.wp-video-info strong{color:#eeeade}.wp-video-info small{color:#96988d}
+.wp-discovery-rail{position:sticky;top:70px;align-self:start;height:calc(100vh - 70px);overflow:auto;padding:24px 18px 32px 0;scrollbar-width:thin;scrollbar-color:#39372b transparent}
+.wp-rail-card{border:1px solid #343329;border-radius:14px;background:#141510;margin-bottom:16px;padding:18px}.wp-rail-kicker{margin:0 0 10px;color:#c2a15c;font-size:9px;font-weight:850;letter-spacing:1.6px}
+.wp-rail-trends h2{margin:0 0 10px;color:#f1eee4;font-size:19px;letter-spacing:-.5px}.wp-rail-trends>a{display:grid;gap:5px;padding:13px 0;border-top:1px solid #2e2f27;text-decoration:none}
+.wp-rail-trends>a span{font-size:8px;letter-spacing:1.2px;color:#c4a35e;font-weight:800}.wp-rail-trends>a strong{font-size:13px;color:#eeeade}.wp-rail-trends>a small{font-size:11px;line-height:1.5;color:#929489}
+.wp-rail-trends>a:hover strong,.wp-rail-social>a:hover{color:#e0bd74}
+.wp-rail-create{background:radial-gradient(circle at 100% 0,rgba(212,173,88,.13),transparent 50%),#171710}.wp-rail-create h3{margin:0 0 8px;font-size:18px;color:#f2eee2}.wp-rail-create>p:not(.wp-rail-kicker){margin:0;color:#a2a397;font-size:12px;line-height:1.6}
+.wp-rail-cta{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:11px 13px;border-radius:7px;background:#d4ad58;color:#17140c;text-decoration:none;font-size:9px;font-weight:900;letter-spacing:1.1px}
+.wp-rail-social>a{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #2e2f27;color:#e5e0d4;text-decoration:none;font-size:12px}.wp-rail-social>a span{color:#96988d;font-size:10px}.wp-rail-foot{padding:0 5px;color:#74776d;font-size:9px;line-height:1.6}
+.wp-site-footer{background:#0b0c0a;border-top:1px solid #2d2e27;color:#929489}.wp-footer-brand{color:#f2f0e8}.wp-footer-brand span{color:#d4ad58}.wp-footer-feature,.wp-site-footer nav a,.wp-footer-social a{color:#c2a15c}.wp-site-footer small{color:#77796f}
+.wp-search-page{color:#f2f0e8}.wp-search-page h1{color:#f2f0e8}.wp-search-count,.wp-search-empty{color:#a4a79c}.wp-search-results>a{background:#151611;border-color:#34352b}.wp-search-results h2{color:#f2f0e8}.wp-search-results p{color:#a4a79c}.wp-search-results>a>span,.wp-search-results b,.wp-back-home{color:#d4ad58}
+.wp-app-content .video-page{color:#f2f0e8}.wp-app-content .vhero h1,.wp-app-content .vdesc h2,.wp-app-content .vsection-head h2,.wp-app-content .vsteps h2,.wp-app-content .vstory-feature h2{color:#f2f0e8}
+.wp-app-content .vhero>p:not(.veye),.wp-app-content .vdesc>p:not(.veye),.wp-app-content .vsection-head>p:not(.veye),.wp-app-content .vstory-feature>div>p:not(.veye){color:#b4b4a8}
+.wp-app-content .vscreen,.wp-app-content .vboard-card,.wp-app-content .vlearn-card,.wp-app-content .vsteps-grid article{background:#151611;border-color:#34352b}
+.wp-app-content .vstory-card{background:radial-gradient(ellipse at 75% 10%,#2c281c,#151611 70%);border-color:#51442d;color:#f2f0e8}
+.wp-app-content .vstory-card strong,.wp-app-content .vboard-card h3,.wp-app-content .vlearn-card h3,.wp-app-content .vsteps-grid h3{color:#f2f0e8}.wp-app-content .vboard-card>p:last-child,.wp-app-content .vsteps-grid p,.wp-app-content .vnote{color:#a4a79c}
+.wp-app-content .vthumb{background:#171812;border-color:#34352b;color:#d4ad58}.wp-app-content .vfooter{border-top-color:#34352b}.wp-app-content .vfooter a:not(.vbrand){color:#d4ad58}
+@media(max-width:1180px){.wp-app-frame:has(.wp-discovery-rail){grid-template-columns:196px minmax(0,1fr) 260px}.wp-topbar{grid-template-columns:200px minmax(180px,1fr) auto;gap:18px}.wp-video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.wp-app-frame:has(.wp-discovery-rail){grid-template-columns:76px minmax(0,1fr)}.wp-discovery-rail{display:none}}
+@media(max-width:900px){.wp-app-frame{grid-template-columns:76px minmax(0,1fr)}}
+@media(max-width:620px){.wp-topbar{height:auto;min-height:110px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:40px 38px;align-content:center;row-gap:8px;padding:8px 14px 10px;background:#0b0c0a}
+.wp-brand{grid-column:1;grid-row:1;gap:8px;font-size:18px}.wp-brand-mark{width:30px;height:29px}.wp-top-actions{grid-column:2;grid-row:1}.wp-create-link{display:none}.wp-profile-link{width:34px;height:34px}
+.wp-search{grid-column:1/-1;grid-row:2;width:100%;height:38px;border-color:#38392f;background:#151611}.wp-search input{font-size:12px;padding:0 14px}.wp-search button{width:46px;background:#202118;border-left:0}
+.wp-app-frame,.wp-app-frame:has(.wp-discovery-rail){display:block;min-height:calc(100vh - 110px)}.wp-sidebar,.wp-discovery-rail{display:none}.wp-home-feed{padding:8px 14px 90px}
+.wp-topic-row{top:110px;padding:10px 0 14px;background:rgba(11,12,10,.98)}.wp-video-grid{grid-template-columns:1fr;gap:22px}.wp-video-thumb{aspect-ratio:1.96/1}.wp-video-info strong{font-size:13px}
+.wp-mobile-nav{background:rgba(10,11,9,.98);border-top:1px solid #34352b}.wp-mobile-nav a{color:#a6a79b}.wp-mobile-nav a.active{color:#e0bd74}.wp-site-footer{padding-bottom:100px}}
