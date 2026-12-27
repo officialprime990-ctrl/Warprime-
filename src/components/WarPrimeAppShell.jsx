@@ -36,12 +36,31 @@ export default function WarPrimeAppShell({children,active="home"}) {
     </header>
     <div className="wp-app-frame">
       <aside className="wp-sidebar" aria-label="Main navigation">
+        <p className="wp-sidebar-label">YOUR SPACE</p>
         {links.map(item=><a key={item.href} href={item.href} className={active===item.label.toLowerCase()?"active":""} aria-current={active===item.label.toLowerCase()?"page":undefined}><Icon name={item.icon}/><span>{item.label}</span></a>)}
         <div className="wp-sidebar-rule"/>
+        <p className="wp-sidebar-label">MORE</p>
+        <a href="/updates"><Icon name="search"/><span>Discover</span></a>
         <a href="/faq"><Icon name="book"/><span>Help & FAQ</span></a>
-        <p>WARPRIME MEDIA AND FILMS</p>
+        <div className="wp-sidebar-note"><strong>WARPRIME MEDIA</strong><span>Stories that stay with you.</span></div>
       </aside>
       <div className="wp-app-content">{children}</div>
+      {active === "home" && <aside className="wp-discovery-rail" aria-label="Discover WarPrime">
+        <section className="wp-rail-card wp-rail-trends">
+          <p className="wp-rail-kicker">EXPLORE WARPRIME</p><h2>What’s happening</h2>
+          <a href="/films/swarm"><span>WARPRIME ORIGINAL</span><strong>SWARM</strong><small>Every butterfly is someone he couldn't bring home.</small></a>
+          <a href="/films#the-last-enemy"><span>FILM SERIES</span><strong>The Last Enemy</strong><small>A soldier branded a traitor.</small></a>
+          <a href="/stories/my-name-is-emotions"><span>STORY LAB</span><strong>My Name Is Emotions</strong><small>An original emotional-fantasy story.</small></a>
+          <a href="/updates"><span>WAR HISTORY</span><strong>Latest history stories</strong><small>Short stories with sources.</small></a>
+        </section>
+        <section className="wp-rail-card wp-rail-create"><p className="wp-rail-kicker">MAKE SOMETHING</p><h3>Have a story idea?</h3><p>Turn a starting idea into scenes, dialogue and a storyboard.</p><a className="wp-rail-cta" href="/qcreate/discover">OPEN QCREATE <span>↗</span></a></section>
+        <section className="wp-rail-card wp-rail-social"><p className="wp-rail-kicker">FOLLOW THE WORK</p>
+          <a href="https://x.com/warprimeai" target="_blank" rel="noopener noreferrer">X <span>@warprimeai ↗</span></a>
+          <a href="https://www.tiktok.com/@warprimeai" target="_blank" rel="noopener noreferrer">TikTok <span>@warprimeai ↗</span></a>
+          <a href="https://medium.com/@warprime" target="_blank" rel="noopener noreferrer">Medium <span>@warprime ↗</span></a>
+          <a href="mailto:officialprime990@gmail.com">Contact <span>Collaborate ↗</span></a>
+        </section><p className="wp-rail-foot">© 2026 WarPrime Media and Films · Nigeria</p>
+      </aside>}
     </div>
     <nav className="wp-mobile-nav" aria-label="Mobile navigation">
       {links.slice(0,5).map(item=><a key={item.href} href={item.href} className={active===item.label.toLowerCase()?"active":""}><Icon name={item.icon} size={19}/><span>{item.label}</span></a>)}
