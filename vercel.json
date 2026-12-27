@@ -1,24 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": [
-    "dub1"
-  ],
+  "regions": ["dub1"],
   "redirects": [
-    {
-      "source": "/check",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/(.*)",
-      "destination": "https://warprime.officialprime990.workers.dev/$1",
-      "permanent": false,
-      "missing": [
-        {
-          "type": "header",
-          "key": "x-warprime-edge"
-        }
-      ]
-    }
+    {"source": "/check", "destination": "/", "permanent": true}
   ]
 }
